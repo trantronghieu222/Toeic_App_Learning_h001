@@ -494,6 +494,82 @@ TOEIC L&R có 200 câu trắc nghiệm: Listening 100 câu trong 45 phút, gồm
 - Given nhóm dữ liệu quá nhỏ, then không hiển thị dữ liệu có thể nhận diện học viên.
 - Given export báo cáo, then file chứa đúng bộ lọc và không thêm trường nhạy cảm ngoài quyền.
 
+
+
+### FR-16 — Học từ vựng qua truyện ngắn và tin tức tiếng Anh
+
+**Mục tiêu:** đặt việc tích lũy và ôn từ vựng làm hoạt động học chính; giúp học viên gặp lại từ trong ngữ cảnh truyện ngắn và bài tin tiếng Anh theo trình độ.
+
+**Tác nhân:** học viên, biên tập viên nội dung, reviewer.
+
+**Dữ liệu vào:** trình độ CEFR/TOEIC, chủ đề, thời lượng đọc, bài đọc đã chọn, từ được lưu, câu trả lời câu hỏi hiểu bài.
+
+**Dữ liệu ra:** tiến độ đọc, từ vựng cá nhân, lịch ôn, kết quả hiểu bài, lịch sử nội dung đã đọc.
+
+**Luồng chính:**
+1. Dashboard ưu tiên mục tiêu từ mới, số từ đến hạn ôn và nút bắt đầu phiên học từ vựng.
+2. Học viên mở thư viện truyện ngắn hoặc tin tức, lọc theo cấp độ, chủ đề, thời lượng và trạng thái đã đọc.
+3. Hệ thống hiển thị bài đọc có cấp độ, thời lượng ước tính, số từ mới, nguồn/tác giả và ngày xuất bản khi áp dụng.
+4. Trong lúc đọc, học viên mở nghĩa, ví dụ hoặc phát âm của từ; chọn lưu để thêm từ vào Review Item cá nhân.
+5. Sau bài đọc, học viên trả lời câu hỏi hiểu ý chính/chi tiết và nhận giải thích.
+6. Hệ thống lưu trạng thái đọc, kết quả câu hỏi, từ đã lưu và đưa từ đến hạn vào lịch ôn/dashboard.
+7. Học viên có thể tiếp tục bài đọc sau hoặc mở danh sách từ vựng đã lưu để ôn bằng flashcard.
+
+**Quy tắc và ngoại lệ:**
+- Trải nghiệm từ vựng là nội dung chính; truyện và tin tức là ngữ cảnh đọc để củng cố từ, không thay thế luồng ôn tập.
+- Nội dung có nhãn trình độ, chủ đề, thời lượng, ngôn ngữ, trạng thái xuất bản và phiên bản.
+- Tin tức phải lưu nguồn, tác giả/tổ chức phát hành, ngày đăng, URL gốc, quyền sử dụng và ngày rà soát. Chỉ nhập toàn văn khi giấy phép cho phép; nếu không, hiển thị phần trích dẫn được phép và liên kết rõ tới bài gốc.
+- Không trình bày nội dung mẫu hoặc nội dung tổng hợp như tin tức mới có thật. Bản demo phải gắn nhãn minh họa.
+- Từ đã lưu gắn với user và phiên bản nội dung; thao tác lưu lặp không tạo bản trùng.
+- Nội dung bị gỡ không làm mất lịch sử học; bài đọc cần thông báo không còn khả dụng và giữ bản snapshot nếu chính sách quyền cho phép.
+- Câu hỏi đọc hiểu cần đáp án, giải thích và nguồn/phiên bản; không tính điểm TOEIC chính thức.
+- Cho phép tiếp cận bằng bàn phím, điều chỉnh cỡ chữ và tương phản; không bắt buộc màu sắc để phân biệt đúng/sai.
+
+**Tiêu chí nghiệm thu:**
+- Given học viên mở dashboard, then mục tiêu học từ và số từ đến hạn được hiển thị trước nội dung luyện đề.
+- Given học viên lọc truyện/tin theo trình độ và chủ đề, then danh sách chỉ gồm nội dung phù hợp bộ lọc.
+- Given học viên lưu một từ trong bài đọc, then từ xuất hiện trong danh sách ôn cùng nghĩa, ví dụ và liên kết nguồn/ngữ cảnh.
+- Given học viên lưu lặp cùng từ và version, then hệ thống cập nhật một Review Item hiện có.
+- Given một tin được xuất bản, then trang chi tiết hiển thị nguồn, ngày đăng, URL và trạng thái quyền sử dụng.
+- Given học viên hoàn thành câu hỏi hiểu bài, then hệ thống lưu lựa chọn và giải thích mà không gán đây là điểm thi TOEIC chính thức.
+
+### FR-16 — Học từ vựng qua truyện ngắn và tin tức tiếng Anh
+
+**Mục tiêu:** đặt việc tích lũy và ôn từ vựng làm hoạt động học chính; giúp học viên gặp lại từ trong ngữ cảnh truyện ngắn và bài tin tiếng Anh theo trình độ.
+
+**Tác nhân:** học viên, biên tập viên nội dung, reviewer.
+
+**Dữ liệu vào:** trình độ CEFR/TOEIC, chủ đề, thời lượng đọc, bài đọc đã chọn, từ được lưu, câu trả lời câu hỏi hiểu bài.
+
+**Dữ liệu ra:** tiến độ đọc, từ vựng cá nhân, lịch ôn, kết quả hiểu bài, lịch sử nội dung đã đọc.
+
+**Luồng chính:**
+1. Dashboard ưu tiên mục tiêu từ mới, số từ đến hạn ôn và nút bắt đầu phiên học từ vựng.
+2. Học viên mở thư viện truyện ngắn hoặc tin tức, lọc theo cấp độ, chủ đề, thời lượng và trạng thái đã đọc.
+3. Hệ thống hiển thị bài đọc có cấp độ, thời lượng ước tính, số từ mới, nguồn/tác giả và ngày xuất bản khi áp dụng.
+4. Trong lúc đọc, học viên mở nghĩa, ví dụ hoặc phát âm của từ; chọn lưu để thêm từ vào Review Item cá nhân.
+5. Sau bài đọc, học viên trả lời câu hỏi hiểu ý chính/chi tiết và nhận giải thích.
+6. Hệ thống lưu trạng thái đọc, kết quả câu hỏi, từ đã lưu và đưa từ đến hạn vào lịch ôn/dashboard.
+7. Học viên có thể tiếp tục bài đọc sau hoặc mở danh sách từ vựng đã lưu để ôn bằng flashcard.
+
+**Quy tắc và ngoại lệ:**
+- Trải nghiệm từ vựng là nội dung chính; truyện và tin tức là ngữ cảnh đọc để củng cố từ.
+- Nội dung có nhãn trình độ, chủ đề, thời lượng, ngôn ngữ, trạng thái xuất bản và phiên bản.
+- Tin tức phải lưu nguồn, tác giả/tổ chức phát hành, ngày đăng, URL gốc, quyền sử dụng và ngày rà soát. Chỉ nhập toàn văn khi giấy phép cho phép; nếu không, hiển thị phần trích dẫn được phép và liên kết rõ tới bài gốc.
+- Không trình bày nội dung mẫu hoặc nội dung tổng hợp như tin tức mới có thật. Bản demo phải gắn nhãn minh họa.
+- Từ đã lưu gắn với user và phiên bản nội dung; thao tác lưu lặp không tạo bản trùng.
+- Nội dung bị gỡ không làm mất lịch sử học; bài đọc cần thông báo không còn khả dụng và giữ snapshot nếu chính sách quyền cho phép.
+- Câu hỏi đọc hiểu cần đáp án, giải thích và nguồn/phiên bản; không tính điểm TOEIC chính thức.
+- Hỗ trợ bàn phím, điều chỉnh cỡ chữ và tương phản; không dùng màu sắc làm cách duy nhất để phân biệt đúng/sai.
+
+**Tiêu chí nghiệm thu:**
+- Given học viên mở dashboard, then mục tiêu học từ và số từ đến hạn được hiển thị trước nội dung luyện đề.
+- Given học viên lọc truyện/tin theo trình độ và chủ đề, then danh sách chỉ gồm nội dung phù hợp bộ lọc.
+- Given học viên lưu một từ trong bài đọc, then từ xuất hiện trong danh sách ôn cùng nghĩa, ví dụ và liên kết nguồn/ngữ cảnh.
+- Given học viên lưu lặp cùng từ và version, then hệ thống cập nhật một Review Item hiện có.
+- Given một tin được xuất bản, then trang chi tiết hiển thị nguồn, ngày đăng, URL và trạng thái quyền sử dụng.
+- Given học viên hoàn thành câu hỏi hiểu bài, then hệ thống lưu lựa chọn và giải thích mà không gán đây là điểm thi TOEIC chính thức.
+
 ## 6. Quy tắc chấm điểm và đề thi
 
 1. Bảng quy đổi điểm phải là version độc lập, có nguồn, người duyệt, ngày hiệu lực và bộ đề áp dụng.
@@ -515,6 +591,12 @@ TOEIC L&R có 200 câu trắc nghiệm: Listening 100 câu trong 45 phút, gồm
 | Attempt / Response | user bắt đầu attempt; attempt có responses | id, user, form version, status, timestamps |
 | Enrollment / Lesson Progress | ghi tiến độ theo user và course | user id, course id, lesson id, percent |
 | Review Item | user lên lịch ôn câu hoặc từ | user id, content version, due date, interval |
+| Reading Content | truyện/tin có nhiều đoạn, từ vựng và câu hỏi hiểu bài | type, level, topic, version, status |
+| Content Source / License | xác định xuất xứ và quyền của bài đọc/media | publisher, author, URL, published date, license, attribution |
+| Reading Progress | user lưu tiến độ và kết quả đọc theo version | user id, content version, progress, quiz result, timestamps |
+| Reading Content | truyện/tin có nhiều đoạn, từ vựng và câu hỏi hiểu bài | type, level, topic, version, status |
+| Content Source / License | xác định xuất xứ và quyền của bài đọc/media | publisher, author, URL, published date, license, attribution |
+| Reading Progress | user lưu tiến độ và kết quả đọc theo version | user id, content version, progress, quiz result, timestamps |
 | Study Plan / Task | plan có nhiều task có trạng thái | user id, source signal, due date, status |
 | Audit Log | ghi thao tác nhạy cảm của admin/editor | actor id, action, entity, before/after |
 
@@ -564,3 +646,4 @@ Không chuyển trạng thái submitted/timed_out trở lại in_progress.
 3. ETS Global, [Discover the TOEIC Test App](https://www.etsglobal.org/nc/en/content/toeic-test-application)
 4. YBM, [ETS TOEIC BOOKS app listing](https://play.google.com/store/apps/details?id=com.YBMSisa.ETSbook)
 5. TOEIC Test Pro, [Google Play listing](https://play.google.com/store/apps/details?id=com.youredu.newtoeic) — tính năng theo mô tả nhà phát hành; listing nêu ứng dụng không được ETS chứng thực.
+
