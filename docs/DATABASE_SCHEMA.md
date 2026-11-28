@@ -1,0 +1,45 @@
+# Schema PostgreSQL của TOEIC Flow
+
+Thiết kế dựa trên [kiến trúc MVP](ARCHITECTURE.md) và [đặc tả chức năng](TOEIC_FUNCTIONAL_SPEC.md). Hai mục FR-16 và các dòng thực thể đọc bị lặp trong đặc tả được ánh xạ vào cùng một module đọc. Mã FR bên dưới theo đặc tả chức năng chi tiết.
+
+## Quan hệ chính
+
+| Phạm vi | Quan hệ và ràng buộc |
+|---|---|
+| FR-01, 02, 14 | `auth.users → profiles → role_assignments`. Một profile có thể có nhiều vai trò. Quyền theo phạm vi và thủ tục cấp quyền thuộc bước Auth/RLS. `audit_logs` chỉ thêm bản ghi và cho phép JSONB chứa trường thay đổi phục vụ audit. |
+| FR-03, 05 | `content_versions → course_versions → course_modules → lessons → lesson_activities`. Enrollment ghim bản khóa học. FK kép buộc bài trong `lesson_progress` thuộc chính bản mà học viên ghi danh. |
+| FR-06, 08 | `question_versions → choices`, tùy chọn ghim `passage_versions`. Chỉ mục có điều kiện giới hạn một đáp án đúng. Xuất bản yêu cầu ít nhất hai lựa chọn và một đáp án đúng. |
+| FR-04, 09–11 | `test_forms → test_sections → test_items → question_versions`. `attempts` ghim form và mode, còn `responses` phải khớp cả vị trí lẫn phiên bản câu hỏi và lựa chọn. `score_table_versions → score_bands` lưu quy đổi theo phần. `attempt_results` lưu một điểm chốt cho mỗi lượt. |
+| FR-07 | `vocabulary_entries → vocabulary_examples`. `review_items` thuộc học viên và trỏ tới đúng một phiên bản từ hoặc câu hỏi. Unique constraints chống lưu trùng. `review_events` ghi lịch sử và khóa chống lặp. |
+| FR-16 | `reading_contents → reading_sections / reading_questions / reading_words`. `reading_progress` ghim phiên bản và đoạn đã đọc. `reading_responses` chỉ chấp nhận lựa chọn từ câu đã gắn với bài. |
+| FR-08, 15, 16 | `content_sources → content_licenses → media_assets` và `version_media`. Phiên bản bài đọc, đoạn văn, câu hỏi và bảng điểm có FK tới quyền dùng. `content_reports` trỏ tới một bản nội dung hoặc một asset và có hàng đợi theo trạng thái. |
+| FR-12, 13 | `profiles → study_plans → study_tasks` và `notification_preferences → notification_events`. Mỗi học viên có tối đa một kế hoạch đang dùng. Khóa theo học viên, kênh và sự kiện chống lên lịch thông báo trùng. |
+
+Dùng UUID cho thực thể, khóa ghép cho quan hệ theo vị trí hoặc quyền sở hữu, `timestamptz` cho thời điểm và `date` cho lịch học theo ngày. Nội dung, đáp án và tiến độ nằm trong bảng quan hệ riêng.
+
+## Vòng đời và snapshot
+
+- `content` là danh tính lâu dài theo loại và slug. `content_versions` có số revision duy nhất trong từng nội dung. Schema dùng chung header phiên bản, còn từng loại có bảng payload riêng với FK kiểm tra đúng loại.
+- Revision bắt đầu ở `draft`, qua `in_review` rồi mới `published`. Xuất bản cần hai profile khác nhau cho tác giả và người duyệt. Trả bản về nháp được hỗ trợ. Kiểm tra người dùng có quyền duyệt thuộc lớp dịch vụ sau này.
+- Sau xuất bản, trigger chặn sửa hoặc xóa header và các bảng con, kể cả thêm đáp án, đoạn đọc hoặc câu vào đề cũ. Các thao tác với payload khóa dòng phiên bản để phối hợp với thao tác xuất bản. Thay nội dung bằng revision mới. Gỡ revision bằng `withdrawn_at` một chiều và ẩn toàn bộ nội dung bằng `archived_at`. Các bản ghi lịch sử giữ nguyên FK.
+- Nguồn, giấy phép và metadata media là bản ghi chỉ thêm. Cập nhật quyền hoặc thay file bằng bản ghi mới và khóa object mới. Dịch vụ phát media phải kiểm tra quyền hiện hành trước khi cấp URL. Tin cần URL, ngày đăng và ngày rà soát. `link_only` không có đoạn văn trong DB, còn độ dài trích đoạn cần biên tập viên kiểm tra.
+- Đề full mock kiểm tra đủ 100 câu mỗi phần, đủ 7 Part và thời lượng 45/75 phút. Trả lời chỉ được ghi khi lượt còn mở và chưa qua hạn. Revision cũ không ghi đè revision mới. Chốt lượt và tạo kết quả trong một giao dịch ở lớp chấm điểm. Hiệu chuẩn thang điểm, công thức chấm, timeout job và regrade thuộc các bước nghiệp vụ sau.
+- Phần luyện tập có thể tạo form snapshot dành riêng cho lượt ở lớp dịch vụ sau này. Contract phải kiểm tra quyền sử dụng, phân biệt form nội bộ với đề công khai và xử lý việc lưu lựa chọn khi có nhiều thiết bị.
+
+## Quyền truy cập ở giai đoạn schema
+
+Schema `toeic` nằm ngoài danh sách schema Data API trong cấu hình local. Migration thu hồi quyền `PUBLIC`, `anon` và `authenticated`. Auth user do Supabase quản lý. Bước Auth/RLS sẽ quy định đồng bộ profile, đưa các bảng hoặc view cần thiết ra API, cấp grants và kiểm thử policies theo thao tác. Answer keys và audit cần giữ riêng tư. Schema hiện chưa nối ứng dụng hoặc cấp quyền người học.
+
+## Chạy trên Supabase local
+
+Cần Supabase CLI, Docker và `psql`. Chạy từ thư mục gốc trong một local stack dành cho dự án.
+
+```bash
+supabase start
+supabase db reset --local
+psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -v ON_ERROR_STOP=1 -f supabase/seeds/demo.sql
+```
+
+`db reset --local` dựng lại database cục bộ và xóa dữ liệu cục bộ hiện có. CLI áp dụng migrations theo timestamp và theo dõi lịch sử. Mỗi migration dùng một transaction. Muốn thay đổi schema đã áp dụng, thêm migration mới. Seed bị tắt tự động trong `config.toml`. Lệnh `psql` ở trên nạp thủ công hai bản nháp có nhãn `[DEMO]`, một từ và một truyện ngắn. Có thể chạy lại seed trên cùng database mà không tạo bản ghi trùng.
+
+Đã chạy toàn bộ SQL bằng PostgreSQL nhúng PGlite với mô phỏng tối thiểu bảng `auth.users` và hai role Supabase. Kiểm tra bao gồm chạy lặp seed, phụ thuộc khi xuất bản, chặn sửa/xóa snapshot và quyền truy cập schema. Việc khởi động Supabase CLI với Docker, tích hợp Auth/Storage và kiểm tra RLS đầy đủ thuộc môi trường tiếp theo.
