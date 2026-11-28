@@ -71,3 +71,21 @@ cp -n .env.example .env.local
 Điền URL, publishable/anon key và service-role key của **local** từ `supabase status` vào các biến tương ứng. Các biến trong file mẫu chỉ được đọc trên server. Chạy `npm run dev`, mở http://localhost:3000/register. Dùng hộp thư local theo URL Mailpit trong `supabase status` để xác minh email, sau đó thử đăng nhập, lưu hồ sơ, đăng xuất, yêu cầu đặt lại mật khẩu và đăng nhập lại bằng mật khẩu mới. Cấu hình template email sử dụng SiteURL, TokenHash và bước xác nhận bằng POST. Cần giữ SiteURL trùng origin của ứng dụng.
 
 Kiểm tra tự động bằng `npm run lint`, `npm run typecheck`, `npm run build`, sau đó `npm run test:auth`. Bộ kiểm thử dùng PostgreSQL nhúng và Next.js production server với Auth/PostgREST mô phỏng qua HTTP.
+
+## RLS và phạm vi nội dung
+
+Migration `20261128000600_rls.sql` bật RLS trên toàn bộ 42 bảng trong schema toeic. PostgREST dùng view `security_invoker` trong public và RPC có tham số giới hạn. Schema toeic không nằm trong danh sách schema REST. GRANT theo cột giới hạn trường được sửa; policy lọc bản ghi; RPC nghiệp vụ kiểm tra lại actor từ phiên. Route GET /api/attempts/[id] lọc cả ID và chủ sở hữu với JWT của người gọi. ID không tồn tại hoặc thuộc tài khoản khác cùng trả 404.
+
+| Dữ liệu | Quyền hiện tại |
+|---|---|
+| Hồ sơ, role, audit | RPC chính chủ và RPC quản trị của FR-01/02. Bảng gốc đóng. |
+| Tiến độ, lịch ôn, thông báo | Chỉ chủ sở hữu hoạt động đọc. Cho phép sửa tiến độ bài học, vị trí đọc, ghi chú/trạng thái lưu trữ mục ôn và tùy chọn thông báo. Khóa sở hữu, lịch gửi, sự kiện, kết quả và lịch sử do server quản lý. |
+| Lượt thi, phản hồi, kết quả | Đọc theo chủ lượt thi. save_response khóa lượt thi, suy ra phiên bản câu hỏi và dùng trigger kiểm tra thời hạn, trạng thái và revision. Các trường điểm, thời điểm bắt đầu và trạng thái nộp đóng ghi trực tiếp. |
+| Danh mục, khóa học, bài đọc, từ vựng | Phiên bản đã xuất bản, đã đến giờ, chưa thu hồi, nội dung chưa lưu trữ và quyền sử dụng còn hạn. Draft/review chỉ hiện khi role editor/reviewer và scope loại nội dung cùng khớp. |
+| Biên tập | Admin dùng set_editorial_scope cấp/thu hồi phạm vi theo loại. save_word tạo/sửa từ vựng nháp của chính tác giả. transition_revision kiểm tra phạm vi, trạng thái và tác giả độc lập trước xuất bản. Admin dùng archive_content để lưu trữ; scope, xuất bản và lưu trữ đều có audit cùng giao dịch. |
+| Ngân hàng đề, đáp án, bảng quy đổi, giấy phép, media, báo cáo nội dung | Bảng gốc đóng. Chưa cấp API đọc payload đề/đáp án, sửa bảng điểm hay vận hành hàng đợi báo cáo. Các loại nội dung ngoài từ vựng chưa có API sửa payload đã kiểm định. |
+| Storage | Giả định project dành riêng cho TOEIC. Migration dừng nếu có bucket public hoặc thiếu RLS; restrictive policy chặn các thao tác của anon/authenticated dù có policy cho phép khác. Chờ quy tắc bucket, quyền sở hữu file và cấp URL có hạn trước khi mở đọc/ghi. Người vận hành cần duy trì bucket private. |
+
+Các quyền chưa mở gồm tạo attempt, ghi điểm, khởi tạo tiến độ và review item. Các module tương ứng cần xác định quy tắc thời gian, enrollment và liên kết phiên bản rồi bổ sung RPC giao dịch. Phạm vi hiện tại là loại nội dung; nếu cần phân vùng theo tổ chức/khóa học phải bổ sung khóa phân vùng và test trước khi cấp scope.
+
+Kiểm tra cục bộ bằng `supabase migration up --local` trên project local riêng, rồi `npm run build && npm run test:auth`. Bộ SQL test thực thi migrations và đổi role SQL trên PGlite; Storage dùng fixture hai bảng và policy permissive để kiểm tra restrictive policy. Bộ HTTP chạy Next production với Auth/PostgREST mô phỏng. Chưa kiểm chứng đường tải file hoặc signed URL qua Storage service thật.

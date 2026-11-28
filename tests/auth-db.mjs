@@ -1,3 +1,4 @@
+import { storageFixture } from './storage-fixture.mjs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile, readdir } from 'node:fs/promises';
@@ -8,6 +9,7 @@ test('quyền RPC, hồ sơ chính chủ và lịch sử cấp/thu hồi quyền
     await db.exec(`create role authenticated;create role anon;create role service_role;create schema auth;
  create table auth.users(id uuid primary key,raw_user_meta_data jsonb);
  create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;`);
+    await db.exec(storageFixture);
     for (const file of (await readdir('supabase/migrations')).sort())
       await db.exec(await readFile('supabase/migrations/' + file, 'utf8'));
     const ids = Array.from(

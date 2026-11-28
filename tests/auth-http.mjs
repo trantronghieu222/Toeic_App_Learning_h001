@@ -66,6 +66,14 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       res.end(JSON.stringify({ id, roles: [role] }));
       return;
     }
+    if (req.url.startsWith('/rest/v1/my_attempts?')) {
+      const params = new URL(req.url, 'http://localhost').searchParams;
+      const own =
+        params.get('profile_id') === 'eq.' + id &&
+        params.get('id') === 'eq.' + id;
+      res.end(JSON.stringify(own ? [{ id, profile_id: id }] : []));
+      return;
+    }
     res.writeHead(404).end('{}');
   });
   backend.listen(0, '127.0.0.1');
@@ -127,6 +135,17 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.ok(ready, 'Chạy npm run build trước khi kiểm thử HTTP');
     assert.equal((await call('/api/profile')).status, 401);
     assert.equal((await call('/api/admin/roles', null, 'POST')).status, 401);
+    assert.equal((await call('/api/attempts/' + id)).status, 401);
+    assert.equal((await call('/api/attempts/' + id, 'learner')).status, 200);
+    assert.equal(
+      (
+        await call(
+          '/api/attempts/22222222-2222-4222-8222-222222222222',
+          'learner',
+        )
+      ).status,
+      404,
+    );
     for (const role of Object.keys(cookies)) {
       assert.equal((await call('/api/profile', role)).status, 200, role);
       assert.equal((await call('/api/profile?id=other', role)).status, 403);
