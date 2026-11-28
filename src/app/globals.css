@@ -326,3 +326,18 @@ video {
   width: 100%;
   max-width: 720px;
 }
+
+.practice-image {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+}
+.practice-feedback {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--purple-pale);
+  border-radius: 12px;
+  margin: var(--space-md) 0;
+}
