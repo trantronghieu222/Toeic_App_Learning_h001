@@ -1,17 +1,19 @@
 import { notFound } from 'next/navigation';
 import { requirePage } from '@/features/auth/server';
-import { published, uuid } from '@/features/learner/data';
+import { uuid } from '@/features/learner/data';
 import {
   LearnerPage,
   LoadFailure,
   Panel,
   StudyLink,
 } from '@/features/learner/view';
+import { courseLesson, courseOutline } from '@/features/courses/data';
+import { CourseLesson } from '@/features/courses/lesson';
 
-import { WordList } from '@/features/vocabulary/display';
 import { catalog } from '@/features/vocabulary/data';
+import { WordList } from '@/features/vocabulary/display';
 
-export const metadata = { title: 'Tổng quan bài học' };
+export const metadata = { title: 'Bài học' };
 
 export default async function Page({
   params,
@@ -21,47 +23,37 @@ export default async function Page({
   const { client } = await requirePage();
   const { versionId, lessonId } = await params;
   if (!uuid.test(versionId) || !uuid.test(lessonId)) notFound();
-
-  const [course, lesson, words] = await Promise.all([
-    published(client, 'course').eq('id', versionId).maybeSingle(),
-    client
-      .from('lessons')
-      .select('title,body')
-      .eq('version_id', versionId)
-      .eq('id', lessonId)
-      .maybeSingle(),
-    catalog(client, { source: { type: 'lesson', id: lessonId } }),
-  ]);
-  if ((!course.error && !course.data) || (!lesson.error && !lesson.data))
+  const lesson = await courseLesson(client, versionId, lessonId);
+  const course = lesson.data ? null : await courseOutline(client, versionId);
+  const words =
+    lesson.data && !lesson.data.archived
+      ? await catalog(client, { source: { type: 'lesson', id: lessonId } })
+      : null;
+  if (!lesson.error && !course?.error && !lesson.data && !course?.data)
     notFound();
-
+  if (!lesson.error && !lesson.data && course?.data?.enrolled) notFound();
   return (
     <LearnerPage
-      title={
-        course.data && lesson.data ? lesson.data.title : 'Tổng quan bài học'
-      }
-      description={course.data?.title ?? 'Nội dung bài học TOEIC'}
+      title={lesson.data?.title ?? 'Bài học TOEIC'}
+      description={lesson.data?.course ?? 'Ghi danh để truy cập bài học.'}
     >
       <div>
-        <StudyLink href={`/courses/${versionId}`}>
+        <StudyLink href={'/courses/' + versionId}>
           Về tổng quan khóa học
         </StudyLink>
       </div>
-      <Panel title="Bài học">
-        {course.error || lesson.error ? (
-          <LoadFailure />
-        ) : (
-          <p className="lesson-body">
-            {lesson.data?.body.trim() || 'Chưa có nội dung bài học.'}
-          </p>
-        )}
-      </Panel>
-      {course.data && lesson.data && (
-        <Panel title="Từ vựng trong bài">
-          {words.error ? (
-            <LoadFailure />
-          ) : (
-            <>
+      {lesson.error || course?.error ? (
+        <LoadFailure />
+      ) : lesson.data ? (
+        <>
+          <CourseLesson version={versionId} lesson={lesson.data} />
+          {words?.error && (
+            <Panel title="Từ vựng trong bài">
+              <LoadFailure />
+            </Panel>
+          )}
+          {!!words?.data.length && (
+            <Panel title="Từ vựng trong bài">
               <WordList
                 words={words.data.slice(0, 6)}
                 source={{ type: 'lesson', id: lessonId }}
@@ -71,9 +63,11 @@ export default async function Page({
                   Xem tất cả từ trong bài
                 </StudyLink>
               )}
-            </>
+            </Panel>
           )}
-        </Panel>
+        </>
+      ) : (
+        <p>Hãy ghi danh từ trang tổng quan để mở nội dung bài.</p>
       )}
     </LearnerPage>
   );

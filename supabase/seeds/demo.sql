@@ -48,4 +48,30 @@ select 'ee000000-0000-4000-8000-000000000031', id, 1, 'ee000000-0000-4000-8000-0
   'Mia found the office key beside a note about her next appointment.', 'appointment'
 from toeic.content_versions where id = 'ee000000-0000-4000-8000-000000000012' and status = 'draft'
 on conflict (id) do nothing;
+-- Course data remains a draft until local editor and reviewer accounts publish it.
+insert into toeic.content(id,kind,slug,is_demo)
+values('ee000000-0000-4000-8000-000000000041','course','demo-office-toeic',true) on conflict(id) do nothing;
+insert into toeic.content_versions(id,content_id,kind,revision,title)
+select 'ee000000-0000-4000-8000-000000000042',id,'course',1,'[DEMO] TOEIC Office English'
+from toeic.content where id='ee000000-0000-4000-8000-000000000041' on conflict(id) do nothing;
+insert into toeic.course_versions(version_id,summary,level,goal_score,duration_minutes)
+select id,'Luyện đọc thông báo văn phòng và xác nhận lịch hẹn. Nội dung tự biên soạn.','A2',450,12
+from toeic.content_versions where id='ee000000-0000-4000-8000-000000000042' and status='draft' on conflict do nothing;
+insert into toeic.course_modules(id,version_id,position,title)
+select 'ee000000-0000-4000-8000-000000000043',version_id,1,'Office routines'
+from toeic.course_versions join toeic.content_versions on id=version_id
+where version_id='ee000000-0000-4000-8000-000000000042' and status='draft' on conflict do nothing;
+insert into toeic.lessons(id,version_id,module_id,position,title,body)
+select lessons.id,m.version_id,m.id,lessons.position,lessons.title,lessons.body
+from toeic.course_modules m join toeic.content_versions v on v.id=m.version_id
+cross join (values
+  ('ee000000-0000-4000-8000-000000000044'::uuid,1,'Read an office notice','Read the time and location in an office announcement.'),
+  ('ee000000-0000-4000-8000-000000000045'::uuid,2,'Confirm an appointment','Practice identifying the purpose of a short office message.')
+) lessons(id,position,title,body)
+where m.id='ee000000-0000-4000-8000-000000000043' and v.status='draft' on conflict do nothing;
+insert into toeic.lesson_activities(id,version_id,lesson_id,position,activity_kind,body)
+select 'ee000000-0000-4000-8000-000000000046',l.version_id,l.id,1,'text',
+  'The office will close at 3 p.m. on Friday. Please collect any packages before 2:30 p.m.'
+from toeic.lessons l join toeic.content_versions v on v.id=l.version_id
+where l.id='ee000000-0000-4000-8000-000000000044' and v.status='draft' on conflict do nothing;
 commit;
