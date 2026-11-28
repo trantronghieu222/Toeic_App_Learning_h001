@@ -6,6 +6,7 @@ import {
   Panel,
   StudyLink,
 } from '@/features/learner/view';
+import { vocabularyStats } from '@/features/vocabulary/data';
 import { displayDate, displayTimeZone } from '@/features/learner/dates';
 
 export const metadata = { title: 'Tổng quan' };
@@ -22,14 +23,8 @@ export default async function Page() {
   const datePart = (type: string) =>
     todayParts.find((part) => part.type === type)?.value;
   const today = `${datePart('year')}-${datePart('month')}-${datePart('day')}`;
-  const [due, tasks, story, news] = await Promise.all([
-    client
-      .from('review_items')
-      .select('id', { count: 'exact', head: true })
-      .eq('profile_id', account.id)
-      .is('archived_at', null)
-      .not('word_version_id', 'is', null)
-      .lte('due_at', now.toISOString()),
+  const [vocabulary, tasks, story, news] = await Promise.all([
+    vocabularyStats(client),
     studyTasks(client, account.id, 3, today),
     published(client, 'story').limit(1).maybeSingle(),
     published(client, 'news').limit(1).maybeSingle(),
@@ -47,12 +42,19 @@ export default async function Page() {
               <dd>Chưa thiết lập</dd>
             </div>
             <div>
+              <dt>Từ đã ôn hôm nay</dt>
+              <dd>{vocabulary.data?.reviewed_today ?? '—'}</dd>
+            </div>
+            <div>
               <dt>Từ đến hạn ôn</dt>
-              <dd>{due.count ?? '—'}</dd>
+              <dd>{vocabulary.data?.due ?? '—'}</dd>
             </div>
           </dl>
-          {due.error && <LoadFailure />}
-          <StudyLink href="/vocabulary">Mở từ vựng</StudyLink>
+          {(vocabulary.error || !vocabulary.data) && <LoadFailure />}
+          <div className="learner-actions">
+            <StudyLink href="/vocabulary">Khám phá từ mới</StudyLink>
+            <StudyLink href="/vocabulary/review">Ôn flashcard</StudyLink>
+          </div>
         </Panel>
         <Panel title="Lịch học sắp tới">
           {tasks.error ? (

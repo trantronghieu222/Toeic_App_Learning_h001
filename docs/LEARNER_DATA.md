@@ -4,7 +4,7 @@ Các trang yêu cầu phiên đã xác minh và dùng Supabase client theo phiê
 
 | Trang | Nguồn hiện có | Hợp đồng cần bổ sung |
 | --- | --- | --- |
-| Tổng quan | `my_account`, số `review_items` từ vựng đến hạn, `study_plans`/`study_tasks`, truyện và tin mới xuất bản trong `content_catalog` | Prompt 7 cần trả mục tiêu từ mới và mục tiêu ôn mỗi ngày, số đã thực hiện theo ngày và múi giờ học viên. Prompt 8 cần route bài đọc theo phiên bản để mở trực tiếp từng gợi ý. |
+| Tổng quan | `my_account`, `vocabulary_stats`, `study_plans`/`study_tasks`, truyện và tin mới xuất bản trong `content_catalog` | Mục tiêu từ mới hằng ngày cần cấu hình riêng. Số từ đến hạn và số đã ôn trong ngày lấy từ API từ vựng. Prompt 8 cần route bài đọc theo phiên bản để mở trực tiếp từng gợi ý. |
 | Hồ sơ | `my_account` và `save_my_profile` | Đọc hồ sơ sau khi xác thực. RPC lưu trả lỗi hoặc xác nhận từ database. |
 | Thông báo | `notification_events` và `notification_preferences` | Prompt 13 cần trả tiêu đề, nội dung và đường dẫn đích của thông báo. Thao tác đánh dấu đã đọc cần kiểm tra quyền sở hữu và hỗ trợ gọi lặp. |
 | Kế hoạch học | View kế hoạch hiện hành và nhiệm vụ | Prompt 13 cần thao tác tạo kế hoạch và cập nhật trạng thái nhiệm vụ theo quyền chủ sở hữu. |
@@ -12,3 +12,5 @@ Các trang yêu cầu phiên đã xác minh và dùng Supabase client theo phiê
 | Kết quả | `my_attempts` và `attempt_results` | Prompt 10–12 cần các luồng luyện tập, thi và chấm điểm để sinh dữ liệu. Chi tiết kết quả theo câu cần kiểm tra quyền chủ sở hữu và chỉ trả lời giải khi được phép. |
 
 Khi hợp đồng chưa có, giao diện hiển thị dữ liệu đọc sẵn có hoặc trạng thái tương ứng. Kết quả thi hiển thị điểm ước tính chỉ khi database có giá trị.
+
+Xem [API từ vựng](VOCABULARY_API.md) để tích hợp dữ liệu học và ôn từ vào các trang học viên.
