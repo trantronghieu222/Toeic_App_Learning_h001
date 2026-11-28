@@ -47,6 +47,21 @@ export default async function Page({
     notebook(client, mode, (page - 1) * pageSize),
     vocabularyStats(client),
   ]);
+  const sourceResult = items.data.length
+    ? await client.rpc('my_reading_word_sources', {
+        items: items.data.slice(0, pageSize).map((item) => item.id),
+      })
+    : null;
+  const sources =
+    (sourceResult?.data as
+      | {
+          item_id: string;
+          version_id: string;
+          title: string;
+          mark_id: string;
+          sentence: string;
+        }[]
+      | null) ?? [];
   return (
     <LearnerPage
       title="Sổ từ cá nhân"
@@ -78,6 +93,7 @@ export default async function Page({
         )}
       </Panel>
       <Panel title={modes[mode]}>
+        {sourceResult?.error && <LoadFailure />}
         <nav className="learner-actions" aria-label="Lọc sổ từ">
           {Object.entries(modes).map(([key, label]) => (
             <a
@@ -113,6 +129,18 @@ export default async function Page({
                     {item.last_rating !== null &&
                       ` · Lần gần nhất: ${ratings[item.last_rating]}`}
                   </p>
+                  {sources
+                    .filter((source) => source.item_id === item.id)
+                    .map((source) => (
+                      <blockquote key={source.mark_id}>
+                        <p lang="en">{source.sentence}</p>
+                        <StudyLink
+                          href={`/reading/${source.version_id}#word-${source.mark_id}`}
+                        >
+                          {source.title}
+                        </StudyLink>
+                      </blockquote>
+                    ))}
                   <NotebookEditor id={item.id} initialNote={item.note ?? ''} />
                 </li>
               ))}
