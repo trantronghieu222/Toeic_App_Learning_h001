@@ -95,6 +95,84 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname.startsWith('/rest/v1/rpc/course_')) {
+      const course = {
+        id,
+        title: 'Khóa kiểm thử',
+        summary: 'Giới thiệu kiểm thử',
+        level: 'B1',
+        goal_score: 650,
+        duration_minutes: 30,
+        is_demo: true,
+        archived: false,
+        enrolled: true,
+      };
+      switch (url.pathname.split('/').at(-1)) {
+        case 'course_catalog':
+          res.end(JSON.stringify(learnerData === 'filled' ? [course] : []));
+          return;
+        case 'course_outline':
+          res.end(
+            JSON.stringify(
+              learnerData === 'filled'
+                ? {
+                    ...course,
+                    revision: 1,
+                    resume: id,
+                    modules: [
+                      {
+                        id,
+                        title: 'Chủ đề kiểm thử',
+                        lessons: [{ id, title: 'Bài kiểm thử', percent: null }],
+                      },
+                    ],
+                  }
+                : null,
+            ),
+          );
+          return;
+        case 'course_lesson':
+          res.end(
+            JSON.stringify(
+              learnerData === 'filled'
+                ? {
+                    id,
+                    title: 'Bài kiểm thử',
+                    course: course.title,
+                    body: 'Nội dung bài kiểm thử',
+                    archived: false,
+                    started: false,
+                    percent: 0,
+                    next: null,
+                    activities: [
+                      {
+                        id,
+                        kind: 'media',
+                        required: true,
+                        available: false,
+                        mime: 'audio/mpeg',
+                      },
+                    ],
+                  }
+                : null,
+            ),
+          );
+          return;
+        case 'course_editorial':
+          res.end(
+            JSON.stringify({
+              editor: role === 'editor',
+              reviewer: role === 'reviewer',
+              admin: role === 'admin',
+              entries: [],
+            }),
+          );
+          return;
+        case 'course_media_asset':
+          res.end('[]');
+          return;
+      }
+    }
     if (url.pathname === '/rest/v1/rpc/reading_library') {
       res.end(
         JSON.stringify(
@@ -238,16 +316,6 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
         },
       ],
       content_catalog: [{ id, title: 'Khóa kiểm thử' }],
-      course_versions: [{ summary: 'Giới thiệu kiểm thử', level: 'B1' }],
-      course_modules: [{ id, title: 'Chủ đề kiểm thử' }],
-      lessons: [
-        {
-          id,
-          module_id: id,
-          title: 'Bài kiểm thử',
-          body: 'Nội dung bài kiểm thử',
-        },
-      ],
       study_plans: [{ id }],
       study_tasks: [
         {
@@ -394,6 +462,24 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await call('/courses/' + id + '/lessons/' + id, 'learner')
     ).text();
     assert.match(lesson, /aria-current="page" href="\/courses"/);
+    assert.match(lesson, /Nội dung hoặc tệp của hoạt động chưa khả dụng/);
+    assert.match(
+      await (await call('/courses/' + id, 'learner')).text(),
+      /Tiếp tục học/,
+    );
+    const preview = await (
+      await call('/courses/editorial/' + id + '/preview/' + id, 'editor')
+    ).text();
+    assert.match(preview, /Chế độ xem trước không ghi tiến độ/);
+    assert.doesNotMatch(preview, /Lưu bài này để học tiếp/);
+    assert.equal(
+      (await call('/api/courses/' + id + '/media/' + id, 'learner')).status,
+      404,
+    );
+    assert.equal(
+      (await call('/api/courses/' + id + '/media/' + id)).status,
+      401,
+    );
 
     const reading = await (await call('/reading/' + id, 'learner')).text();
     assert.match(reading, /&lt;img src=x onerror=alert\(1\)&gt;/);

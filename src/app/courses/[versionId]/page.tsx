@@ -1,12 +1,14 @@
 import { notFound } from 'next/navigation';
 import { requirePage } from '@/features/auth/server';
-import { published, uuid } from '@/features/learner/data';
+import { uuid } from '@/features/learner/data';
 import {
   LearnerPage,
   LoadFailure,
   Panel,
   StudyLink,
 } from '@/features/learner/view';
+import { courseOutline } from '@/features/courses/data';
+import { CourseAction } from '@/features/courses/controls';
 
 export const metadata = { title: 'Tổng quan khóa học' };
 
@@ -18,75 +20,82 @@ export default async function Page({
   const { client } = await requirePage();
   const { versionId } = await params;
   if (!uuid.test(versionId)) notFound();
-
-  const [course, details, modules, lessons] = await Promise.all([
-    published(client, 'course').eq('id', versionId).maybeSingle(),
-    client
-      .from('course_versions')
-      .select('summary,level')
-      .eq('version_id', versionId)
-      .maybeSingle(),
-    client
-      .from('course_modules')
-      .select('id,title')
-      .eq('version_id', versionId)
-      .order('position'),
-    client
-      .from('lessons')
-      .select('id,module_id,title')
-      .eq('version_id', versionId)
-      .order('position'),
-  ]);
-  if (!course.error && !course.data) notFound();
-
+  const result = await courseOutline(client, versionId);
+  if (!result.error && !result.data) notFound();
+  const course = result.data;
   return (
     <LearnerPage
-      title={course.data?.title ?? 'Tổng quan khóa học'}
-      description={
-        (course.data && details.data?.summary) || 'Xem nội dung và các bài học.'
-      }
+      title={course?.title ?? 'Tổng quan khóa học'}
+      description={course?.summary ?? 'Xem nội dung khóa học.'}
     >
       <div>
         <StudyLink href="/courses">Về danh mục khóa học</StudyLink>
       </div>
-      <Panel title="Nội dung khóa học">
-        {course.error || details.error || modules.error || lessons.error ? (
-          <LoadFailure />
-        ) : (
-          <>
-            {details.data && <p>Trình độ: {details.data.level}</p>}
-            {modules.data.length ? (
-              modules.data.map((module) => {
-                const items = lessons.data.filter(
-                  (lesson) => lesson.module_id === module.id,
-                );
-                return (
-                  <section key={module.id}>
-                    <h3>{module.title}</h3>
-                    {items.length ? (
-                      <ol className="learner-list">
-                        {items.map((lesson) => (
-                          <li key={lesson.id}>
-                            <StudyLink
-                              href={`/courses/${versionId}/lessons/${lesson.id}`}
-                            >
-                              {lesson.title}
-                            </StudyLink>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <p>Chưa có bài học trong phần này.</p>
-                    )}
-                  </section>
-                );
-              })
+      {course ? (
+        <>
+          <Panel title="Thông tin khóa học">
+            <p>
+              {course.is_demo && 'Demo · '}
+              {course.level} · Phiên bản {course.revision}
+              {course.archived && ' · Đã lưu trữ'}
+            </p>
+            {course.goal_score && <p>Mục tiêu TOEIC {course.goal_score}</p>}
+            {course.duration_minutes && (
+              <p>Thời lượng dự kiến {course.duration_minutes} phút</p>
+            )}
+            {course.enrolled ? (
+              course.resume ? (
+                <StudyLink
+                  href={`/courses/${versionId}/lessons/${course.resume}`}
+                >
+                  Tiếp tục học
+                </StudyLink>
+              ) : (
+                <p>Đã hoàn thành tất cả bài học.</p>
+              )
+            ) : (
+              <CourseAction version={versionId} label="Ghi danh khóa học" />
+            )}
+          </Panel>
+          <Panel title="Nội dung khóa học">
+            {course.modules.length ? (
+              course.modules.map((module) => (
+                <section key={module.id}>
+                  <h3>{module.title}</h3>
+                  <ol className="learner-list">
+                    {module.lessons.map((lesson) => (
+                      <li key={lesson.id}>
+                        {course.enrolled ? (
+                          <StudyLink
+                            href={`/courses/${versionId}/lessons/${lesson.id}`}
+                          >
+                            {lesson.title}
+                          </StudyLink>
+                        ) : (
+                          lesson.title
+                        )}
+                        {lesson.percent !== null && (
+                          <>
+                            {' '}
+                            ·{' '}
+                            {lesson.percent === 100
+                              ? 'Hoàn thành'
+                              : `${lesson.percent}%`}
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ))
             ) : (
               <p>Chưa có nội dung bài học.</p>
             )}
-          </>
-        )}
-      </Panel>
+          </Panel>
+        </>
+      ) : (
+        <LoadFailure />
+      )}
     </LearnerPage>
   );
 }

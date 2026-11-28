@@ -309,3 +309,20 @@ audio {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.course-editor,
+.course-editor fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: var(--space-sm) 0;
+  padding: var(--space-sm);
+  min-width: 0;
+}
+.course-editor legend {
+  font-weight: 700;
+}
+video {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+}
