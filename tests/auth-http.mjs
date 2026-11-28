@@ -95,6 +95,81 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/rest/v1/rpc/reading_library') {
+      res.end(
+        JSON.stringify(
+          learnerData === 'filled'
+            ? [
+                {
+                  version_id: id,
+                  title: 'Truyện kiểm thử',
+                  kind: 'story',
+                  is_demo: true,
+                  revision: 1,
+                  level: 'A2',
+                  topic: 'office',
+                  reading_minutes: 2,
+                  publisher: 'Fixture publisher',
+                  attribution: 'Original fixture',
+                  rights_code: 'Original',
+                  usage_mode: 'full',
+                  body_available: true,
+                  original_url: 'javascript:alert(99)',
+                },
+              ]
+            : [],
+        ),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/reading_payload') {
+      res.end(
+        JSON.stringify({
+          sections: [
+            {
+              position: 1,
+              body: 'Read <img src=x onerror=alert(1)> appointment.',
+            },
+          ],
+          marks: [
+            {
+              id,
+              position: 1,
+              word: id,
+              sentence: 'Read <img src=x onerror=alert(1)> appointment.',
+              term: 'appointment',
+              lemma: 'appointment',
+              meaning: 'cuộc hẹn',
+              examples: [],
+            },
+          ],
+          questions: [
+            {
+              id,
+              stem: 'What is the main idea?',
+              skill: 'main_idea',
+              choices: [{ id, body: 'A meeting' }],
+              answer: null,
+            },
+          ],
+        }),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/reading_editorial') {
+      res.end(
+        JSON.stringify({
+          editor: role === 'editor' ? ['story'] : [],
+          reviewer: role === 'reviewer' ? ['story'] : [],
+          entries: [],
+        }),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/my_reading_word_sources') {
+      res.end('[]');
+      return;
+    }
     if (url.pathname === '/rest/v1/rpc/vocabulary_stats') {
       if (learnerData === 'error') {
         res.writeHead(500).end('{}');
@@ -289,6 +364,11 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       ['/vocabulary/' + id, 'English fixture'],
       ['/vocabulary/notebook', 'meeting fixture'],
       ['/vocabulary/review', 'Anh → Việt'],
+      [
+        '/reading?kind=story&level=A2&topic=office&minutes=3',
+        'Truyện kiểm thử',
+      ],
+      ['/reading/' + id, 'What is the main idea?'],
     ]) {
       const guest = await call(route);
       if (guest.headers.has('location')) {
@@ -314,6 +394,29 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await call('/courses/' + id + '/lessons/' + id, 'learner')
     ).text();
     assert.match(lesson, /aria-current="page" href="\/courses"/);
+
+    const reading = await (await call('/reading/' + id, 'learner')).text();
+    assert.match(reading, /&lt;img src=x onerror=alert\(1\)&gt;/);
+    assert.doesNotMatch(reading, /<img src=x onerror=alert\(1\)>/);
+    assert.doesNotMatch(reading, /href="javascript:/i);
+    assert.match(reading, /aria-label="Số đoạn đã lưu"/);
+    assert.match(reading, /<fieldset[^>]*><legend>/);
+    assert.match(reading, new RegExp('href="#word-' + id + '"'));
+    assert.match(reading, /Demo/);
+
+    const deniedEditorial = await call('/reading/editorial', 'learner');
+    if (deniedEditorial.headers.has('location')) {
+      assert.equal(deniedEditorial.headers.get('location'), '/denied');
+    } else {
+      assert.match(
+        await deniedEditorial.text(),
+        /NEXT_REDIRECT;replace;\/denied;/,
+      );
+    }
+    assert.match(
+      await (await call('/reading/editorial', 'editor')).text(),
+      /Lưu bản nháp/,
+    );
 
     learnerData = 'empty';
     assert.match(

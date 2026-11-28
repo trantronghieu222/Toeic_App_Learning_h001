@@ -43,4 +43,9 @@ insert into toeic.reading_words (version_id, word_version_id)
 select id, 'ee000000-0000-4000-8000-000000000011'
 from toeic.content_versions where id = 'ee000000-0000-4000-8000-000000000012' and status = 'draft'
 on conflict do nothing;
+insert into toeic.reading_marks (id, version_id, section_position, word_version_id, sentence, term)
+select 'ee000000-0000-4000-8000-000000000031', id, 1, 'ee000000-0000-4000-8000-000000000011',
+  'Mia found the office key beside a note about her next appointment.', 'appointment'
+from toeic.content_versions where id = 'ee000000-0000-4000-8000-000000000012' and status = 'draft'
+on conflict (id) do nothing;
 commit;

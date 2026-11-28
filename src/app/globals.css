@@ -258,3 +258,54 @@ nav a[aria-current='page'] {
 audio {
   max-width: 100%;
 }
+
+.reading-article {
+  display: grid;
+  gap: var(--space-lg);
+}
+.reading-article section {
+  padding: clamp(var(--space-md), 4vw, var(--space-xl));
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.reading-article .lesson-body {
+  max-width: 72ch;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.reading-mark {
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+.reading-mark mark {
+  border-radius: 4px;
+  background: var(--purple-pale);
+  color: var(--purple-dark);
+}
+.reading-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
+}
+.reading-choices,
+.reading-editor fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: var(--space-md) 0;
+}
+.reading-choices label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+}
+.reading-editor pre,
+.reading-editor textarea,
+.reading-article pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

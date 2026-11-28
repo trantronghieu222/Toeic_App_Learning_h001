@@ -1,11 +1,12 @@
 import { requirePage } from '@/features/auth/server';
-import { published, studyTasks } from '@/features/learner/data';
+import { studyTasks } from '@/features/learner/data';
 import {
   LearnerPage,
   LoadFailure,
   Panel,
   StudyLink,
 } from '@/features/learner/view';
+import { readingLibrary } from '@/features/reading/data';
 import { vocabularyStats } from '@/features/vocabulary/data';
 import { displayDate, displayTimeZone } from '@/features/learner/dates';
 
@@ -26,9 +27,11 @@ export default async function Page() {
   const [vocabulary, tasks, story, news] = await Promise.all([
     vocabularyStats(client),
     studyTasks(client, account.id, 3, today),
-    published(client, 'story').limit(1).maybeSingle(),
-    published(client, 'news').limit(1).maybeSingle(),
+    readingLibrary(client, { kind_filter: 'story' }),
+    readingLibrary(client, { kind_filter: 'news' }),
   ]);
+  const storyEntry = story.data[0];
+  const newsEntry = news.data[0];
   return (
     <LearnerPage
       title={`Chào ${account.display_name}`}
@@ -82,17 +85,33 @@ export default async function Page() {
             <div>
               <dt>Truyện ngắn</dt>
               <dd>
-                {story.error
-                  ? 'Không tải được'
-                  : (story.data?.title ?? 'Chưa có truyện xuất bản')}
+                {story.error ? (
+                  'Không tải được'
+                ) : storyEntry ? (
+                  <StudyLink href={'/reading/' + storyEntry.version_id}>
+                    {storyEntry.is_demo && 'Demo · '}
+                    {storyEntry.title}
+                  </StudyLink>
+                ) : (
+                  'Chưa có truyện xuất bản'
+                )}
               </dd>
             </div>
             <div>
               <dt>Tin tức</dt>
               <dd>
-                {news.error
-                  ? 'Không tải được'
-                  : (news.data?.title ?? 'Chưa có tin xuất bản')}
+                {news.error ? (
+                  'Không tải được'
+                ) : newsEntry ? (
+                  <StudyLink href={'/reading/' + newsEntry.version_id}>
+                    {newsEntry.is_demo && 'Demo · '}
+                    {newsEntry.title}
+                    {newsEntry.original_published_on &&
+                      ' · ' + displayDate(newsEntry.original_published_on)}
+                  </StudyLink>
+                ) : (
+                  'Chưa có tin xuất bản'
+                )}
               </dd>
             </div>
           </dl>
