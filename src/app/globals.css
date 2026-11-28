@@ -1,0 +1,132 @@
+:root {
+  --ink: #202733;
+  --muted: #75808d;
+  --line: #e9e9ee;
+  --paper: #fff;
+  --canvas: #f7f7fa;
+  --purple: #6654d9;
+  --purple-dark: #493ab1;
+  --purple-pale: #efedff;
+  --mint: #dff6ec;
+  --green: #228b66;
+  --orange: #f2a65a;
+  --rose: #f4e3ea;
+  --blue: #e4f2f8;
+  --shadow: 0 12px 38px rgba(33, 37, 59, 0.07);
+  --radius: 20px;
+  --font-ui: Inter, ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 7px;
+  --space-sm: 11px;
+  --space-md: 17px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --breakpoint-wide: 1150px;
+  --breakpoint-tablet: 820px;
+  --breakpoint-phone: 580px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 14px/1.5 var(--font-ui);
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.sidebar {
+  padding: var(--space-lg);
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.brand {
+  font-weight: 850;
+  text-decoration: none;
+  color: var(--purple-dark);
+}
+nav ul {
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  display: block;
+  padding: var(--space-sm);
+  text-decoration: none;
+  border-radius: 12px;
+}
+nav a:hover,
+nav a[aria-current='page'] {
+  color: var(--purple-dark);
+  background: var(--purple-pale);
+}
+.topbar {
+  padding: var(--space-md) var(--space-xl);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.content {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--space-xl);
+}
+.mobile-nav {
+  display: none;
+}
+.skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-120%);
+  background: var(--paper);
+  padding: var(--space-sm);
+  z-index: 2;
+}
+.skip:focus {
+  transform: none;
+}
+/* Mirror breakpoint tokens because CSS var() cannot resolve in media conditions. */
+@media (max-width: 1150px) {
+  .content {
+    padding: var(--space-lg);
+  }
+}
+@media (max-width: 820px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .mobile-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .topbar {
+    padding: var(--space-md);
+  }
+}
+@media (max-width: 580px) {
+  .content {
+    padding: var(--space-md);
+  }
+}

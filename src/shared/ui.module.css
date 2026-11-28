@@ -1,0 +1,66 @@
+.button {
+  background: var(--purple-dark);
+  color: var(--paper);
+  border: 0;
+  border-radius: 11px;
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  font-weight: 700;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+.control {
+  border: 1px solid var(--muted);
+  border-radius: 11px;
+  padding: var(--space-sm);
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.badge {
+  border-radius: 999px;
+  padding: 2px var(--space-xs);
+  background: var(--purple-pale);
+  color: var(--purple-dark);
+}
+.card,
+.modal {
+  padding: var(--space-lg);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.progress {
+  accent-color: var(--purple);
+  width: 100%;
+}
+.modal {
+  width: min(420px, calc(100% - 32px));
+}
+.modal::backdrop {
+  background: rgb(32 39 51 / 50%);
+}
+.toast {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  z-index: 1;
+  max-width: calc(100% - 34px);
+}
+.toast:has(button) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--paper);
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
