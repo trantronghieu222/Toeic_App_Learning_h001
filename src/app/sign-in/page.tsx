@@ -1,8 +1,4 @@
-import { section } from '@/features/auth/section';
-import { SectionPage } from '@/shared/section-page';
-
-export const metadata = { title: section.title };
-
+import { redirect } from 'next/navigation';
 export default function Page() {
-  return <SectionPage section={section} />;
+  redirect('/login');
 }

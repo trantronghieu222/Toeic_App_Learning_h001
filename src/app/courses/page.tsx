@@ -1,8 +1,10 @@
+import { requirePage } from '@/features/auth/server';
 import { section } from '@/features/courses/section';
 import { SectionPage } from '@/shared/section-page';
 
 export const metadata = { title: section.title };
 
-export default function Page() {
+export default async function Page() {
+  await requirePage();
   return <SectionPage section={section} />;
 }

@@ -19,6 +19,7 @@ const sections = [
   practice,
   exams,
   auth,
+  { href: '/profile', title: 'Hồ sơ' },
   admin,
 ];
 

@@ -43,3 +43,31 @@ psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -v ON_ERROR_STOP=
 `db reset --local` dựng lại database cục bộ và xóa dữ liệu cục bộ hiện có. CLI áp dụng migrations theo timestamp và theo dõi lịch sử. Mỗi migration dùng một transaction. Muốn thay đổi schema đã áp dụng, thêm migration mới. Seed bị tắt tự động trong `config.toml`. Lệnh `psql` ở trên nạp thủ công hai bản nháp có nhãn `[DEMO]`, một từ và một truyện ngắn. Có thể chạy lại seed trên cùng database mà không tạo bản ghi trùng.
 
 Đã chạy toàn bộ SQL bằng PostgreSQL nhúng PGlite với mô phỏng tối thiểu bảng `auth.users` và hai role Supabase. Kiểm tra bao gồm chạy lặp seed, phụ thuộc khi xuất bản, chặn sửa/xóa snapshot và quyền truy cập schema. Việc khởi động Supabase CLI với Docker, tích hợp Auth/Storage và kiểm tra RLS đầy đủ thuộc môi trường tiếp theo.
+
+## Tài khoản và quyền truy cập (FR-01, FR-02)
+
+Migration `20261128000500_auth.sql` tạo hồ sơ và quyền learner trong cùng giao dịch tạo auth.users, đồng thời bổ sung tài khoản đã có. Trigger chỉ lấy tên hiển thị từ metadata. Các bảng profiles, role_assignments và audit_logs bật RLS mặc định từ chối và thuộc schema riêng. Danh sách role được đọc từ PostgreSQL mỗi lần kiểm tra quyền. Trường self_assessment lưu mô tả trình độ tùy chọn.
+
+| Điểm truy cập | Điều kiện |
+|---|---|
+| GET /api/profile | Phiên đã xác minh, tài khoản hoạt động. Tham số id nếu có phải là chính chủ. |
+| my_account, save_my_profile | RPC authenticated giới hạn bản ghi bằng auth.uid() và suspended_at. |
+| POST /api/admin/roles | Admin đang hoạt động. Body JSON gồm target (UUID), role (editor/reviewer/admin), enabled (boolean), reason. |
+| manage_account_role | Chỉ service_role gọi được. Handler truyền actor đã xác minh. RPC kiểm tra lại quyền admin, cấm tự đổi quyền, ghi audit cùng giao dịch khi có thay đổi. |
+
+Admin đầu tiên cần được người vận hành được ủy quyền khởi tạo qua quy trình quản trị database. Hệ thống không tự cấp quyền này cho tài khoản đầu tiên. RLS cho các module học tập sẽ được bổ sung cùng các API tương ứng.
+
+### Chạy local
+
+Dùng Node.js 22 trở lên, Docker và Supabase CLI. Từ thư mục gốc:
+
+```sh
+npm ci
+supabase start
+supabase migration up --local
+cp -n .env.example .env.local
+```
+
+Điền URL, publishable/anon key và service-role key của **local** từ `supabase status` vào các biến tương ứng. Các biến trong file mẫu chỉ được đọc trên server. Chạy `npm run dev`, mở http://localhost:3000/register. Dùng hộp thư local theo URL Mailpit trong `supabase status` để xác minh email, sau đó thử đăng nhập, lưu hồ sơ, đăng xuất, yêu cầu đặt lại mật khẩu và đăng nhập lại bằng mật khẩu mới. Cấu hình template email sử dụng SiteURL, TokenHash và bước xác nhận bằng POST. Cần giữ SiteURL trùng origin của ứng dụng.
+
+Kiểm tra tự động bằng `npm run lint`, `npm run typecheck`, `npm run build`, sau đó `npm run test:auth`. Bộ kiểm thử dùng PostgreSQL nhúng và Next.js production server với Auth/PostgREST mô phỏng qua HTTP.
