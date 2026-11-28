@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { safeReadingLink } from '@/features/reading/safe-link';
-import { PracticeAudio } from './controls';
+import { ListeningPlayer } from '@/features/listening/player';
 import type { Question } from './types';
 
 export function QuestionPrompt({
@@ -31,7 +31,13 @@ export function QuestionPrompt({
           alt={question.image_alt ?? 'Hình minh họa câu hỏi'}
         />
       )}
-      {question.audio && <PracticeAudio src={media('audio')} />}
+      {question.audio && (
+        <ListeningPlayer
+          key={media('audio')}
+          src={media('audio')}
+          source={media('audio').includes('preview=1') ? 'preview' : 'practice'}
+        />
+      )}
       <p lang="en" className="lesson-body">
         <strong>{question.stem}</strong>
       </p>

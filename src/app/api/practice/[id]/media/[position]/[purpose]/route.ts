@@ -1,5 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
-import { settings } from '@/features/auth/config';
+import { signListeningAsset } from '@/features/listening/storage';
 import { uuid } from '@/features/learner/data';
 import {
   practiceAccess,
@@ -36,18 +35,12 @@ export async function GET(
     return new Response(null, { status: 502, headers: privateHeaders });
   if (!result.data)
     return new Response(null, { status: 404, headers: privateHeaders });
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) return new Response(null, { status: 503, headers: privateHeaders });
-  const storage = createClient(settings().url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  }).storage;
-  const signed = await storage
-    .from(result.data.bucket)
-    .createSignedUrl(result.data.object_key, 120);
-  if (signed.error || !signed.data?.signedUrl)
-    return new Response(null, { status: 502, headers: privateHeaders });
+  const signed = await signListeningAsset(result.data);
   return new Response(null, {
-    status: 307,
-    headers: { ...privateHeaders, Location: signed.data.signedUrl },
+    status: signed.status,
+    headers: {
+      ...privateHeaders,
+      ...(signed.url ? { Location: signed.url } : {}),
+    },
   });
 }

@@ -206,18 +206,3 @@ export function SavePracticeReview({
     </div>
   );
 }
-
-export function PracticeAudio({ src }: { src: string }) {
-  const [failed, setFailed] = useState(false);
-  return failed ? (
-    <p role="alert">Tệp audio hiện không phát được.</p>
-  ) : (
-    <audio
-      controls
-      preload="none"
-      aria-label="Audio câu hỏi"
-      src={src}
-      onError={() => setFailed(true)}
-    />
-  );
-}
