@@ -95,19 +95,73 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
-    if (url.pathname === '/rest/v1/review_items' && req.method === 'HEAD') {
+    if (url.pathname === '/rest/v1/rpc/vocabulary_stats') {
       if (learnerData === 'error') {
-        res.writeHead(500).end();
+        res.writeHead(500).end('{}');
       } else {
-        res.setHeader(
-          'content-range',
-          learnerData === 'filled' ? '0-1/2' : '*/0',
+        res.end(
+          JSON.stringify({
+            due: learnerData === 'filled' ? 2 : 0,
+            saved: 2,
+            remembered: 1,
+            reviewed_today: 1,
+          }),
         );
-        res.end();
       }
       return;
     }
+    if (url.pathname === '/rest/v1/rpc/vocabulary_catalog') {
+      res.end(
+        JSON.stringify(
+          learnerData === 'filled'
+            ? [
+                {
+                  version_id: id,
+                  lemma: 'meeting fixture',
+                  meaning_vi: 'cuộc họp',
+                  part_of_speech: 'noun',
+                  ipa: 'miːtɪŋ',
+                  topic: 'office',
+                  level: 'B1',
+                  toeic_part: 5,
+                  revision: 1,
+                  has_audio: false,
+                },
+              ]
+            : [],
+        ),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/vocabulary_notebook') {
+      res.end(
+        JSON.stringify(
+          learnerData === 'filled'
+            ? [
+                {
+                  id,
+                  version_id: id,
+                  lemma: 'meeting fixture',
+                  meaning_vi: 'cuộc họp',
+                  due_at: '2026-11-28T12:00:00Z',
+                  due_status: 'due',
+                  last_rating: null,
+                  note: null,
+                },
+              ]
+            : [],
+        ),
+      );
+      return;
+    }
     const rows = {
+      vocabulary_examples: [
+        {
+          position: 1,
+          sentence_en: 'English fixture',
+          translation_vi: 'Bản dịch',
+        },
+      ],
       content_catalog: [{ id, title: 'Khóa kiểm thử' }],
       course_versions: [{ summary: 'Giới thiệu kiểm thử', level: 'B1' }],
       course_modules: [{ id, title: 'Chủ đề kiểm thử' }],
@@ -231,6 +285,10 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       ['/courses/' + id, 'Chủ đề kiểm thử'],
       ['/courses/' + id + '/lessons/' + id, 'Nội dung bài kiểm thử'],
       ['/results', 'Reading 100'],
+      ['/vocabulary?q=meeting&topic=office&level=B1&part=5', 'meeting fixture'],
+      ['/vocabulary/' + id, 'English fixture'],
+      ['/vocabulary/notebook', 'meeting fixture'],
+      ['/vocabulary/review', 'Anh → Việt'],
     ]) {
       const guest = await call(route);
       if (guest.headers.has('location')) {
