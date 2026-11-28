@@ -2,7 +2,7 @@
 
 Prototype giao diện TOEIC E-Learning và tài liệu đặc tả:
 
-- [Mở/tải prototype giao diện](prototype/index.html)
+- [Xem giao diện trực tiếp](https://raw.githack.com/trantronghieu222/Toeic_App_Learning_h001/main/prototype/index.html) · [Tải file HTML](prototype/index.html)
 - [Tổng quan mô hình hệ thống](docs/TOEIC_ELEARNING_SPEC.md)
 - [Đặc tả chi tiết 15 chức năng](docs/TOEIC_FUNCTIONAL_SPEC.md)
 
