@@ -7,8 +7,33 @@ import { once } from 'node:events';
 import { setTimeout as pause } from 'node:timers/promises';
 const encode = (value) =>
   Buffer.from(JSON.stringify(value)).toString('base64url');
+function silentWav(samples = 8000) {
+  const bytes = Buffer.alloc(44 + samples * 2);
+  bytes.write('RIFF', 0);
+  bytes.writeUInt32LE(bytes.length - 8, 4);
+  bytes.write('WAVEfmt ', 8);
+  bytes.writeUInt32LE(16, 16);
+  bytes.writeUInt16LE(1, 20);
+  bytes.writeUInt16LE(1, 22);
+  bytes.writeUInt32LE(8000, 24);
+  bytes.writeUInt32LE(16000, 28);
+  bytes.writeUInt16LE(2, 32);
+  bytes.writeUInt16LE(16, 34);
+  bytes.write('data', 36);
+  bytes.writeUInt32LE(samples * 2, 40);
+  return bytes;
+}
+
 test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async () => {
   let learnerData = 'filled';
+  let audioReplay = true;
+  let audioClaimed = false;
+  let audioOnline = true;
+  let signingCount = 0;
+  let expiredToken = 0;
+  let storedAnswer = null;
+  let uploadMetadata = null;
+  const wav = silentWav();
   const users = new Map(),
     cookies = {},
     id = '11111111-1111-4111-8111-111111111111';
@@ -46,6 +71,67 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       token === 'local-server-fixture'
     ) {
       res.writeHead(204).end();
+      return;
+    }
+    const storagePath = new URL(req.url, 'http://localhost');
+    if (
+      token === 'local-server-fixture' &&
+      req.method === 'POST' &&
+      req.url.startsWith('/storage/v1/object/sign/')
+    ) {
+      req.on('data', () => {});
+      req.on('end', () =>
+        res.end(
+          JSON.stringify({
+            signedURL: `/object/sign/toeic-listening/mock.wav?token=${++signingCount}`,
+          }),
+        ),
+      );
+      return;
+    }
+    if (
+      req.method === 'GET' &&
+      storagePath.pathname ===
+        '/storage/v1/object/sign/toeic-listening/mock.wav'
+    ) {
+      const token = Number(storagePath.searchParams.get('token'));
+      if (!audioOnline) {
+        res.writeHead(503).end();
+        return;
+      }
+      if (token <= expiredToken) {
+        res.writeHead(403).end();
+        return;
+      }
+      res.setHeader('content-type', 'audio/wav');
+      res.setHeader('content-length', wav.length);
+      res.end(wav);
+      return;
+    }
+    if (
+      token === 'local-server-fixture' &&
+      req.method === 'POST' &&
+      req.url.startsWith('/storage/v1/object/toeic-listening/tracks/')
+    ) {
+      assert.equal(req.headers['x-upsert'], 'false');
+      req.on('data', () => {});
+      req.on('end', () =>
+        res.end(JSON.stringify({ Key: 'toeic-listening/fixture.wav' })),
+      );
+      return;
+    }
+    if (
+      token === 'local-server-fixture' &&
+      req.url === '/rest/v1/rpc/register_listening_audio'
+    ) {
+      let raw = '';
+      req.on('data', (chunk) => {
+        raw += chunk;
+      });
+      req.on('end', () => {
+        uploadMetadata = JSON.parse(raw);
+        res.end(JSON.stringify(uploadMetadata.target));
+      });
       return;
     }
     if (!role) {
@@ -95,6 +181,91 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
+    const asset = {
+      asset_id: id,
+      bucket: 'toeic-listening',
+      object_key: 'mock.wav',
+      mime_type: 'audio/wav',
+      size_bytes: wav.length,
+      duration_ms: 1000,
+      allow_replay: audioReplay,
+      claimed: audioClaimed,
+    };
+    if (url.pathname === '/rest/v1/rpc/admin_listening_audio') {
+      res.end('[]');
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/admin_listening_asset') {
+      res.end(JSON.stringify(role === 'admin' ? [asset] : []));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/exam_audio') {
+      res.end(JSON.stringify(role === 'learner' ? [asset] : []));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/claim_exam_audio') {
+      const granted = role === 'learner' && !audioReplay && !audioClaimed;
+      if (granted) audioClaimed = true;
+      res.end(JSON.stringify(granted));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/listening_attempts') {
+      res.end(
+        JSON.stringify(
+          role === 'learner'
+            ? [
+                {
+                  id,
+                  title: 'Listening fixture',
+                  started_at: '2026-11-28T12:00:00Z',
+                },
+              ]
+            : [],
+        ),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/listening_attempt') {
+      res.end(
+        JSON.stringify(
+          role === 'learner'
+            ? {
+                id,
+                title: 'Listening fixture',
+                items: [
+                  {
+                    position: 1,
+                    stem: 'Listen to the fixture.',
+                    part: 3,
+                    choice: storedAnswer,
+                    revision: storedAnswer ? 1 : 0,
+                    options: [{ id, position: 1, body: 'Fixture option' }],
+                    audio: {
+                      id,
+                      replay: audioReplay,
+                      seek: audioReplay,
+                      pause: audioReplay,
+                      claimed: audioClaimed,
+                    },
+                  },
+                ],
+              }
+            : null,
+        ),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/save_listening_choice') {
+      let raw = '';
+      req.on('data', (chunk) => {
+        raw += chunk;
+      });
+      req.on('end', () => {
+        storedAnswer = JSON.parse(raw).choice;
+        res.end('1');
+      });
+      return;
+    }
     if (
       url.pathname === '/rest/v1/rpc/practice_history' ||
       url.pathname === '/rest/v1/rpc/practice_review_list'
@@ -667,6 +838,101 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.equal(
       (await call(exercise + '/media/1/audio', 'learner')).status,
       404,
+    );
+
+    const exam = '/api/exams/' + id + '/listening';
+    const track = exam + '/1';
+    assert.equal((await call(track)).status, 401);
+    assert.equal((await call(track, 'reviewer')).status, 404);
+    const firstSigned = await call(track, 'learner');
+    assert.equal(firstSigned.status, 307);
+    assert.equal(firstSigned.headers.get('cache-control'), 'private, no-store');
+    const firstUrl = firstSigned.headers.get('location');
+    expiredToken = signingCount;
+    assert.equal((await fetch(firstUrl)).status, 403);
+    const freshSigned = await call(track + '?retry=1', 'learner');
+    assert.notEqual(firstUrl, freshSigned.headers.get('location'));
+    assert.equal(
+      (await fetch(freshSigned.headers.get('location'))).status,
+      200,
+    );
+    audioReplay = false;
+    assert.equal((await call(track, 'learner')).status, 405);
+    audioOnline = false;
+    assert.equal((await call(track, 'learner', 'POST', {})).status, 502);
+    assert.equal(audioClaimed, false);
+    audioOnline = true;
+    const onceTrack = await call(track, 'learner', 'POST', {});
+    assert.equal(onceTrack.status, 200);
+    assert.equal(onceTrack.headers.has('location'), false);
+    assert.deepEqual(Buffer.from(await onceTrack.arrayBuffer()), wav);
+    assert.equal((await call(track, 'learner', 'POST', {})).status, 409);
+    const savedListening = await call(exam, 'learner', 'POST', {
+      position: 1,
+      choice: id,
+      revision: 0,
+    });
+    assert.equal(savedListening.status, 200);
+    assert.deepEqual(await savedListening.json(), { revision: 1 });
+    const restored = await (await call('/exams/' + id, 'learner')).text();
+    assert.match(restored, /Đã dùng lượt phát/);
+    assert.match(restored, /checked=""/);
+
+    const upload = (role, bytes) => {
+      const data = new FormData();
+      data.set('audio', new Blob([bytes], { type: 'audio/wav' }), 'test.wav');
+      data.set('publisher', 'Fixture author');
+      data.set('rights', 'Original fixture');
+      data.set('credit', 'TOEIC Flow');
+      return fetch('http://127.0.0.1:' + port + '/api/admin/listening', {
+        method: 'POST',
+        headers: { cookie: cookies[role] ?? '' },
+        body: data,
+      });
+    };
+    assert.equal((await upload('learner', wav)).status, 403);
+    assert.equal(
+      (await upload('admin', Buffer.from('<html>not audio</html>'))).status,
+      415,
+    );
+    assert.equal(
+      (await upload('admin', Buffer.alloc(20 * 1024 * 1024 + 1))).status,
+      413,
+    );
+    assert.equal((await upload('admin', wav)).status, 201);
+    assert.equal(uploadMetadata.mime, 'audio/wav');
+    assert.equal(uploadMetadata.duration, 1000);
+    assert.equal(uploadMetadata.bytes, wav.length);
+    assert.match(uploadMetadata.digest, /^[a-f0-9]{64}$/);
+    const largerWav = silentWav(5_300_000);
+    assert.equal((await upload('admin', largerWav)).status, 201);
+    assert.equal(uploadMetadata.bytes, largerWav.length);
+
+    assert.equal(
+      (await call('/api/admin/listening/' + id, 'learner')).status,
+      403,
+    );
+    assert.equal(
+      (await call('/api/admin/listening/' + id, 'admin')).status,
+      307,
+    );
+    assert.equal(
+      (
+        await call('/api/audio-events', 'learner', 'POST', {
+          source: 'exam',
+          code: 'network',
+        })
+      ).status,
+      204,
+    );
+    assert.equal(
+      (
+        await call('/api/audio-events', 'learner', 'POST', {
+          source: 'exam',
+          code: 'https://secret.example',
+        })
+      ).status,
+      400,
     );
 
     learnerData = 'empty';

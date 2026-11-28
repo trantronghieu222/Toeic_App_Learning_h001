@@ -341,3 +341,17 @@ video {
   border-radius: 12px;
   margin: var(--space-md) 0;
 }
+
+.listening-player {
+  max-width: 660px;
+  border-radius: 12px;
+  background: var(--purple-pale);
+  padding: var(--space-sm) var(--space-md);
+}
+.listening-player button {
+  min-height: 44px;
+}
+.listening-time input,
+.listening-time progress {
+  width: 100%;
+}
