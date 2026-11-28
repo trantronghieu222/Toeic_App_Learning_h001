@@ -1,5 +1,5 @@
 'use client';
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import Link from 'next/link';
 import { Button, Input, Card } from '@/shared/ui';
 import { authenticate, saveProfile } from './actions';
@@ -71,66 +71,54 @@ export function AuthForm({ mode }: { mode: keyof typeof titles }) {
 }
 export function ProfileForm({ account: a }: { account: Account }) {
   const [message, submit, pending] = useActionState(saveProfile, '');
+  const [fields, setFields] = useState({
+    name: a.display_name,
+    assessment: a.self_assessment ?? '',
+    score: String(a.target_score ?? ''),
+    exam: a.exam_date ?? '',
+    minutes: String(a.daily_minutes ?? ''),
+    zone: a.timezone,
+    lang: a.locale,
+  });
+  function field(name: keyof typeof fields) {
+    return {
+      id: name,
+      name,
+      value: fields[name],
+      onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+        const value = event.currentTarget.value;
+        setFields((previous) => ({ ...previous, [name]: value }));
+      },
+    };
+  }
   return (
     <form action={submit}>
+      <Input {...field('name')} label="Tên hiển thị" required maxLength={80} />
       <Input
-        id="name"
-        name="name"
-        label="Tên hiển thị"
-        required
-        maxLength={80}
-        defaultValue={a.display_name}
-      />
-      <Input
-        id="assessment"
-        name="assessment"
+        {...field('assessment')}
         label="Trình độ tự đánh giá"
         maxLength={120}
-        defaultValue={a.self_assessment ?? ''}
       />
       <Input
-        id="score"
-        name="score"
+        {...field('score')}
         label="Điểm mục tiêu"
         type="number"
         min={10}
         max={990}
         step={5}
-        defaultValue={a.target_score ?? ''}
       />
+      <Input {...field('exam')} label="Ngày thi" type="date" />
       <Input
-        id="exam"
-        name="exam"
-        label="Ngày thi"
-        type="date"
-        defaultValue={a.exam_date ?? ''}
-      />
-      <Input
-        id="minutes"
-        name="minutes"
+        {...field('minutes')}
         label="Số phút học mỗi ngày"
         type="number"
         min={5}
         max={300}
-        defaultValue={a.daily_minutes ?? ''}
       />
-      <Input
-        id="zone"
-        name="zone"
-        label="Múi giờ"
-        required
-        defaultValue={a.timezone}
-      />
-      <Input
-        id="lang"
-        name="lang"
-        label="Ngôn ngữ"
-        maxLength={20}
-        required
-        defaultValue={a.locale}
-      />
+      <Input {...field('zone')} label="Múi giờ" required />
+      <Input {...field('lang')} label="Ngôn ngữ" maxLength={20} required />
       <Button type="submit" disabled={pending}>
-        Lưu hồ sơ
+        {pending ? 'Đang lưu…' : 'Lưu hồ sơ'}
       </Button>
       <p role="status">{message}</p>
     </form>

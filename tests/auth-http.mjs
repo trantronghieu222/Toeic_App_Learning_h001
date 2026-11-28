@@ -8,6 +8,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 const encode = (value) =>
   Buffer.from(JSON.stringify(value)).toString('base64url');
 test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async () => {
+  let learnerData = 'filled';
   const users = new Map(),
     cookies = {},
     id = '11111111-1111-4111-8111-111111111111';
@@ -63,15 +64,103 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     if (req.url === '/rest/v1/rpc/my_account') {
-      res.end(JSON.stringify({ id, roles: [role] }));
+      res.end(
+        JSON.stringify({
+          id,
+          roles: [role],
+          display_name: 'Học viên kiểm thử',
+          timezone: 'Asia/Ho_Chi_Minh',
+          locale: 'vi',
+          daily_minutes: 25,
+        }),
+      );
       return;
     }
     if (req.url.startsWith('/rest/v1/my_attempts?')) {
       const params = new URL(req.url, 'http://localhost').searchParams;
+      if (!params.has('id')) {
+        res.end(
+          JSON.stringify(
+            learnerData === 'filled'
+              ? [{ id, mode: 'mock', closed_at: '2026-11-28T12:00:00Z' }]
+              : [],
+          ),
+        );
+        return;
+      }
       const own =
         params.get('profile_id') === 'eq.' + id &&
         params.get('id') === 'eq.' + id;
       res.end(JSON.stringify(own ? [{ id, profile_id: id }] : []));
+      return;
+    }
+    const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/rest/v1/review_items' && req.method === 'HEAD') {
+      if (learnerData === 'error') {
+        res.writeHead(500).end();
+      } else {
+        res.setHeader(
+          'content-range',
+          learnerData === 'filled' ? '0-1/2' : '*/0',
+        );
+        res.end();
+      }
+      return;
+    }
+    const rows = {
+      content_catalog: [{ id, title: 'Khóa kiểm thử' }],
+      course_versions: [{ summary: 'Giới thiệu kiểm thử', level: 'B1' }],
+      course_modules: [{ id, title: 'Chủ đề kiểm thử' }],
+      lessons: [
+        {
+          id,
+          module_id: id,
+          title: 'Bài kiểm thử',
+          body: 'Nội dung bài kiểm thử',
+        },
+      ],
+      study_plans: [{ id }],
+      study_tasks: [
+        {
+          id,
+          title: 'Học từ kiểm thử',
+          due_on: '2099-01-01',
+          minutes: 15,
+          status: 'pending',
+        },
+      ],
+      notification_events: [
+        { id, channel: 'email', sent_at: '2026-11-28T12:00:00Z' },
+      ],
+      notification_preferences: [{ channel: 'email', enabled: true }],
+      attempt_results: [
+        {
+          attempt_id: id,
+          correct_count: 6,
+          incorrect_count: 2,
+          omitted_count: 1,
+          estimated_reading: 100,
+        },
+      ],
+    };
+    const relation = url.pathname.split('/').at(-1);
+    if (Object.hasOwn(rows, relation)) {
+      const kind = url.searchParams.get('kind');
+      const catalog =
+        kind === 'eq.story'
+          ? [{ id, title: 'Truyện kiểm thử' }]
+          : kind === 'eq.news'
+            ? [{ id, title: 'Tin kiểm thử' }]
+            : rows.content_catalog;
+      res.end(
+        JSON.stringify(
+          learnerData === 'filled'
+            ? relation === 'content_catalog'
+              ? catalog
+              : rows[relation]
+            : [],
+        ),
+      );
       return;
     }
     res.writeHead(404).end('{}');
@@ -133,6 +222,55 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await pause(100);
     }
     assert.ok(ready, 'Chạy npm run build trước khi kiểm thử HTTP');
+    for (const [route, content] of [
+      ['/dashboard', 'Truyện kiểm thử'],
+      ['/profile', 'Học viên kiểm thử'],
+      ['/notifications', 'Chưa đọc'],
+      ['/study-plan', 'Học từ kiểm thử'],
+      ['/courses', 'Khóa kiểm thử'],
+      ['/courses/' + id, 'Chủ đề kiểm thử'],
+      ['/courses/' + id + '/lessons/' + id, 'Nội dung bài kiểm thử'],
+      ['/results', 'Reading 100'],
+    ]) {
+      const guest = await call(route);
+      if (guest.headers.has('location')) {
+        assert.equal(guest.headers.get('location'), '/login', route);
+      } else {
+        const html = await guest.text();
+        assert.match(html, /NEXT_REDIRECT;replace;\/login;/, route);
+        assert.ok(!html.includes(content), route);
+      }
+      const page = await call(route, 'learner');
+      assert.equal(page.status, 200, route);
+      assert.ok(
+        (await page.text())
+          .replaceAll('<!---->', '')
+          .replaceAll('<!-- -->', '')
+          .includes(content),
+        route,
+      );
+    }
+    const dashboard = await (await call('/dashboard', 'learner')).text();
+    assert.match(dashboard, /<dt>Từ đến hạn ôn<\/dt><dd>2<\/dd>/);
+    const lesson = await (
+      await call('/courses/' + id + '/lessons/' + id, 'learner')
+    ).text();
+    assert.match(lesson, /aria-current="page" href="\/courses"/);
+
+    learnerData = 'empty';
+    assert.match(
+      await (await call('/courses', 'learner')).text(),
+      /Chưa có khóa học đã xuất bản/,
+    );
+    const missing = await call('/courses/' + id, 'learner');
+    if (missing.status !== 404) {
+      assert.match(await missing.text(), /NEXT_HTTP_ERROR_FALLBACK;404/);
+    }
+    learnerData = 'error';
+    const failedDashboard = await (await call('/dashboard', 'learner')).text();
+    assert.match(failedDashboard, /Không thể tải dữ liệu/);
+    assert.match(failedDashboard, /Thử lại/);
+
     assert.equal((await call('/api/profile')).status, 401);
     assert.equal((await call('/api/admin/roles', null, 'POST')).status, 401);
     assert.equal((await call('/api/attempts/' + id)).status, 401);

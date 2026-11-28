@@ -18,6 +18,9 @@ const sections = [
   courses,
   practice,
   exams,
+  { href: '/study-plan', title: 'Kế hoạch học' },
+  { href: '/results', title: 'Kết quả' },
+  { href: '/notifications', title: 'Thông báo' },
   auth,
   { href: '/profile', title: 'Hồ sơ' },
   admin,
@@ -32,7 +35,11 @@ export function Navigation({ label }: { label: string }) {
           <li key={href}>
             <Link
               href={href}
-              aria-current={pathname === href ? 'page' : undefined}
+              aria-current={
+                pathname === href || pathname.startsWith(href + '/')
+                  ? 'page'
+                  : undefined
+              }
             >
               {title}
             </Link>
