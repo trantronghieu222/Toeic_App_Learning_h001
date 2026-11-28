@@ -95,6 +95,80 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
+    if (
+      url.pathname === '/rest/v1/rpc/practice_history' ||
+      url.pathname === '/rest/v1/rpc/practice_review_list'
+    ) {
+      res.end('[]');
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/start_practice') {
+      res.end(JSON.stringify(id));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/practice_session') {
+      res.end(
+        JSON.stringify(
+          role === 'learner'
+            ? {
+                id,
+                part: 5,
+                requested: 1,
+                items: [
+                  {
+                    position: 1,
+                    available: true,
+                    answer: null,
+                    words: null,
+                    question: {
+                      id,
+                      part: 5,
+                      title: 'Fixture question',
+                      stem: 'Choose the fixture option.',
+                      topic: 'office',
+                      difficulty: 3,
+                      question_type: 'Hoàn thành câu',
+                      choices: [{ id, position: 1, body: 'Choice A' }],
+                      solution: null,
+                    },
+                  },
+                ],
+              }
+            : null,
+        ),
+      );
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/answer_practice') {
+      if (role !== 'learner') {
+        res
+          .writeHead(404)
+          .end(JSON.stringify({ code: 'P0002', message: 'Missing session' }));
+      } else {
+        res.end(
+          JSON.stringify({
+            choice: id,
+            correct: true,
+            question: {
+              solution: {
+                correct_choice: id,
+                explanation: 'Secret feedback fixture',
+                transcript: null,
+              },
+            },
+          }),
+        );
+      }
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/save_practice_review') {
+      res.end(JSON.stringify(id));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/practice_media') {
+      res.end('[]');
+      return;
+    }
     if (url.pathname.startsWith('/rest/v1/rpc/course_')) {
       const course = {
         id,
@@ -389,22 +463,25 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       stdio: 'ignore',
     },
   );
-  const call = (path, role, method = 'GET') =>
+  const call = (path, role, method = 'GET', payload, origin) =>
     fetch('http://127.0.0.1:' + port + path, {
       method,
       redirect: 'manual',
       headers: {
         cookie: cookies[role] ?? '',
         'content-type': 'application/json',
+        ...(origin ? { origin } : {}),
       },
       body:
         method === 'POST'
-          ? JSON.stringify({
-              target: '22222222-2222-4222-8222-222222222222',
-              role: 'editor',
-              enabled: true,
-              reason: 'Test',
-            })
+          ? JSON.stringify(
+              payload ?? {
+                target: '22222222-2222-4222-8222-222222222222',
+                role: 'editor',
+                enabled: true,
+                reason: 'Test',
+              },
+            )
           : undefined,
     });
   try {
@@ -428,6 +505,9 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       ['/courses/' + id, 'Chủ đề kiểm thử'],
       ['/courses/' + id + '/lessons/' + id, 'Nội dung bài kiểm thử'],
       ['/results', 'Reading 100'],
+      ['/practice', 'Bắt đầu luyện'],
+      ['/practice/' + id, 'Choose the fixture option.'],
+      ['/practice/review', 'Chưa có câu sai được lưu.'],
       ['/vocabulary?q=meeting&topic=office&level=B1&part=5', 'meeting fixture'],
       ['/vocabulary/' + id, 'English fixture'],
       ['/vocabulary/notebook', 'meeting fixture'],
@@ -502,6 +582,91 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.match(
       await (await call('/reading/editorial', 'editor')).text(),
       /Lưu bản nháp/,
+    );
+
+    const exercise = '/api/practice/' + id;
+    const startBody = {
+      part: 5,
+      topic: 'office',
+      difficulty: 3,
+      count: 1,
+      requestId: id,
+    };
+    assert.equal(
+      (await call('/api/practice', null, 'POST', startBody)).status,
+      401,
+    );
+    assert.equal(
+      (
+        await call('/api/practice', 'learner', 'POST', {
+          ...startBody,
+          part: 8,
+        })
+      ).status,
+      400,
+    );
+    assert.equal(
+      (
+        await call(
+          '/api/practice',
+          'learner',
+          'POST',
+          startBody,
+          'https://other.example',
+        )
+      ).status,
+      403,
+    );
+    const created = await call('/api/practice', 'learner', 'POST', startBody);
+    assert.equal(created.status, 201);
+    assert.deepEqual(await created.json(), { id });
+    const response = await call(exercise, 'learner');
+    assert.equal(response.headers.get('cache-control'), 'private, no-store');
+    const session = await response.json();
+    assert.equal(session.items[0].question.solution, null);
+    const practice = await (await call('/practice/' + id, 'learner')).text();
+    assert.doesNotMatch(
+      practice,
+      /Secret feedback fixture|correct_choice|is_correct/,
+    );
+    assert.equal((await call(exercise, 'reviewer')).status, 404);
+    const choice = { position: 1, choice: id };
+    assert.equal(
+      (await call(exercise + '/answers', 'reviewer', 'POST', choice)).status,
+      404,
+    );
+    assert.equal(
+      (
+        await call(exercise + '/answers', 'learner', 'POST', {
+          position: 1,
+          choice: 'invalid',
+        })
+      ).status,
+      400,
+    );
+    const answered = await call(
+      exercise + '/answers',
+      'learner',
+      'POST',
+      choice,
+    );
+    assert.equal(answered.status, 200);
+    assert.equal(
+      (await answered.json()).question.solution.explanation,
+      'Secret feedback fixture',
+    );
+    assert.equal(
+      (
+        await call(exercise + '/review', 'learner', 'POST', {
+          position: 1,
+          word: id,
+        })
+      ).status,
+      200,
+    );
+    assert.equal(
+      (await call(exercise + '/media/1/audio', 'learner')).status,
+      404,
     );
 
     learnerData = 'empty';
