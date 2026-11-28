@@ -118,7 +118,7 @@ else if(act==='practicePart'){state.page='practice';state.practiceSession=true;s
 else if(act==='practiceAnswer'){state.selected=Number(a.dataset.index);render()}
 else if(act==='practiceNext'){if(state.selected===null){toast('Hãy chọn một đáp án trước.')}else if(state.question<2){state.question++;state.selected=null;render()}else{state.page='results';state.practiceSession=false;render();toast('Hoàn thành phiên luyện tập.')}}
 else if(act==='practiceFinish'){state.page='results';state.practiceSession=false;render()}
-else if(act==='toggleRole'){state.role=state.role==='admin'?'learner':'admin';if(state.role==='learner'&&adminKeys.includes(state.page))state.page='dashboard';render();toast(state.role==='admin'?'Đã chuyển sang giao diện quản trị.':'Đã chuyển về giao diện học viên.')}
+else if(act==='toggleRole'){state.role=state.role==='admin'?'learner':'admin';state.page=state.role==='admin'?'admin_dashboard':'dashboard';render();toast(state.role==='admin'?'Đã mở bảng điều khiển quản trị.':'Đã chuyển về giao diện học viên.')}
 else if(act==='startReview'){state.page='vocabulary';state.flip=false;render()}
 else if(act==='playLesson'){toast('Đang phát bài học.')}
 else if(act==='placement'){toast('Bài đánh giá đầu vào sẵn sàng.')}
