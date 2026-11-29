@@ -1,0 +1,54 @@
+@office-core|Tiếng Anh công sở nền tảng|A2|450|office|Đọc lịch họp, thông báo nội bộ và yêu cầu thường gặp tại nơi làm việc.
+Lịch hẹn và lịch họp|Phân biệt appointment là cuộc hẹn và schedule là lịch trình. Đọc “The appointment has moved from Tuesday to Thursday.” Ngày mới là Thursday, Tuesday chỉ là lịch cũ.|appointment,schedule,arrange
+Viết chương trình họp|Agenda là danh sách nội dung dự kiến. Minutes là bản ghi sau cuộc họp. Đọc “Please circulate the agenda before the meeting and file the minutes afterward.” Tài liệu gửi trước là agenda.|agenda,minutes,prepare
+Xác nhận tham dự|Trong “Please confirm whether you can attend,” confirm là động từ chỉ việc phản hồi. Câu trả lời lịch sự có thể là “Yes, I’ll be there.”|confirm,attend,attendance
+Nhận biết hạn nộp|By Friday có nghĩa muộn nhất vào thứ Sáu. On Friday chỉ ngày xảy ra. Đọc “Submit the revised form by noon on Friday.” Hạn là 12 giờ trưa.|submit,deadline,document
+Chuyển tiếp tệp|Đọc “Could you forward the document to the sales department?” Xác định tài liệu cần chuyển và người nhận. Forward ở đây là chuyển tiếp thông tin.|forward,document,department
+Thông báo nội bộ|Notice thường thông báo sự kiện hoặc thay đổi. Memo dùng cho trao đổi nội bộ. Đọc “The notice says the main entrance will close at 5.” Tìm địa điểm và thời gian đóng cửa.|memo,notice,inquiry
+Hoãn và dời lịch|Postpone thường chỉ hoãn sang muộn hơn. Reschedule có thể dời sớm hoặc muộn. Đọc “We will postpone the training until the new equipment arrives.” Điều kiện mở lại là thiết bị đến.|postpone,equipment,arrange
+Tổng ôn công sở|Đọc “All available staff should attend the quarterly briefing. Please submit questions in advance.” Gạch chân người tham dự, tần suất và việc cần làm trước cuộc họp.|available,quarterly,request
+@career|Tuyển dụng và nhân sự|B1|550|employment|Luyện đọc tin tuyển dụng, thư ứng tuyển và thông báo nhân sự.
+Đọc vị trí tuyển dụng|Position trong ngữ cảnh tuyển dụng là vị trí. Đọc “This position requires two years of experience.” Xác định yêu cầu và đơn vị thời gian.|position,experience,qualification
+Nộp hồ sơ|Applicant là người nộp, application là hồ sơ, apply là hành động. Đọc “Applicants must submit an application online.” Xác định chủ thể và cách nộp.|applicant,application,apply
+Phỏng vấn ứng viên|Đọc “Only shortlisted candidates will be invited to an interview.” Shortlisted chỉ những ứng viên được chọn vào vòng tiếp theo.|candidate,interview,demonstrate
+Thư giới thiệu|Trong “Please provide two professional references,” reference là người có thể xác nhận kinh nghiệm, hoặc tài liệu giới thiệu tùy ngữ cảnh.|reference,recruit,hire
+Bắt đầu công việc|Orientation là buổi định hướng; probation là giai đoạn thử việc. Đọc “Orientation takes place on your first day.” Không nhầm với thời gian đánh giá thử việc.|orientation,probation,employer
+Nhiệm vụ và giám sát|Assignment là việc được giao. Supervisor theo dõi trực tiếp. Đọc “Send your completed assignment to your supervisor.” Xác định người nhận.|assignment,supervisor,colleague
+Điều khoản và làm thêm|Contract chứa điều khoản công việc. Overtime là giờ ngoài lịch thường. Đọc “Overtime must be approved in advance.” Tìm từ chỉ điều kiện trước khi làm thêm.|contract,overtime,manager
+Đánh giá và thăng chức|Đọc “The performance review will take place before any promotion decisions.” Phân biệt đánh giá hiệu suất với quyết định thăng chức.|performance,promotion,resign
+@travel-service|Du lịch và dịch vụ khách hàng|A2|500|travel|Luyện ngữ cảnh đặt chỗ, di chuyển, mua hàng và giải quyết yêu cầu của khách.
+Đặt phòng và xác nhận|Đọc “Your reservation includes breakfast, but parking costs extra.” Tách dịch vụ bao gồm và khoản thu riêng.|reservation,accommodation,guest
+Đổi lịch khởi hành|Đọc “The departure has been delayed by forty minutes.” By chỉ độ chênh lệch. Đối chiếu với until chỉ mốc kết thúc.|departure,delay,arrival
+Tìm đúng cổng|Đọc “Passengers for Da Nang should board at Gate Five.” Phân biệt gate là cửa ra máy bay, platform là sân ga.|passenger,board,gate
+Tuyến và chuyến nối|Connection là chuyến nối. Shuttle thường chạy một tuyến ngắn. Đọc “The shuttle leaves every half hour from the terminal.” Tìm nơi đi và tần suất.|connection,shuttle,terminal
+Biên lai và đổi hàng|Đọc “Items can be exchanged within fourteen days with the original receipt.” Một điều kiện là biên lai, điều kiện còn lại là thời hạn.|receipt,exchange,item
+Giảm giá và phiếu mua|Đọc “This coupon expires on Sunday and cannot be combined with other offers.” Tìm ngày hết hạn và giới hạn sử dụng.|coupon,discount,expire
+Hoàn tiền và bảo hành|Refund trả lại tiền, warranty quy định hỗ trợ khi sản phẩm có lỗi. Đọc “We will replace the defective item at no charge.”|refund,warranty,defective
+Trả lời khách hàng|Đọc “We apologize for the inconvenience and will resolve the issue promptly.” Xác định lời xin lỗi, cam kết và tốc độ phản hồi.|apologize,inconvenience,resolve
+@business-operations|Tài chính và vận hành|B1|650|finance|Đọc hóa đơn, thông báo kho, tài liệu vận chuyển và yêu cầu mua hàng.
+Đọc hóa đơn|Invoice yêu cầu thanh toán, receipt xác nhận đã trả tiền. Đọc “Payment is due within thirty days of the invoice date.” Xác định mốc bắt đầu tính hạn.|invoice,payment,expense
+Tính ngân sách|Budget là khoản dự kiến, actual cost là chi phí thực tế. Đọc “The project came in under budget.” Under budget nghĩa chi ít hơn dự kiến.|budget,cost,estimate
+Hoàn trả chi phí|Đọc “Employees will be reimbursed for approved business travel.” Phân biệt người nhận hoàn tiền và điều kiện được hoàn.|reimburse,deposit,charge
+Doanh thu và lợi nhuận|Revenue là doanh thu, profit là phần còn lại sau chi phí. Đọc “Revenue rose, but profits fell due to higher costs.” Hai xu hướng khác nhau.|revenue,profit,earnings
+Tồn kho và giao hàng|Đọc “Items in stock will be dispatched immediately.” Chỉ hàng sẵn kho có điều kiện gửi ngay.|stock,inventory,dispatch
+Theo dõi lô hàng|Đọc “Use the tracking number to check when the shipment reaches the warehouse.” Phân biệt kiện hàng, lô hàng và kho.|tracking,shipment,warehouse
+Giám sát nâng cấp cơ sở|Đọc “The elevator is unavailable during scheduled maintenance.” Nhận biết lý do và khoảng thời gian gián đoạn.|elevator,maintenance,technician
+Lập phương án gián đoạn|Đọc “Use the temporary entrance while renovation is in progress.” Xác định lối đi thay thế và lý do thay đổi.|temporary,entrance,renovation
+@communication|Email, sự kiện và công nghệ|B1|650|communication|Luyện đọc email công việc, lịch hội thảo và hướng dẫn hệ thống.
+Tìm mục đích email|Đọc dòng chủ đề rồi câu mở đầu. “I am writing to clarify the schedule for Thursday.” Mục đích là làm rõ lịch, không phải hủy cuộc họp.|email,clarify,recipient
+Đính kèm và xác nhận|Đọc “I have attached the draft. Please acknowledge receipt.” Xác định tài liệu đính kèm và hành động người nhận được yêu cầu.|attach,draft,acknowledge
+Phản hồi và chỉnh sửa|Đọc “Please reply with any changes before we revise the proposal.” Tìm trình tự: phản hồi trước, chỉnh sửa sau.|reply,revise,propose
+Đăng ký hội thảo|Đọc “Registration closes at noon, but the workshop starts at three.” Phân biệt thời hạn đăng ký và giờ bắt đầu.|registration,workshop,participant
+Lịch và địa điểm|Đọc “The conference venue has changed, but the program remains the same.” Địa điểm thay đổi, lịch nội dung giữ nguyên.|conference,venue,program
+Bài thuyết trình sản phẩm|Đọc “The speaker will demonstrate three features before the product launch.” Xác định việc thực hiện trước khi ra mắt.|speaker,feature,launch
+Hướng dẫn đặt lại mật khẩu|Đọc “Reset your password before connecting a new device.” Before cho biết thao tác nào làm trước.|reset,password,device
+Cập nhật phiên bản|Đọc “Back up your files before you install the software update.” Backup là bước bảo vệ dữ liệu trước khi cài đặt.|backup,software,upgrade
+@reading-strategy|Chiến thuật TOEIC Reading Parts 5–7|B2|750|marketing|Thực hành suy luận, liên kết đoạn văn và tra cứu thông tin từ nhiều tài liệu.
+Part 5: Chọn từ loại|Trong “the final ___ of the report,” mạo từ the và tính từ final gợi ý danh từ. Chọn version, thay vì động từ revise hoặc tính từ final.|version,edit,revise
+Part 5: Dấu hiệu thì|Trong “By the time the meeting began, Mina had already sent the agenda,” hành động gửi xảy ra trước một mốc quá khứ. So sánh began với had sent.|send,agenda,schedule
+Part 5: Cụm từ trong thông báo|Đọc “Please contact the events team in advance.” In advance là cụm chỉ làm trước, không phải địa điểm hoặc lý do.|contact,organizer,notify
+Part 6: Mạch lập luận|Đọc “The venue was unavailable. Therefore, the event was moved online.” Therefore chỉ hệ quả. However chỉ tương phản.|venue,program,announcement
+Part 6: Tham chiếu|Đọc “The draft and the attachment are ready. Please send the attachment first.” Lặp lại danh từ để xác định chính xác vật cần gửi.|draft,attachment,recipient
+Part 7: Đọc câu hỏi trước|Nếu câu hỏi hỏi deadline, dò các mốc giờ và từ by, due, deadline. Loại thời gian chỉ nói về lúc mở đăng ký.|deadline,registration,submit
+Part 7: Đối chiếu hai văn bản|Một quảng cáo ghi mức giảm cho mọi outlet, nhưng email xác nhận loại trừ một chi nhánh. Đối chiếu cùng địa điểm trước khi kết luận.|advertisement,outlet,offer
+Part 7: Suy luận theo bằng chứng|Đọc “The updated catalog excludes items that are out of stock.” Suy ra sản phẩm thiếu hàng không nằm trong bản mới, không suy ra ngày hàng trở lại.|catalog,stock,update

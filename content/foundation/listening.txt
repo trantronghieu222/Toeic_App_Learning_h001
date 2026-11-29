@@ -1,0 +1,29 @@
+@2|office
+Could you send me the revised agenda?|Of course. I will email it this afternoon.|The meeting room seats twelve.|We printed those yesterday.|Câu hỏi nhờ gửi tài liệu. Câu đúng đồng ý và nêu thời điểm gửi.
+When does the reception desk close?|At six on weekdays.|Across from the elevator.|I received the package.|When hỏi thời gian, nên At six phù hợp.
+Who will supervise the new employees?|Ms. Patel from operations.|On their first day.|Nearly three months.|Who hỏi người phụ trách.
+Where did you leave the receipt?|On the counter by the register.|It cost less than expected.|I paid by card.|Where hỏi nơi chốn.
+Would you prefer to meet before lunch or after lunch?|After lunch would work better.|Yes, I read the report.|The meeting was canceled last week.|Câu hỏi yêu cầu chọn giữa hai thời điểm.
+Why was the training postponed?|The instructor missed her flight.|In the training room.|For all new employees.|Why hỏi lý do.
+How often is the inventory updated?|At the end of each week.|From the main warehouse.|The number is forty-six.|How often hỏi tần suất.
+Could I exchange this sweater for a smaller one?|Certainly. Do you have the receipt?|That aisle was closed yesterday.|It was delivered on Monday.|Câu đáp xác nhận có thể đổi và hỏi điều kiện liên quan.
+@3|travel
+Woman: Did you confirm tomorrow's train tickets? Man: Yes. The first train was full, so I booked the one leaving at ten forty. Woman: That still gives us an hour before the workshop. I'll reserve a taxi from the station.
+Why did the man choose the later train?|The first train was full.|The workshop was postponed.|The station was closed.|The fare was higher.|Người đàn ông nói chuyến đầu đã đầy.
+What will the woman arrange?|A taxi|A hotel room|A later train ticket|A conference room|Người phụ nữ sẽ đặt taxi từ nhà ga.
+When does the booked train depart?|10:40|10:15|11:40|9:40|Giờ được nêu là ten forty.
+@3|facilities
+Man: The north entrance is closed for repairs this morning. Woman: The visitors are due at nine. Where should I meet them? Man: Ask them to use the east entrance. I'll send a map to the organizer right away.
+Why is the north entrance closed?|It is being repaired.|An event has finished.|The security desk has moved.|Visitors requested it.|Người đàn ông nói closed for repairs.
+When are the visitors expected?|At nine|At eight|At noon|At ten|Người phụ nữ nói due at nine.
+What will the man send?|A map|A visitor badge|An invoice|A parking ticket|Câu cuối nói gửi map cho người tổ chức.
+@4|events
+Thank you for joining the Linden Design workshop. Please collect a name badge at the entrance. The first session will start at nine thirty. Coffee is available in the west hall during the break. If you parked in the station garage, take your parking ticket to the information desk before you leave for a discount.
+What is the talk about?|Information for workshop participants|A change to a train schedule|A store closing announcement|A new parking garage|Bài nói cung cấp chỉ dẫn cho người dự workshop.
+Where is coffee available?|In the west hall|At the station garage|At the entrance|At the information desk|Coffee được phục vụ tại west hall.
+Who can request a parking discount?|People who parked in the station garage|Only the workshop speakers|People who arrived before nine|Visitors without a ticket|Ưu đãi dành cho người đỗ tại station garage và mang vé đến quầy.
+@4|logistics
+This is a message for customers expecting deliveries from Cedar Parcel. Heavy rain has delayed our morning trucks. If you booked a delivery before noon, it will now arrive between two and five. Please keep your phone nearby. If you will not be at home, use the link in your confirmation email to select another day.
+What caused the delay?|Heavy rain|A warehouse fire|A driver strike|A vehicle inspection|Thông báo nói mưa lớn làm xe giao hàng chậm.
+What is the new delivery window?|Between two and five|Between nine and noon|Between noon and two|After five|Các đơn trước trưa chuyển sang khung 2–5.
+How can customers change the delivery day?|Use a link in their confirmation email|Leave a note outside their door|Call the station garage|Visit the warehouse|Câu cuối hướng dẫn dùng liên kết trong email.

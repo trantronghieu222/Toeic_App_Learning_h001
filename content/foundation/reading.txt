@@ -1,0 +1,96 @@
+@6|Thông báo bảo trì|facilities
+From: Building Services. The north elevator will be ___(1)___ on Saturday while technicians replace a control panel. ___(2)___ this period, visitors should use the south elevator. The delivery entrance will stay open, so scheduled shipments can proceed ___(3)___. ___(4)___
+1. The north elevator will be ___ on Saturday.|unavailable|unavailability|availably|avail|Sau will be cần tính từ unavailable.
+2. ___ this period, visitors should use the south elevator.|During|While|Since|Unless|During đi với cụm danh từ this period.
+3. Scheduled shipments can proceed ___.|normally|normal|normalize|normality|Normally bổ nghĩa cho proceed.
+4. Which sentence best completes the notice?|Normal elevator service is expected to resume on Sunday.|All weekday parking permits have expired.|The cafeteria has introduced a new menu.|The delivery entrance must be painted next month.|Câu về thời điểm mở lại kết nối với việc bảo trì thứ Bảy.
+@6|Email xác nhận hội thảo|events
+Thank you for ___(1)___ for the design workshop. We have attached the agenda and a map. Please arrive fifteen minutes ___(2)___ the first session. Participants who need a printed copy can request ___(3)___ at the check-in desk. ___(4)___
+1. Thank you for ___ for the design workshop.|registering|register|registered|registers|For đi với động từ dạng V-ing khi nêu lý do cảm ơn.
+2. Please arrive fifteen minutes ___ the first session.|before|beneath|throughout|because|Before chỉ mốc đến sớm hơn buổi học.
+3. Participants can request ___ at the check-in desk.|one|each other|anything else|ours|One thay cho a printed copy đã nói trước.
+4. Which sentence best completes the email?|We look forward to seeing you at the workshop.|Your parking fine is due tomorrow.|The map will be sold to a supplier.|The workshop was discontinued last year.|Lời chào kết thư xác nhận hội thảo phù hợp nội dung.
+@6|Thông báo đổi trả|shopping
+Items returned within fourteen days are ___(1)___ for an exchange. Please bring the original receipt ___(2)___ staff can locate your purchase. If the replacement is not in stock, staff will offer a refund ___(3)___. ___(4)___
+1. Items are ___ for an exchange.|eligible|eligibility|eligibly|enable|Eligible for là cụm chỉ đủ điều kiện.
+2. Bring the receipt ___ staff can locate your purchase.|so that|even though|unless|as if|So that nêu mục đích mang biên lai.
+3. Staff will offer a refund ___.|instead|toward|inside|beside|Instead chỉ giải pháp thay thế khi hết hàng.
+4. Which sentence best completes the notice?|For online orders, have your order number ready when contacting us.|The manager is attending an unrelated conference.|All warehouse shelves will be repainted.|The store sold furniture ten years ago.|Thông tin về đơn online mở rộng cùng chủ đề đổi trả.
+@6|Nhắc hoàn phí|finance
+Please submit your travel expense form ___(1)___ the end of the month. Claims must include ___(2)___ of all receipts. The finance team will ___(3)___ the forms in the order they are received. ___(4)___
+1. Submit the form ___ the end of the month.|by|above|among|of|By nêu hạn chót.
+2. Claims must include ___ of all receipts.|copies|copied|copying|copyable|Copies là danh từ số nhiều đi với of all receipts.
+3. The finance team will ___ the forms.|review|reviewed|reviewing|reviews|Sau will dùng động từ nguyên mẫu.
+4. Which sentence best completes the notice?|Incomplete claims will be returned for correction.|Employees must park outside the west gate.|All meetings are moved to Tuesday.|Luggage must fit under the seat.|Câu bổ sung điều gì xảy ra khi hồ sơ hoàn phí thiếu.
+@7|Thông báo dời điểm nhận hàng|logistics
+Notice to Harbor Office tenants. From Monday 12 May until Thursday 15 May, packages will be collected at Desk B in the east lobby. The mailroom floor is being replaced. Desk B opens from 10 a.m. to 4 p.m. Bring your company badge and the tracking message. Packages already at the mailroom will be moved to Desk B on Sunday. Large deliveries must be arranged in advance with Martin at extension 204.
+Why was this notice written?|To announce a temporary package collection location|To advertise a courier company|To report a lost tracking message|To close the entire office|Thông báo nêu Desk B thay tạm phòng thư.
+Where is Desk B?|In the east lobby|On the mailroom floor|At the loading gate|In the west lobby|Desk B nằm ở sảnh phía đông.
+When does Desk B open each day?|10 a.m.|8 a.m.|Noon|4 p.m.|10 giờ là giờ mở cửa.
+What must tenants show with their badge?|The tracking message|A parking permit|A tenancy contract|A printed invoice|Thông báo yêu cầu badge và tracking message.
+When will existing packages be moved?|On Sunday|On Monday afternoon|On Thursday morning|After 15 May|Câu áp chót ghi Sunday.
+Who should tenants call about a large delivery?|Martin|The floor contractor|A security guard|A courier driver|Dòng cuối nêu Martin, số máy lẻ 204.
+@7|Email đổi lịch lớp kỹ năng|events
+To: Workshop participants. The spreadsheet class originally planned for Tuesday has moved to Thursday, 6 June. It will start at 2 p.m. in Room 301. This session is hands-on, so please bring a laptop. The instructor will provide the data file before class. If you cannot attend, email Nina by Wednesday noon. We have five places available in next week's class for anyone who needs to transfer.
+What change is announced?|The class will be held on Thursday|The class will be online|The topic has changed|The instructor has resigned|Lớp dời từ thứ Ba sang thứ Năm.
+In which room will the class take place?|Room 301|Room 310|Room 201|Room 103|Email ghi Room 301.
+What should participants bring?|A laptop|Printed spreadsheets|A registration map|A projector|Vì thực hành nên cần laptop.
+What will the instructor provide?|A data file|A laptop|A student ID|A new calendar|Giảng viên cung cấp data file.
+By when should a participant contact Nina?|Wednesday at noon|Tuesday at noon|Thursday at 2 p.m.|Friday morning|Email nêu Wednesday noon.
+What does the email suggest about next week's class?|Some places are still available|It has been canceled|It is offered at a lower price|It takes place in another city|Có năm chỗ để người học chuyển sang.
+@7|Khuyến mại cửa hàng sách|shopping
+Page & Post will celebrate its fifth anniversary this weekend. All used books will be twenty percent off in the Market Street shop. New books are excluded. A free repair demonstration for damaged book covers begins at eleven on Saturday. No registration is needed for the demonstration, but only twelve people can sit at the demonstration table. Customers who buy any book can enter a drawing for a reading lamp. The winner will be emailed on Monday.
+What is being celebrated?|The shop's anniversary|A new author award|The opening of a library|A street festival|Mở đầu nêu kỷ niệm năm năm.
+Which items are discounted?|Used books|New books|Reading lamps|Repair tools|Chỉ sách đã qua sử dụng được giảm giá.
+When does the demonstration start?|Saturday at eleven|Sunday at eleven|Saturday at twelve|Monday at nine|Thông báo ghi eleven on Saturday.
+What is limited to twelve?|Seats at the demonstration table|Discounted books per customer|Entries in the drawing|Books available online|Chỉ có 12 chỗ ngồi ở bàn trình diễn.
+Who can enter the drawing?|Customers who buy a book|Only customers who attend the demonstration|Staff members|Anyone who sends an email|Bất kỳ ai mua một cuốn sách có thể tham gia.
+How is the winner notified?|By email|By phone|By mail|In a newspaper|Người thắng được email thứ Hai.
+@7|Lịch bảo trì mạng|technology
+Technical bulletin. The guest wireless network will be unavailable from 7 p.m. to 9 p.m. on Friday. The office network used by employees will continue operating. Visitors who need internet access during the interruption can borrow a temporary connection card at reception. Reception closes at 8 p.m., so collect a card before that time. The maintenance team will post a completion notice in the lobby. If access has not returned by 9:15 p.m., call extension 309.
+What is the bulletin about?|A planned interruption to guest Wi-Fi|A new employee email service|An office expansion|A change in phone numbers|Chủ đề là gián đoạn mạng khách theo kế hoạch.
+Which network remains available?|The employee office network|The guest wireless network|Both networks|Neither network|Bản tin nói office network của nhân viên vẫn hoạt động.
+Where can visitors borrow a card?|At reception|In the maintenance room|From the security gate|At a nearby store|Thẻ được phát tại lễ tân.
+When does reception close?|8 p.m.|7 p.m.|9 p.m.|9:15 p.m.|Lễ tân đóng lúc 8 giờ tối.
+Where will the completion notice appear?|In the lobby|In a printed newsletter|On visitor cards|In every meeting room|Bản tin ghi in the lobby.
+What should people do if access has not returned by 9:15?|Call extension 309|Wait until Monday|Email reception|Replace their device|Chỉ dẫn cuối yêu cầu gọi máy lẻ 309.
+@7|Tuyển điều phối viên kho|employment
+Cedar Parcel seeks a part-time warehouse coordinator for its Riverside location. The job involves checking incoming deliveries, updating the stock register and contacting drivers about delays. Applicants should be able to work Saturdays. Previous warehouse work is helpful, but training is provided. Send a résumé and a short cover letter to jobs@example.com by 18 July. Successful applicants will be invited to a video interview the following week. The starting date is 5 August.
+Where is the job based?|At the Riverside location|At the city library|At the Harbor branch|At a delivery company in another country|Tin tuyển dụng nêu Riverside.
+What is one duty of the job?|Updating the stock register|Repairing delivery vehicles|Writing newspaper advertisements|Managing payroll|Cập nhật sổ tồn kho là một nhiệm vụ.
+On which day should applicants be available?|Saturday|Sunday|Tuesday|Thursday|Ứng viên cần làm được thứ Bảy.
+What must applicants send with a résumé?|A short cover letter|A copy of their passport|A training calendar|A completed stock report|Tin yêu cầu résumé và cover letter ngắn.
+How will selected applicants be interviewed?|By video|In person at the warehouse|By written questionnaire only|By postal mail|Vòng phỏng vấn dùng video.
+When does the position start?|5 August|18 July|1 August|5 September|Mốc ngày bắt đầu là 5 August.
+@7|Bảng giá xe trung chuyển|travel
+The River Station shuttle runs daily to North Terminal. Standard tickets cost eight dollars. Children under twelve travel for half price when accompanied by a paying adult. The last shuttle leaves River Station at 9:30 p.m. Tickets are sold at the station kiosk or on the shuttle website. Online tickets can be shown on a phone. If a shuttle is canceled by the operator, tickets can be used on the next departure or refunded.
+What is the shuttle's destination?|North Terminal|River Station|Central Hospital|South Pier|Xe chạy từ River Station đến North Terminal.
+How much does a qualifying child pay?|Four dollars|Two dollars|Six dollars|Eight dollars|Nửa giá vé tám đô là bốn đô.
+At what time does the last shuttle leave River Station?|9:30 p.m.|8:30 p.m.|9 a.m.|10 p.m.|Bảng giá ghi 9:30 p.m.
+How can passengers present an online ticket?|Show it on a phone|Collect a handwritten copy|Mail it to the driver|Read the ticket number aloud|Vé mua online có thể hiển thị trên điện thoại.
+What can passengers do if the operator cancels a shuttle?|Use their ticket on the next departure|Only purchase a new ticket|Pay a change fee|Request a hotel voucher|Có thể dùng vé chuyến sau hoặc hoàn tiền.
+What condition applies to the child discount?|A paying adult must accompany the child|The ticket must be printed|The trip must be on a weekday|The child must buy it at the kiosk|Trẻ phải đi cùng một người lớn trả tiền.
+@7|Email và thông báo hoàn phí|finance
+NOTICE: Return approved travel receipts within ten days after a trip. Claims with missing receipts need an explanation. Finance processes payments every Friday. EMAIL: Hi Sam, your hotel receipt is attached. Our trip ended on 2 September. I could not get a receipt for the airport bus, so please add a note to the claim. The taxi fare home was personal and should be left out. Can you submit the form before Friday? Thanks, Jo.
+What is the notice mainly about?|Submitting travel expense claims|Booking hotel rooms|Buying bus tickets|Finding a taxi|Thông báo mô tả quy trình hoàn phí.
+What is attached to Jo's email?|A hotel receipt|An airport bus receipt|A taxi receipt|A completed claim form|Jo gửi kèm biên lai khách sạn.
+Which expense needs an explanatory note?|The airport bus fare|The hotel charge|The taxi fare|A parking fee|Không có biên lai xe buýt nên cần ghi chú.
+Which expense should be excluded?|The taxi fare home|The hotel stay|The airport bus fare|All transport expenses|Taxi về nhà là chi cá nhân.
+What date did the trip end?|2 September|10 September|12 September|Friday of the following month|Email ghi ngày kết thúc 2 September.
+How often does Finance process payments?|Weekly|Daily|Monthly|Quarterly|Finance xử lý vào mỗi thứ Sáu.
+@7|Danh mục và phản hồi đặt hàng|marketing
+CATALOG: Linden Office offers two desk lamps. The Arc model costs 42 dollars and includes a dimmer. The Beam model costs 35 dollars and uses a fixed brightness. Orders of five or more lamps qualify for free delivery. EMAIL: Hello Rita, we need six lamps for the new desks. Order the same model for all six, choosing the one with adjustable brightness. Use the company delivery address, not the temporary project site. Please place the order by 3 p.m. tomorrow so it can be reviewed before the finance team leaves.
+Which lamp has adjustable brightness?|Arc|Beam|Both models|Neither model|Chỉ Arc có dimmer.
+How much does one Beam lamp cost?|35 dollars|42 dollars|Five dollars|Six dollars|Danh mục ghi 35 dollars.
+How many lamps are needed?|Six|Four|Five|Seven|Email yêu cầu sáu đèn.
+What is true about the delivery fee for this order?|The order qualifies for free delivery|The fee is 42 dollars|Free delivery applies to only four lamps|The fee depends on brightness|Đơn có ít nhất năm đèn nên được miễn giao hàng.
+Where should the lamps be sent?|To the company delivery address|To the temporary project site|To the finance manager's home|To the catalog publisher|Email chỉ định địa chỉ giao hàng công ty.
+When should Rita place the order?|By 3 p.m. tomorrow|Before noon today|After the finance team leaves|Next Friday|Email ghi hạn trước 3 giờ chiều ngày mai.
+@7|Thông báo dịch vụ thư viện|service
+Elm Library is introducing a weekend pickup service. Members can request books in the online catalog before 6 p.m. Friday. When the order is ready, the library sends a text message with a locker number. Lockers are located outside the east entrance and can be opened from 9 a.m. to 5 p.m. on Saturday or Sunday. Uncollected books go back to the shelves on Monday. Members without a mobile phone can ask for an email notification when making the request.
+What service is announced?|Weekend book pickup|Home delivery of books|New library membership cards|A weekday reading class|Thông báo giới thiệu nhận sách cuối tuần.
+When is the request deadline?|Friday at 6 p.m.|Saturday at 9 a.m.|Sunday at 5 p.m.|Monday morning|Hạn yêu cầu là 6 giờ chiều thứ Sáu.
+What information is in the text message?|A locker number|A membership fee|An online reading link|A book review|Tin nhắn có số tủ.
+Where are the lockers?|Outside the east entrance|Inside the main reading room|Beside the town hall|At the west parking lot|Tủ ở ngoài lối vào phía đông.
+What happens on Monday to uncollected books?|They are returned to the shelves|They are delivered to members|They are sold|They are transferred to another town|Sách chưa nhận được trả về kệ.
+Who may request an email notification?|Members without a mobile phone|Only library employees|Members collecting after 5 p.m.|Anyone returning a damaged book|Câu cuối nêu người không có điện thoại di động.

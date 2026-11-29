@@ -1,0 +1,14 @@
+appointment|I moved my appointment to Thursday morning.|Tôi dời cuộc hẹn sang sáng thứ Năm.
+agenda|The agenda allows ten minutes for questions.|Chương trình cuộc họp dành mười phút cho phần hỏi đáp.
+deadline|The deadline for submitting travel expenses is Friday.|Hạn chót nộp chi phí công tác là thứ Sáu.
+recruit|We plan to recruit two technicians this month.|Chúng tôi dự định tuyển hai kỹ thuật viên trong tháng này.
+reservation|Can I change the name on the reservation?|Tôi có thể đổi tên người đặt chỗ được không?
+receipt|Keep the receipt if you need to return the item.|Hãy giữ biên lai nếu bạn cần trả lại món hàng.
+refund|The refund will appear on your next bank statement.|Khoản hoàn tiền sẽ xuất hiện trên sao kê ngân hàng kỳ tới.
+budget|The new printer fits within our budget.|Máy in mới nằm trong mức ngân sách của chúng tôi.
+invoice|Please include the purchase order number on the invoice.|Vui lòng ghi số đơn đặt hàng trên hóa đơn.
+shipment|The second shipment is expected on Monday.|Lô hàng thứ hai dự kiến đến vào thứ Hai.
+supplier|Our supplier can deliver the replacement parts tomorrow.|Nhà cung cấp của chúng tôi có thể giao linh kiện thay thế vào ngày mai.
+warehouse|The boxes are stored in the north warehouse.|Các thùng hàng được cất ở kho phía bắc.
+maintenance|The lift will be closed for maintenance after six.|Thang máy sẽ ngừng hoạt động để bảo trì sau sáu giờ.
+venue|The venue has a separate entrance for exhibitors.|Địa điểm tổ chức có lối vào riêng cho các đơn vị triển lãm.
