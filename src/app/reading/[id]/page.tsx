@@ -8,6 +8,7 @@ import {
   Panel,
   StudyLink,
 } from '@/features/learner/view';
+import { ReportContentForm } from '@/features/admin/form';
 import { ReadingArticle } from '@/features/reading/article';
 import { readingLibrary, readingPayload } from '@/features/reading/data';
 import { ReadingLabels } from '@/features/reading/labels';
@@ -41,6 +42,7 @@ export default async function Page({
       {article ? (
         <>
           <Panel title="Thông tin nguồn">
+            <ReportContentForm target={id} />
             <ReadingLabels entry={article} />
             <p>
               {article.publisher}

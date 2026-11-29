@@ -176,6 +176,34 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       );
       return;
     }
+    if (req.url === '/rest/v1/rpc/admin_metrics') {
+      if (role !== 'admin') return res.writeHead(403).end('{}');
+      res.end(
+        JSON.stringify({
+          asOf: '2026-11-28T18:00:00Z',
+          from: '2026-11-21T17:00:00Z',
+          to: '2026-11-28T17:00:00Z',
+          threshold: 5,
+          totalUsers: 12,
+          newUsers: null,
+          activeUsers: 5,
+          plannedMinutes: 0,
+          learnedWords: 0,
+          reviewedWords: 0,
+          courseCompletion: null,
+          activity: [],
+          trend: null,
+          courses: [{ label: '=1+1', count: 5, complete: 5 }],
+          parts: [],
+        }),
+      );
+      return;
+    }
+    if (req.url === '/rest/v1/rpc/admin_operations') {
+      if (role !== 'admin') return res.writeHead(403).end('{}');
+      res.end(JSON.stringify({ pending: 0, reports: 0, media: 0, news: 0 }));
+      return;
+    }
     if (req.url.startsWith('/rest/v1/my_attempts?')) {
       const params = new URL(req.url, 'http://localhost').searchParams;
       if (!params.has('id')) {
@@ -807,6 +835,29 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await pause(100);
     }
     assert.ok(ready, 'Chạy npm run build trước khi kiểm thử HTTP');
+    const exportPath = '/api/admin/reports?days=7&bucket=week&kind=course';
+    assert.equal((await call(exportPath)).status, 401);
+    for (const role of ['learner', 'editor', 'reviewer'])
+      assert.equal((await call(exportPath, role)).status, 403);
+    const exportResponse = await call(exportPath, 'admin');
+    assert.equal(exportResponse.status, 200);
+    assert.equal(
+      exportResponse.headers.get('cache-control'),
+      'private, no-store',
+    );
+    const csv = await exportResponse.text();
+    assert.match(csv, /"'=1\+1","5","5"/);
+    assert.match(csv, /"Đăng ký mới","",""/);
+    assert.doesNotMatch(csv, /11111111|@|Học viên kiểm thử/);
+    const adminPage = await call(
+      '/admin?days=7&bucket=week&kind=course',
+      'admin',
+    );
+    assert.equal(adminPage.status, 200);
+    const adminHtml = await adminPage.text();
+    assert.match(adminHtml, /Tổng quan hệ thống/);
+    assert.match(adminHtml, /Tải CSV tổng hợp/);
+    assert.match(adminHtml, /Dữ liệu được ẩn/);
     for (const [route, content] of [
       ['/dashboard', 'Truyện kiểm thử'],
       ['/profile', 'Học viên kiểm thử'],

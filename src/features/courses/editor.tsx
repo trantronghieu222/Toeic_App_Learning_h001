@@ -438,7 +438,7 @@ export function CourseTransition({
           </option>
         ))}
       </Select>
-      {(selected === 'reject' || selected === 'archive') && (
+      {selected !== 'submit' && (
         <Input
           id="course-reason"
           name="note"
@@ -446,6 +446,12 @@ export function CourseTransition({
           maxLength={500}
           required
         />
+      )}
+      {selected === 'archive' && (
+        <label>
+          <input type="checkbox" name="confirm" value="yes" required /> Xác nhận
+          lưu trữ khóa học
+        </label>
       )}
       <Button type="submit" disabled={pending}>
         {pending ? 'Đang cập nhật…' : labels[selected]}

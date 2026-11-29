@@ -1,5 +1,5 @@
 export const section = {
   href: '/admin',
   title: 'Quản trị',
-  description: 'Giao diện nền cho quản lý nội dung và báo cáo.',
+  description: 'Quản lý nội dung, quyền và báo cáo tổng hợp.',
 } as const;

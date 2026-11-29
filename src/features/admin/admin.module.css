@@ -1,0 +1,133 @@
+.shell {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  gap: 1rem;
+}
+.header {
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #eee8ff;
+  color: #26144b;
+}
+.header h1 {
+  margin-block: 0 1rem;
+}
+.header nav,
+.shortcuts,
+.filters,
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.header nav a,
+.shortcuts a {
+  padding: 0.45rem 0.7rem;
+  color: #45217a;
+  border-radius: 0.65rem;
+}
+.header nav a[aria-current] {
+  background: #533490;
+  color: white;
+}
+.panel,
+.cards li {
+  border: 1px solid #dcd2ee;
+  border-radius: 1rem;
+  padding: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #fff;
+  color: #26144b;
+}
+.panel h2,
+.panel h3 {
+  margin: 0 0 0.7rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.cards strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+}
+.filters label,
+.form label {
+  display: grid;
+  gap: 0.25rem;
+}
+.filters input,
+.filters select,
+.form input,
+.form select,
+.form textarea {
+  max-width: 100%;
+  border: 1px solid #9c8bb8;
+  border-radius: 0.4rem;
+  padding: 0.45rem;
+}
+.form {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 35rem;
+  margin-block: 0.75rem;
+}
+.form button,
+.filters button {
+  padding: 0.5rem 0.8rem;
+  justify-self: start;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #533490;
+  color: white;
+}
+.table {
+  overflow-x: auto;
+}
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.table th,
+.table td {
+  text-align: start;
+  padding: 0.45rem;
+  border-bottom: 1px solid #e1d7ef;
+}
+.panel pre {
+  white-space: pre-wrap;
+}
+.shell :focus-visible {
+  outline: 2px solid #741cba;
+  outline-offset: 3px;
+}
+.form fieldset {
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid #dcd2ee;
+  min-inline-size: 0;
+}
+.panel details {
+  margin-block: 0.5rem;
+}
+.panel summary {
+  cursor: pointer;
+}
+
+.table meter {
+  display: block;
+  width: min(100%, 15rem);
+  min-width: 2rem;
+  accent-color: #59388f;
+}
