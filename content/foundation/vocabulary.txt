@@ -1,0 +1,297 @@
+@office|A2|5
+appointment|n|cuộc hẹn
+agenda|n|chương trình cuộc họp
+attend|v|tham dự
+attendance|n|sự tham dự
+available|adj|có sẵn, rảnh
+arrange|v|sắp xếp
+confirm|v|xác nhận
+deadline|n|hạn chót
+department|n|phòng ban
+document|n|tài liệu
+enclose|v|đính kèm
+equipment|n|thiết bị
+file|v|lưu hồ sơ
+forward|v|chuyển tiếp
+inquiry|n|yêu cầu cung cấp thông tin
+memo|n|thông báo nội bộ
+minutes|n|biên bản cuộc họp
+notice|n|thông báo
+postpone|v|hoãn lại
+prepare|v|chuẩn bị
+quarterly|adj|hằng quý
+request|n|yêu cầu
+schedule|n|lịch trình
+submit|v|nộp
+@employment|B1|5
+applicant|n|ứng viên
+application|n|đơn ứng tuyển
+apply|v|nộp đơn
+assignment|n|nhiệm vụ được giao
+candidate|n|ứng viên
+colleague|n|đồng nghiệp
+contract|n|hợp đồng
+demonstrate|v|chứng minh, thể hiện
+employer|n|người sử dụng lao động
+experience|n|kinh nghiệm
+hire|v|tuyển dụng
+interview|n|buổi phỏng vấn
+manager|n|quản lý
+orientation|n|chương trình định hướng
+overtime|n|thời gian làm thêm
+performance|n|hiệu suất làm việc
+position|n|vị trí công việc
+probation|n|thời gian thử việc
+promotion|n|sự thăng chức
+qualification|n|bằng cấp, tiêu chuẩn
+recruit|v|tuyển người
+reference|n|thư hoặc người giới thiệu
+resign|v|xin thôi việc
+supervisor|n|giám sát viên
+@travel|A2|3
+accommodation|n|chỗ lưu trú
+arrival|n|giờ hoặc việc đến nơi
+baggage|n|hành lý
+board|v|lên phương tiện
+cancellation|n|việc hủy
+connection|n|chuyến nối
+delay|n|sự chậm trễ
+departure|n|giờ hoặc việc khởi hành
+destination|n|điểm đến
+fare|n|giá vé
+gate|n|cửa ra máy bay
+guest|n|khách
+itinerary|n|lịch trình chuyến đi
+luggage|n|hành lý
+passenger|n|hành khách
+platform|n|sân ga
+reception|n|quầy lễ tân
+reservation|n|chỗ đặt trước
+route|n|tuyến đường
+shuttle|n|xe trung chuyển
+terminal|n|nhà ga
+transfer|n|việc trung chuyển
+vacancy|n|phòng còn trống
+voucher|n|phiếu sử dụng dịch vụ
+@shopping|A2|3
+afford|v|có khả năng chi trả
+bargain|n|món hàng giá hời
+cashier|n|nhân viên thu ngân
+checkout|n|khâu thanh toán
+complaint|n|lời phàn nàn
+coupon|n|phiếu giảm giá
+customer|n|khách hàng
+defective|adj|bị lỗi
+discount|n|mức giảm giá
+exchange|v|đổi hàng
+expire|v|hết hạn
+guarantee|n|sự bảo đảm
+item|n|mặt hàng
+merchandise|n|hàng hóa
+order|n|đơn hàng
+purchase|n|việc mua hàng
+receipt|n|biên lai
+refund|n|khoản hoàn tiền
+replace|v|thay thế
+retailer|n|nhà bán lẻ
+return|v|trả hàng
+satisfaction|n|sự hài lòng
+transaction|n|giao dịch
+warranty|n|chế độ bảo hành
+@finance|B1|5
+accounting|n|kế toán
+balance|n|số dư
+budget|n|ngân sách
+charge|n|khoản phí
+cost|n|chi phí
+currency|n|tiền tệ
+deposit|n|tiền đặt cọc
+earnings|n|thu nhập
+estimate|n|bản ước tính
+expense|n|khoản chi
+financial|adj|thuộc tài chính
+forecast|n|bản dự báo
+income|n|thu nhập
+interest|n|tiền lãi
+invoice|n|hóa đơn yêu cầu thanh toán
+loan|n|khoản vay
+outstanding|adj|chưa thanh toán
+payment|n|khoản thanh toán
+profit|n|lợi nhuận
+reimburse|v|hoàn trả chi phí
+revenue|n|doanh thu
+statement|n|bảng sao kê
+tax|n|thuế
+withdraw|v|rút tiền
+@logistics|B1|4
+assemble|v|lắp ráp
+capacity|n|công suất, sức chứa
+cargo|n|hàng vận chuyển
+container|n|thùng chứa
+deliver|v|giao hàng
+dispatch|v|gửi đi
+distribution|n|sự phân phối
+facility|n|cơ sở
+freight|n|hàng vận chuyển
+inspect|v|kiểm tra
+inventory|n|hàng tồn kho
+label|n|nhãn
+load|v|chất hàng lên
+manufacture|v|sản xuất
+package|n|kiện hàng
+pallet|n|tấm kê hàng
+quantity|n|số lượng
+shipment|n|lô hàng
+stock|n|hàng có sẵn
+supplier|n|nhà cung cấp
+tracking|n|việc theo dõi đơn
+unload|v|dỡ hàng
+warehouse|n|nhà kho
+wholesale|adj|thuộc bán buôn
+@facilities|B1|4
+access|n|quyền ra vào
+alarm|n|chuông báo
+allocate|v|phân bổ
+badge|n|thẻ nhận diện
+building|n|tòa nhà
+closure|n|việc đóng cửa
+corridor|n|hành lang
+elevator|n|thang máy
+emergency|n|tình huống khẩn cấp
+entrance|n|lối vào
+evacuate|v|sơ tán
+extension|n|số máy lẻ
+floor|n|tầng của tòa nhà
+install|v|lắp đặt
+maintenance|n|bảo trì
+permit|n|giấy phép
+renovation|n|việc cải tạo
+repair|n|việc sửa chữa
+restriction|n|hạn chế
+security|n|an ninh
+technician|n|kỹ thuật viên
+temporary|adj|tạm thời
+visitor|n|khách đến thăm
+@events|B1|4
+announcement|n|thông báo
+banquet|n|tiệc trang trọng
+catering|n|dịch vụ ăn uống
+certificate|n|giấy chứng nhận
+conference|n|hội nghị
+convention|n|hội nghị quy mô lớn
+demonstration|n|buổi trình diễn
+exhibition|n|triển lãm
+host|v|tổ chức, đón tiếp
+invite|v|mời
+organizer|n|người tổ chức
+participant|n|người tham dự
+participate|v|tham gia
+poster|n|áp phích
+presentation|n|bài thuyết trình
+proceed|v|tiếp tục
+program|n|chương trình
+register|v|đăng ký
+registration|n|việc đăng ký
+seminar|n|hội thảo chuyên đề
+speaker|n|diễn giả
+sponsor|n|nhà tài trợ
+venue|n|địa điểm tổ chức
+workshop|n|buổi học thực hành
+@communication|B1|6
+acknowledge|v|xác nhận đã nhận
+advise|v|khuyên, thông báo
+attach|v|đính kèm
+attachment|n|tệp đính kèm
+clarify|v|làm rõ
+contact|v|liên hệ
+correspondence|n|thư từ trao đổi
+discuss|v|thảo luận
+draft|n|bản nháp
+edit|v|chỉnh sửa
+email|n|thư điện tử
+follow|v|làm theo
+inform|v|thông báo cho
+message|n|tin nhắn
+notify|v|thông báo
+outline|n|dàn ý
+propose|v|đề xuất
+recipient|n|người nhận
+recommend|v|khuyến nghị
+reply|v|trả lời
+revise|v|chỉnh sửa
+send|v|gửi
+update|n|bản cập nhật
+urgent|adj|khẩn cấp
+@marketing|B2|7
+advertisement|n|quảng cáo
+advertise|v|quảng cáo
+agency|n|công ty dịch vụ
+audience|n|đối tượng tiếp nhận
+brand|n|thương hiệu
+campaign|n|chiến dịch
+catalog|n|danh mục sản phẩm
+competitive|adj|có tính cạnh tranh
+consumer|n|người tiêu dùng
+demand|n|nhu cầu
+expand|v|mở rộng
+feature|n|tính năng
+feedback|n|phản hồi
+launch|v|ra mắt
+market|n|thị trường
+offer|n|ưu đãi, đề nghị
+outlet|n|điểm bán
+potential|adj|tiềm năng
+promote|v|quảng bá
+publicity|n|sự chú ý của công chúng
+release|n|đợt ra mắt
+strategy|n|chiến lược
+survey|n|khảo sát
+trend|n|xu hướng
+@technology|B1|6
+account|n|tài khoản
+backup|n|bản sao lưu
+browser|n|trình duyệt
+connect|v|kết nối
+dashboard|n|bảng tổng quan
+database|n|cơ sở dữ liệu
+device|n|thiết bị
+download|v|tải xuống
+enable|v|bật, cho phép
+error|n|lỗi
+hardware|n|phần cứng
+instruction|n|hướng dẫn
+interface|n|giao diện
+keyboard|n|bàn phím
+network|n|mạng
+password|n|mật khẩu
+portable|adj|có thể mang theo
+reset|v|đặt lại
+software|n|phần mềm
+storage|n|bộ nhớ, nơi lưu trữ
+system|n|hệ thống
+upgrade|v|nâng cấp
+upload|v|tải lên
+version|n|phiên bản
+@service|B1|7
+accommodate|v|đáp ứng nhu cầu
+alternative|n|phương án thay thế
+apologize|v|xin lỗi
+assistance|n|sự hỗ trợ
+availability|n|tình trạng còn chỗ hoặc còn hàng
+benefit|n|quyền lợi
+cooperate|v|hợp tác
+disruption|n|sự gián đoạn
+eligible|adj|đủ điều kiện
+evaluate|v|đánh giá
+expedite|v|đẩy nhanh
+inconvenience|n|sự bất tiện
+issue|n|vấn đề
+priority|n|mức ưu tiên
+procedure|n|quy trình
+policy|n|chính sách
+promptly|adv|nhanh chóng
+resolve|v|giải quyết
+response|n|phản hồi
+sufficient|adj|đủ
+support|n|sự hỗ trợ
+verify|v|xác minh
