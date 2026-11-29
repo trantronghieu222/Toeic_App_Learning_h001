@@ -25,6 +25,8 @@ function silentWav(samples = 8000) {
 }
 
 test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async () => {
+  const schedulerSecret = 'fixture-scheduler-secret-at-least-32-characters';
+  let scheduledJobs = 0;
   let learnerData = 'filled';
   let audioReplay = true;
   let audioClaimed = false;
@@ -138,6 +140,14 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       });
       return;
     }
+    if (
+      req.url === '/rest/v1/rpc/prepare_study_notices' &&
+      token === 'local-server-fixture'
+    ) {
+      scheduledJobs++;
+      res.end('2');
+      return;
+    }
     if (!role) {
       res.writeHead(401).end('{}');
       return;
@@ -185,6 +195,20 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/rest/v1/rpc/my_study_settings') {
+      res.end(JSON.stringify({ days: [1, 3, 5], reminder: '19:30:00' }));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/my_notification_settings') {
+      res.end(
+        JSON.stringify({
+          channels: { in_app: true, email: false },
+          topics: { 'in_app/study_reminder': true },
+        }),
+      );
+      return;
+    }
+
     const asset = {
       asset_id: id,
       bucket: 'toeic-listening',
@@ -680,7 +704,13 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
         },
       ],
       notification_events: [
-        { id, channel: 'email', sent_at: '2026-11-28T12:00:00Z' },
+        {
+          id,
+          channel: 'in_app',
+          status: 'sent',
+          notification_kind: 'study_reminder',
+          sent_at: '2026-11-28T12:00:00Z',
+        },
       ],
       notification_preferences: [{ channel: 'email', enabled: true }],
       attempt_results: [
@@ -738,6 +768,8 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
         SUPABASE_URL: 'http://127.0.0.1:' + backend.address().port,
         SUPABASE_PUBLISHABLE_KEY: 'local-public-fixture',
         SUPABASE_SERVICE_ROLE_KEY: 'local-server-fixture',
+        STUDY_SCHEDULER_SECRET: schedulerSecret,
+        STUDY_EMAIL_ENV: '',
       },
       stdio: 'ignore',
     },
@@ -1084,6 +1116,34 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await (await call('/exams/' + managed, 'learner')).text(),
       /Final-only exam explanation/,
     );
+
+    const studyHtml = await (await call('/study-plan', 'learner')).text();
+    assert.match(studyHtml, /Điểm mục tiêu TOEIC/);
+    assert.match(studyHtml, /Ngày học trong tuần/);
+    const notifications = await (
+      await call('/notifications', 'learner')
+    ).text();
+    assert.match(
+      notifications,
+      /Email chưa bật hoặc chưa cấu hình nhà cung cấp/,
+    );
+    assert.match(notifications, /Nhắc nhiệm vụ quá hạn/);
+    const issueReminder = (authorization) =>
+      fetch('http://127.0.0.1:' + port + '/api/jobs/study-reminders', {
+        method: 'POST',
+        headers: { authorization },
+      });
+    assert.equal((await issueReminder('Bearer wrong')).status, 401);
+    assert.equal(scheduledJobs, 0);
+    const scheduled = await issueReminder('Bearer ' + schedulerSecret);
+    assert.equal(scheduled.status, 200);
+    assert.deepEqual(await scheduled.json(), {
+      prepared: 2,
+      email: 'unconfigured',
+      sent: 0,
+      retryOrFailed: 0,
+    });
+    assert.equal(scheduledJobs, 1);
 
     learnerData = 'empty';
     assert.match(

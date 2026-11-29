@@ -21,7 +21,10 @@ async function post(url: string, body: object) {
   return data as { id?: string };
 }
 
-export function StartPractice() {
+export function StartPractice({
+  part = 5,
+  difficulty,
+}: { part?: number; difficulty?: number } = {}) {
   const router = useRouter();
   const last = useRef<{ key: string; requestId: string } | null>(null);
   const [message, setMessage] = useState('');
@@ -65,7 +68,7 @@ export function StartPractice() {
         id="practice-part"
         name="part"
         label="TOEIC Part"
-        defaultValue="5"
+        defaultValue={part}
       >
         {partTitles.map((title, index) => (
           <option key={title} value={index + 1}>
@@ -79,7 +82,12 @@ export function StartPractice() {
         label="Chủ đề (tùy chọn)"
         maxLength={100}
       />
-      <Select id="practice-difficulty" name="difficulty" label="Độ khó">
+      <Select
+        id="practice-difficulty"
+        name="difficulty"
+        label="Độ khó"
+        defaultValue={difficulty ?? ''}
+      >
         <option value="">Tất cả</option>
         {[1, 2, 3, 4, 5].map((value) => (
           <option key={value}>{value}</option>

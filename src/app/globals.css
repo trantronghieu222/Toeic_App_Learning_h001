@@ -369,3 +369,15 @@ video {
   padding: var(--space-xs);
   text-align: left;
 }
+
+.study-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.study-days label {
+  display: inline-flex;
+  min-height: 44px;
+  gap: var(--space-xs);
+  align-items: center;
+}

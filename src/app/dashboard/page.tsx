@@ -8,25 +8,18 @@ import {
 } from '@/features/learner/view';
 import { readingLibrary } from '@/features/reading/data';
 import { vocabularyStats } from '@/features/vocabulary/data';
-import { displayDate, displayTimeZone } from '@/features/learner/dates';
+import { localStudyDay } from '@/features/study/dates';
+import { taskPath } from '@/features/study/notifications';
+import { displayDate } from '@/features/learner/dates';
 
 export const metadata = { title: 'Tổng quan' };
 
 export default async function Page() {
   const { account, client } = await requirePage();
-  const now = new Date();
-  const todayParts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: displayTimeZone(account.timezone),
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(now);
-  const datePart = (type: string) =>
-    todayParts.find((part) => part.type === type)?.value;
-  const today = `${datePart('year')}-${datePart('month')}-${datePart('day')}`;
+  const today = localStudyDay(account.timezone);
   const [vocabulary, tasks, story, news] = await Promise.all([
     vocabularyStats(client),
-    studyTasks(client, account.id, 3, today),
+    studyTasks(client, account.id, 3),
     readingLibrary(client, { kind_filter: 'story' }),
     readingLibrary(client, { kind_filter: 'news' }),
   ]);
@@ -41,8 +34,8 @@ export default async function Page() {
         <Panel title="Học và ôn từ vựng">
           <dl className="learner-metrics">
             <div>
-              <dt>Mục tiêu từ mới</dt>
-              <dd>Chưa thiết lập</dd>
+              <dt>Mục tiêu TOEIC</dt>
+              <dd>{account.target_score ?? 'Chưa thiết lập'}</dd>
             </div>
             <div>
               <dt>Từ đã ôn hôm nay</dt>
@@ -59,24 +52,33 @@ export default async function Page() {
             <StudyLink href="/vocabulary/review">Ôn flashcard</StudyLink>
           </div>
         </Panel>
-        <Panel title="Lịch học sắp tới">
+        <Panel title="Nhiệm vụ cần thực hiện">
           {tasks.error ? (
             <LoadFailure />
           ) : tasks.data?.length ? (
             <ul className="learner-list">
-              {tasks.data.map((task) => (
-                <li key={task.id}>
-                  <strong>{task.title}</strong>
-                  <br />
-                  <time dateTime={task.due_on}>
-                    {displayDate(task.due_on)}
-                  </time>{' '}
-                  · {task.minutes} phút
-                </li>
-              ))}
+              {tasks.data.map((task) => {
+                const path = taskPath(task);
+                return (
+                  <li key={task.id}>
+                    <strong>{task.title}</strong>
+                    {task.due_on < today && ' · Quá hạn'}
+                    <br />
+                    <time dateTime={task.due_on}>
+                      {displayDate(task.due_on)}
+                    </time>{' '}
+                    · {task.minutes} phút
+                    {path && (
+                      <div>
+                        <StudyLink href={path}>Mở hoạt động</StudyLink>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           ) : (
-            <p>Chưa có nhiệm vụ sắp tới.</p>
+            <p>Chưa có nhiệm vụ đang chờ.</p>
           )}
           <StudyLink href="/study-plan">Xem kế hoạch học</StudyLink>
         </Panel>

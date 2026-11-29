@@ -7,11 +7,27 @@ import {
   StudyLink,
 } from '@/features/learner/view';
 import { practiceHistory, questionQueue } from '@/features/practice/data';
+import { value, type Search } from '@/features/vocabulary/params';
 import { StartPractice } from '@/features/practice/controls';
 
 export const metadata = { title: 'Luyện TOEIC theo Part' };
 
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Search>;
+}) {
+  const search = await searchParams;
+  const requested = Number(value(search, 'part', 1));
+  const desired = Number(value(search, 'difficulty', 1));
+  const difficulty =
+    Number.isInteger(desired) && desired >= 1 && desired <= 5
+      ? desired
+      : undefined;
+  const part =
+    Number.isInteger(requested) && requested >= 1 && requested <= 7
+      ? requested
+      : 5;
   const { client, account } = await requirePage();
   const [history, queue] = await Promise.all([
     practiceHistory(client),
@@ -32,7 +48,7 @@ export default async function Page() {
         )}
       </nav>
       <Panel title="Tạo phiên luyện">
-        <StartPractice />
+        <StartPractice part={part} difficulty={difficulty} />
       </Panel>
       <Panel title="Tiếp tục phiên gần đây">
         {history.error ? (
