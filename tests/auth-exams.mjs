@@ -74,7 +74,7 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
       await rpc('question_transition', [id, 'submit', null]);
     await as(reviewer);
     for (const id of [reading, listening])
-      await rpc('question_transition', [id, 'publish', null]);
+      await rpc('question_transition', [id, 'publish', 'Reviewed fixture']);
     await db.exec('reset role');
     const [right, wrong] = await q(
       'select id from toeic.choices where version_id=$1 order by position limit 2',
@@ -88,7 +88,7 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
     const draft = (kind, title, slug, config, previous = null) =>
       rpc('save_exam_draft', [null, kind, title, slug, previous, config]);
     const transition = (id, action) =>
-      rpc('exam_transition', [id, action, null]);
+      rpc('exam_transition', [id, action, 'Reviewed fixture']);
     const scaleConfig = {
       effective: '2000-01-01',
       publisher: 'Fixture',

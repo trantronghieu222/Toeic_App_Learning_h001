@@ -100,7 +100,7 @@ test('luyện Part 1–7: lọc, snapshot, khóa đáp án, media và sổ ôn',
           payload,
         ])
       )[0].id;
-    const transition = (id, action, note = null) =>
+    const transition = (id, action, note = 'Reviewed fixture') =>
       q('select public.question_transition($1,$2,$3)', [id, action, note]);
     const get = async (id) =>
       (await q('select public.practice_session($1) data', [id]))[0].data;

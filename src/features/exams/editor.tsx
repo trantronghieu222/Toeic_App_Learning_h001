@@ -128,7 +128,7 @@ export function ExamWorkflow({ id, review }: { id: string; review: boolean }) {
       ) : (
         <input type="hidden" name="operation" value="submit" />
       )}
-      {operation === 'reject' && (
+      {operation !== 'submit' && (
         <Input
           id="exam-reason"
           name="note"

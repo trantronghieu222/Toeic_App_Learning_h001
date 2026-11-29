@@ -103,7 +103,7 @@ test('đọc: bản nháp, duyệt độc lập, giới hạn giấy phép, quiz
     };
     const save = async (input, target = null) =>
       (await q('select public.reading_edit($1,$2) id', [target, input]))[0].id;
-    const transition = (id, operation, note = null) =>
+    const transition = (id, operation, note = 'Reviewed fixture') =>
       q('select public.reading_transition($1,$2,$3)', [id, operation, note]);
     await assert.rejects(save({ ...payload, url: 'javascript:alert(1)' }), {
       code: '22023',

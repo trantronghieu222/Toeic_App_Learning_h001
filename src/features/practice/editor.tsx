@@ -312,7 +312,7 @@ export function QuestionTransition({
           </option>
         ))}
       </Select>
-      {current === 'reject' && (
+      {current !== 'submit' && (
         <Input
           id="question-reject"
           name="note"

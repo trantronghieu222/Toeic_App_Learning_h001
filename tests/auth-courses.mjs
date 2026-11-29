@@ -121,7 +121,7 @@ test('khóa học: duyệt, media, ghi danh, tiến độ, resume và lưu trữ
           preview,
         ])
       )[0].data;
-    const transition = (id, op, note = null) =>
+    const transition = (id, op, note = 'Reviewed fixture') =>
       q('select public.course_transition($1,$2,$3)', [id, op, note]);
     const enroll = (id) => q('select public.enroll_course($1)', [id]);
     const record = async (id, lessonId, activity = null, choice = null) =>

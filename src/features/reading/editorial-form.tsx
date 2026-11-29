@@ -259,7 +259,7 @@ export function ReviewForm({
           </option>
         ))}
       </Select>
-      {current === 'reject' && (
+      {current !== 'submit' && (
         <Input
           id="review-note"
           name="note"

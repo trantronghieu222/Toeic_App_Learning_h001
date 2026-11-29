@@ -109,6 +109,8 @@ export async function transitionCourse(
   if (session.status !== 200) return 'Cần đăng nhập.';
   // Resolve the root from the authorized course queue before using the generic archive RPC.
   if (operation === 'archive') {
+    if (form.get('confirm') !== 'yes')
+      return 'Vui lòng xác nhận lưu trữ khóa học.';
     const queue = await session.client.rpc('course_editorial', { target: id });
     const entries = (
       queue.data as { entries?: { id: string; root: string }[] } | null
