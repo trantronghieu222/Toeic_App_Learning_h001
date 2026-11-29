@@ -13,7 +13,7 @@ Admin quản lý tại `/admin/listening`. Mỗi lần tải lên tạo một UU
 - **Lượt thi phát một lần:** không có nút tạm dừng, tua hoặc phát lại. Tải audio bằng POST, sau khi mở được tệp từ Storage thì server cấp quyền tải một lần theo cặp lượt thi và tài nguyên audio. Các câu dùng chung clip dùng chung một lượt. URL ký chỉ dùng giữa server và Storage. Browser tải clip vào bộ nhớ trước khi phát để ổn định hơn trên mobile. Nếu mạng mất sau khi server đã cấp lượt, hệ thống giữ lượt đã dùng. Cơ chế giới hạn phát trong ứng dụng và cấp tệp qua server, không ngăn việc ghi âm trên thiết bị.
 - **Đáp án Listening:** lưu độc lập với audio. Nếu mất mạng, lựa chọn chưa lưu được giữ trong `sessionStorage` của thẻ trình duyệt để thử lại. Database kiểm tra phiên bản response và hạn trả lời. Việc tải lại audio không gỡ biểu mẫu trả lời.
 
-`/exams` liệt kê lượt Listening đã mở trong database. Tạo lượt thi, đồng hồ toàn bài, nộp và chấm điểm thuộc luồng thi mô phỏng tiếp theo.
+`/exams` mở mini test và mock test. Các lượt thi tạo mới dùng timer, cửa sổ Listening/Reading và API autosave trong [luồng thi mô phỏng](EXAMS_API.md). Các lượt Listening hiện có tiếp tục dùng giao diện tương thích.
 
 ## API và log
 

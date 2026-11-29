@@ -44,6 +44,9 @@ export default async function Page() {
       description="Xem các lượt làm bài đã kết thúc và điểm TOEIC ước tính."
     >
       <Panel title="Lượt làm bài gần đây">
+        <p>
+          Kết quả luyện tập, không phải chứng chỉ hoặc điểm chính thức của ETS.
+        </p>
         {attempts.error ? (
           <LoadFailure />
         ) : attempts.data.length ? (
@@ -55,6 +58,11 @@ export default async function Page() {
                 return (
                   <li key={attempt.id}>
                     <h3>{modes[attempt.mode] ?? 'Lượt làm bài'}</h3>
+                    {['mini', 'mock'].includes(attempt.mode) && (
+                      <StudyLink href={'/exams/' + attempt.id}>
+                        Xem phân tích lượt thi
+                      </StudyLink>
+                    )}
                     <time dateTime={attempt.closed_at}>
                       {displayDate(attempt.closed_at, account.timezone)}
                     </time>
@@ -65,11 +73,14 @@ export default async function Page() {
                           {result.incorrect_count} · Bỏ qua{' '}
                           {result.omitted_count}
                         </p>
-                        <p>
-                          Điểm ước tính: Listening{' '}
-                          {result.estimated_listening ?? '—'} · Reading{' '}
-                          {result.estimated_reading ?? '—'}
-                        </p>
+                        {result.estimated_listening !== null &&
+                          result.estimated_reading !== null && (
+                            <p>
+                              Điểm ước tính: Listening{' '}
+                              {result.estimated_listening ?? '—'} · Reading{' '}
+                              {result.estimated_reading}
+                            </p>
+                          )}
                       </>
                     ) : (
                       <p>

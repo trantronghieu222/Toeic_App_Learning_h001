@@ -355,3 +355,17 @@ video {
 .listening-time progress {
   width: 100%;
 }
+
+.exam-table {
+  overflow-x: auto;
+}
+.exam-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.exam-table td,
+.exam-table th {
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-xs);
+  text-align: left;
+}
