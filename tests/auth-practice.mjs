@@ -252,6 +252,14 @@ test('luyện Part 1–7: lọc, snapshot, khóa đáp án, media và sổ ôn',
       (await get(id)).items[0].question.solution.explanation,
       'Private explanation v1',
     );
+    await db.exec('reset role');
+    await q(
+      "update toeic.mutation_limits set requests=15,window_start=date_trunc('minute',clock_timestamp())+interval '1 minute' where owner=$1 and operation='practice_start'",
+      [learner],
+    );
+    await as(learner);
+    assert.equal(await start(1, 100), fresh);
+    await assert.rejects(start(1, 101), { code: 'PT429' });
     await db.exec(
       "reset role;delete from storage.objects where name='prompt.mp3'",
     );

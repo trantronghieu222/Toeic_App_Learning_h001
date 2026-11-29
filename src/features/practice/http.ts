@@ -1,4 +1,5 @@
 import 'server-only';
+import { readBoundedJson, trustedMutation } from '@/features/security/request';
 import { access } from '@/features/auth/server';
 
 export const privateHeaders = { 'Cache-Control': 'private, no-store' };
@@ -18,15 +19,21 @@ export async function practiceAccess() {
 }
 
 export async function jsonBody(request: Request) {
-  const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin)
+  if (!trustedMutation(request))
     return reply({ error: 'Nguồn yêu cầu không hợp lệ.' }, 403);
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json')
     return reply({ error: 'Cần JSON.' }, 415);
-  const body = await request.json().catch(() => null);
-  return body && typeof body === 'object' && !Array.isArray(body)
-    ? (body as Record<string, unknown>)
-    : reply({ error: 'Dữ liệu JSON không hợp lệ.' }, 400);
+  const result = await readBoundedJson(request);
+  if (result.status === 200) return result.body;
+  return reply(
+    {
+      error:
+        result.status === 413
+          ? 'Yêu cầu JSON quá lớn.'
+          : 'Dữ liệu JSON không hợp lệ.',
+    },
+    result.status,
+  );
 }
 
 export function validInteger(
@@ -46,6 +53,11 @@ export function rpcError(
   code: string,
   notFound = 'Không tìm thấy phiên hoặc câu hỏi khả dụng.',
 ) {
+  if (code === 'PT429')
+    return reply(
+      { error: 'Thao tác quá thường xuyên. Hãy đợi rồi thử lại.' },
+      429,
+    );
   if (code === 'P0002') return reply({ error: notFound }, 404);
   if (code === '42501')
     return reply({ error: 'Bạn không có quyền thực hiện thao tác.' }, 403);

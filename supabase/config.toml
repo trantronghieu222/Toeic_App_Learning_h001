@@ -17,6 +17,11 @@ port = 54323
 site_url = "http://localhost:3000"
 minimum_password_length = 8
 
+[auth.rate_limit]
+email_sent = 2
+sign_in_sign_ups = 30
+token_verifications = 30
+
 [auth.email]
 enable_confirmations = true
 

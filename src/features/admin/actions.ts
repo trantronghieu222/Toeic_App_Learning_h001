@@ -106,6 +106,8 @@ export async function reportContent(_: State, form: FormData): Promise<State> {
     category_text,
     details_text,
   });
+  if (error?.code === 'PT429')
+    return { message: 'Bạn đã đạt giới hạn báo lỗi trong 24 giờ.' };
   if (error) return { message: 'Không gửi được báo lỗi. Hãy thử lại sau.' };
   return { message: 'Đã gửi báo lỗi.', ok: true };
 }

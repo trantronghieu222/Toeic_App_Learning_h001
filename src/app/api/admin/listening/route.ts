@@ -8,6 +8,7 @@ import {
   boundedAudioForm,
   inspectAudio,
 } from '@/features/listening/upload-bytes';
+import { trustedMutation } from '@/features/security/request';
 import { reply } from '@/features/practice/http';
 
 export const runtime = 'nodejs';
@@ -19,15 +20,14 @@ export async function POST(request: Request) {
       { error: 'Chỉ quản trị viên có quyền tải audio.' },
       session.status,
     );
-  const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin)
+  if (!trustedMutation(request, true))
     return reply({ error: 'Nguồn yêu cầu không hợp lệ.' }, 403);
   const supabase = listeningStorage();
   if (!supabase) return reply({ error: 'Storage chưa được cấu hình.' }, 503);
   try {
     const form = await boundedAudioForm(request);
     const file = form.get('audio');
-    if (!(file instanceof File))
+    if (form.getAll('audio').length !== 1 || !(file instanceof File))
       return reply({ error: 'Chọn một tệp audio.' }, 400);
     if (!file.size || file.size > maxAudioBytes)
       return reply({ error: 'Tệp audio tối đa 20 MiB.' }, 413);
