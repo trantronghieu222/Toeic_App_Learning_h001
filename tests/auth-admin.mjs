@@ -260,6 +260,18 @@ test('quản trị: quyền RPC/RLS, aggregate, báo lỗi, giấy phép và ki�
       ),
       { code: 'P0002' },
     );
+    await assume(learner);
+    for (let i = 1; i < 10; i++)
+      await q(
+        "select public.report_content($1,'content','Repeated test fixture')",
+        [story],
+      );
+    await assert.rejects(
+      q("select public.report_content($1,'content','Report above limit')", [
+        story,
+      ]),
+      { code: 'PT429' },
+    );
   } finally {
     await db.close();
   }

@@ -73,6 +73,49 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       role = users.get(token);
     res.setHeader('content-type', 'application/json');
     if (
+      req.url === '/auth/v1/token?grant_type=password' &&
+      req.method === 'POST'
+    ) {
+      let body = '';
+      req.on('data', (chunk) => {
+        body += chunk;
+      });
+      req.on('end', () => {
+        const request = JSON.parse(body);
+        if (
+          request.email !== 'learner@example.test' ||
+          request.password !== 'Fixture password'
+        )
+          return res.writeHead(400).end(
+            JSON.stringify({
+              error_code: 'invalid_credentials',
+              msg: 'Fixture denied',
+            }),
+          );
+        const session = JSON.parse(
+          Buffer.from(
+            cookies.learner.split('base64-')[1],
+            'base64url',
+          ).toString(),
+        );
+        res.end(
+          JSON.stringify({
+            ...session,
+            expires_in: 3600,
+            user: {
+              id,
+              email: 'learner@example.test',
+              email_confirmed_at: '2026-01-01',
+              app_metadata: {},
+              user_metadata: {},
+            },
+          }),
+        );
+      });
+      return;
+    }
+
+    if (
       req.url === '/rest/v1/rpc/manage_account_role' &&
       token === 'local-server-fixture'
     ) {
@@ -1131,7 +1174,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.match(restored, /Đã dùng lượt phát/);
     assert.match(restored, /checked=""/);
 
-    const upload = (role, bytes) => {
+    const upload = (role, bytes, origin = 'http://127.0.0.1:' + port) => {
       const data = new FormData();
       data.set('audio', new Blob([bytes], { type: 'audio/wav' }), 'test.wav');
       data.set('publisher', 'Fixture author');
@@ -1139,10 +1182,23 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       data.set('credit', 'TOEIC Flow');
       return fetch('http://127.0.0.1:' + port + '/api/admin/listening', {
         method: 'POST',
-        headers: { cookie: cookies[role] ?? '' },
+        headers: { cookie: cookies[role] ?? '', origin },
         body: data,
       });
     };
+    assert.equal(
+      (await upload('admin', wav, 'https://outside.example')).status,
+      403,
+    );
+    assert.equal(
+      (
+        await call('/api/practice', 'learner', 'POST', {
+          ...startBody,
+          padding: 'x'.repeat(8192),
+        })
+      ).status,
+      413,
+    );
     assert.equal((await upload('learner', wav)).status, 403);
     assert.equal(
       (await upload('admin', Buffer.from('<html>not audio</html>'))).status,

@@ -1,3 +1,4 @@
+import { trustedMutation } from '@/features/security/request';
 import { uuid } from '@/features/learner/data';
 import {
   signListeningAsset,
@@ -50,12 +51,7 @@ export async function GET(_: Request, context: Params) {
 }
 
 export async function POST(request: Request, context: Params) {
-  const origin = request.headers.get('origin');
-  if (
-    request.headers.get('sec-fetch-site') === 'cross-site' ||
-    (origin && origin !== new URL(request.url).origin)
-  )
-    return empty(403);
+  if (!trustedMutation(request)) return empty(403);
   const result = await resolveTrack(context);
   if (result instanceof Response) return result;
   const { track, id, item, client } = result;

@@ -176,6 +176,20 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
       rpc('save_exam_choice', [id, position, choice, sequence]);
     const finish = (id, submit = true) => rpc('finish_exam', [id, submit]);
     const id = await start(mini, 1);
+    await assert.rejects(
+      q('select public.save_response($1,1::smallint,$2,false,100)', [
+        id,
+        right.id,
+      ]),
+      { code: '42501' },
+    );
+    await assert.rejects(
+      q('select public.write_response_internal($1,1::smallint,$2,false,100)', [
+        id,
+        right.id,
+      ]),
+      { code: '42501' },
+    );
     assert.equal(await start(mini, 1), id);
     await assert.rejects(start(mixed, 1), { code: '23505' });
     const startSnapshot = await read(id);
@@ -387,6 +401,28 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
     await as(reviewer);
     await transition(mock, 'publish');
     await as(learner);
+    const expiredLicenseAttempt = await insertAttempt(mixed, -4, 80, -1);
+    assert.equal(
+      (await save(expiredLicenseAttempt, 2, right.id, 1)).accepted,
+      true,
+    );
+    await db.exec(
+      'reset role; alter table toeic.content_licenses disable trigger immutable_license',
+    );
+    await q(
+      `update toeic.content_licenses set valid_until=now()-interval '1 second'
+      where id=(select license_id from toeic.score_table_versions where version_id=$1)`,
+      [scale],
+    );
+    await db.exec(
+      'alter table toeic.content_licenses enable trigger immutable_license',
+    );
+    await as(learner);
+    assert.equal(await finish(expiredLicenseAttempt), 'submitted');
+    const raw = await read(expiredLicenseAttempt);
+    assert.equal(raw.result.correct, 1);
+    assert.equal(raw.result.scaleRevision, null);
+    assert.equal(raw.result.reading, null);
     const full = await read(await start(mock, 77));
     assert.equal(full.items.length, 200);
     assert.equal(full.sections[0].active, true);

@@ -11,7 +11,10 @@ export async function authenticate(
     .trim()
     .toLowerCase();
   const password = String(form.get('password') ?? '');
-  if (mode !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (
+    mode !== 'reset' &&
+    (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  )
     return 'Vui lòng nhập email hợp lệ.';
   if (
     (mode === 'register' || mode === 'reset') &&
@@ -19,6 +22,7 @@ export async function authenticate(
   )
     return 'Mật khẩu cần từ 8 đến 256 ký tự.';
   if (mode === 'login') {
+    if (!password || password.length > 256) return 'Đăng nhập chưa thành công.';
     const { error } = await client.auth.signInWithPassword({ email, password });
     if (error)
       return 'Đăng nhập chưa thành công. Kiểm tra thông tin, xác minh email hoặc thử lại sau.';
@@ -59,7 +63,12 @@ export async function logout(form: FormData) {
 export async function confirm(form: FormData) {
   const type = form.get('type'),
     token = form.get('token_hash');
-  if ((type !== 'signup' && type !== 'recovery') || typeof token !== 'string')
+  if (
+    (type !== 'signup' && type !== 'recovery') ||
+    typeof token !== 'string' ||
+    token.length < 1 ||
+    token.length > 512
+  )
     redirect('/auth/confirm?expired=1');
   const client = await serverClient();
   const { error } = await client.auth.verifyOtp({ type, token_hash: token });

@@ -1,6 +1,7 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { access } from '@/features/auth/server';
+import { jsonBody } from '@/features/practice/http';
 import { settings } from '@/features/auth/config';
 export async function POST(request: Request) {
   const result = await access('admin');
@@ -14,22 +15,13 @@ export async function POST(request: Request) {
       },
       { status: result.status },
     );
-  const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin)
-    return Response.json(
-      { error: 'Nguồn yêu cầu không hợp lệ.' },
-      { status: 403 },
-    );
-  if (request.headers.get('content-type')?.split(';')[0] !== 'application/json')
-    return Response.json(
-      { error: 'Yêu cầu cần dữ liệu JSON.' },
-      { status: 415 },
-    );
-  const body = await request.json().catch(() => null);
+  const body = await jsonBody(request);
+  if (body instanceof Response) return body;
   if (
     !body ||
     typeof body.target !== 'string' ||
     !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(body.target) ||
+    typeof body.role !== 'string' ||
     !['admin', 'editor', 'reviewer'].includes(body.role) ||
     typeof body.enabled !== 'boolean' ||
     typeof body.reason !== 'string' ||

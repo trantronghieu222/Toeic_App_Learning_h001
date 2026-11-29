@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { uuid } from '@/features/learner/data';
-import { practiceAccess, reply } from '@/features/practice/http';
+import { practiceAccess, reply, rpcError } from '@/features/practice/http';
 
 export async function examAccess(id: string) {
   if (!uuid.test(id)) return reply({ error: 'Không tìm thấy lượt thi.' }, 404);
@@ -9,6 +9,7 @@ export async function examAccess(id: string) {
 }
 
 export function examError(code: string) {
+  if (code === 'PT429') return rpcError(code);
   if (code === 'P0002')
     return reply({ error: 'Lượt thi hoặc đề không còn khả dụng.' }, 404);
   if (code === '42501') return reply({ error: 'Bạn không có quyền.' }, 403);

@@ -7,6 +7,23 @@ export async function verifySearchBrowser(origin, cookie, story) {
     args: ['--no-sandbox'],
   });
   try {
+    const login = await browser.newPage({
+      viewport: { width: 1280, height: 850 },
+    });
+    await login.goto(origin + '/login');
+    await login.getByLabel('Email').fill('learner@example.test');
+    await login.getByLabel('Mật khẩu').fill('incorrect fixture');
+    await login.getByRole('button', { name: 'Đăng nhập' }).click();
+    await login
+      .getByRole('status')
+      .filter({ hasText: 'Đăng nhập chưa thành công' })
+      .waitFor();
+    await login.getByLabel('Email').fill('learner@example.test');
+    await login.getByLabel('Mật khẩu').fill('Fixture password');
+    await login.getByRole('button', { name: 'Đăng nhập' }).click();
+    await login.waitForURL(origin + '/dashboard');
+    await login.getByRole('heading', { name: /Chào/ }).waitFor();
+    await login.close();
     const context = await browser.newContext({
       viewport: { width: 320, height: 720 },
     });
