@@ -99,7 +99,7 @@ export default async function Page() {
       {(vocabulary.error || !vocabulary.data) && <LoadFailure />}
       <div className="dashboard-columns">
         <Panel
-          title="Kế hoạch hôm nay"
+          title="Nhiệm vụ cần thực hiện"
           icon={<CalendarDays size={21} aria-hidden="true" />}
         >
           {tasks.error ? (
@@ -157,6 +157,15 @@ export default async function Page() {
                         {entry.is_demo && 'Minh họa · '}
                         {entry.title}
                       </Link>
+                      {name === 'Tin tức' && entry.original_published_on && (
+                        <>
+                          {' '}
+                          ·{' '}
+                          <time dateTime={entry.original_published_on}>
+                            {displayDate(entry.original_published_on)}
+                          </time>
+                        </>
+                      )}
                     </p>
                   ) : (
                     <p>Chưa có bài xuất bản</p>
