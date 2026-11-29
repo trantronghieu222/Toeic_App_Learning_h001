@@ -1,15 +1,16 @@
 .shell {
-  width: min(100%, 75rem);
+  width: 100%;
   margin-inline: auto;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: 0;
   display: grid;
   gap: 1rem;
 }
 .header {
   border-radius: 1.25rem;
   padding: clamp(1rem, 4vw, 2rem);
-  background: #eee8ff;
-  color: #26144b;
+  background: var(--purple-pale);
+  border: 1px solid #e3dfff;
+  color: var(--ink);
 }
 .header h1 {
   margin-block: 0 1rem;
@@ -30,18 +31,18 @@
   border-radius: 0.65rem;
 }
 .header nav a[aria-current] {
-  background: #533490;
+  background: var(--purple-dark);
   color: white;
 }
 .panel,
 .cards li {
-  border: 1px solid #dcd2ee;
+  border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 1rem;
   min-width: 0;
   overflow-wrap: anywhere;
   background: #fff;
-  color: #26144b;
+  color: var(--ink);
 }
 .panel h2,
 .panel h3 {
@@ -71,7 +72,7 @@
 .form select,
 .form textarea {
   max-width: 100%;
-  border: 1px solid #9c8bb8;
+  border: 1px solid #b5b9cf;
   border-radius: 0.4rem;
   padding: 0.45rem;
 }
@@ -87,7 +88,7 @@
   justify-self: start;
   border: 0;
   border-radius: 0.5rem;
-  background: #533490;
+  background: var(--purple-dark);
   color: white;
 }
 .table {
@@ -115,7 +116,7 @@
   padding: 0.75rem;
   display: grid;
   gap: 0.65rem;
-  border: 1px solid #dcd2ee;
+  border: 1px solid var(--line);
   min-inline-size: 0;
 }
 .panel details {
@@ -130,4 +131,24 @@
   width: min(100%, 15rem);
   min-width: 2rem;
   accent-color: #59388f;
+}
+
+.cards li {
+  box-shadow: var(--shadow);
+}
+.cards strong {
+  color: var(--purple-dark);
+  font-weight: 800;
+}
+.table th {
+  background: var(--canvas);
+  color: var(--muted);
+  font-weight: 700;
+}
+.table td,
+.table th {
+  padding: 0.7rem;
+}
+.panel {
+  box-shadow: var(--shadow);
 }

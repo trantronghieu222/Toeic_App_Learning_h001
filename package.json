@@ -12,8 +12,10 @@
   },
   "private": true,
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "5.3.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
+    "lucide-react": "1.84.0",
     "music-metadata": "13.0.2",
     "next": "16.4.6",
     "react": "19.3.1",

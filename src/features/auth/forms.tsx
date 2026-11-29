@@ -1,7 +1,8 @@
 'use client';
 import { useActionState, useState } from 'react';
 import Link from 'next/link';
-import { Button, Input, Card } from '@/shared/ui';
+import { Button, Input } from '@/shared/ui';
+import { LearningArt } from '@/shared/learning-art';
 import { authenticate, saveProfile } from './actions';
 import type { Account } from './server';
 const titles = {
@@ -17,56 +18,71 @@ export function AuthForm({ mode }: { mode: keyof typeof titles }) {
     '',
   );
   return (
-    <Card>
-      <h1>{titles[mode]}</h1>
-      <form action={submit}>
-        {mode === 'register' && (
-          <Input
-            id="name"
-            name="display_name"
-            label="Tên hiển thị"
-            maxLength={80}
-            required
-          />
-        )}
-        {mode !== 'reset' && (
-          <Input
-            id="email"
-            name="email"
-            label="Email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        )}
-        {mode !== 'forgot' && mode !== 'resend' && (
-          <Input
-            id="password"
-            name="password"
-            label="Mật khẩu"
-            type="password"
-            autoComplete={
-              mode === 'login' ? 'current-password' : 'new-password'
-            }
-            minLength={mode === 'login' ? 1 : 8}
-            required
-          />
-        )}
-        <Button type="submit" disabled={pending}>
-          {titles[mode]}
-        </Button>
-        <p role="status">{message}</p>
-      </form>
-      <nav aria-label="Tài khoản">
-        {(Object.keys(titles) as (keyof typeof titles)[])
-          .filter((k) => k !== mode && k !== 'reset')
-          .map((k) => (
-            <p key={k}>
-              <Link href={'/' + k}>{titles[k]}</Link>
-            </p>
-          ))}
-      </nav>
-    </Card>
+    <div className="auth-layout">
+      <aside className="auth-story">
+        <p className="section-eyebrow">TOEIC Flow</p>
+        <h2>Tiến gần mục tiêu TOEIC, từng ngày một.</h2>
+        <p>
+          Ôn từ vựng, đọc theo ngữ cảnh và luyện từng Part trong cùng một không
+          gian học.
+        </p>
+        <LearningArt />
+      </aside>
+      <section className="auth-card">
+        <h1>{titles[mode]}</h1>
+        <form action={submit}>
+          {mode === 'register' && (
+            <Input
+              id="name"
+              name="display_name"
+              label="Tên hiển thị"
+              maxLength={80}
+              required
+            />
+          )}
+          {mode !== 'reset' && (
+            <Input
+              id="email"
+              name="email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              required
+            />
+          )}
+          {mode !== 'forgot' && mode !== 'resend' && (
+            <Input
+              id="password"
+              name="password"
+              label="Mật khẩu"
+              type="password"
+              autoComplete={
+                mode === 'login' ? 'current-password' : 'new-password'
+              }
+              minLength={mode === 'login' ? 1 : 8}
+              required
+            />
+          )}
+          <Button type="submit" disabled={pending}>
+            {titles[mode]}
+          </Button>
+          <p role="status">{message}</p>
+        </form>
+        <nav className="auth-options" aria-label="Tài khoản">
+          {mode === 'login' ? (
+            <>
+              <Link href="/forgot">Quên mật khẩu?</Link>
+              <Link href="/register">Tạo tài khoản</Link>
+            </>
+          ) : (
+            <Link href="/login">Về trang đăng nhập</Link>
+          )}
+          {(mode === 'register' || mode === 'login') && (
+            <Link href="/resend">Gửi lại email xác minh</Link>
+          )}
+        </nav>
+      </section>
+    </div>
   );
 }
 export function ProfileForm({ account: a }: { account: Account }) {

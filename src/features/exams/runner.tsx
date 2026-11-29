@@ -304,7 +304,7 @@ export function ExamRunner({
     ? show.find((item) => item.audio?.id === current.audio?.id)?.position
     : null;
   return (
-    <>
+    <div className="exam-workspace">
       <Panel title="Thời gian làm bài">
         <p>Phần đang mở: {active?.name ?? 'Đang đồng bộ'}</p>
         <p>
@@ -342,7 +342,7 @@ export function ExamRunner({
       </Panel>
       {current && (
         <Panel title={`Câu ${current.position} · Part ${current.part}`}>
-          <nav className="learner-actions" aria-label="Chọn câu">
+          <nav className="exam-question-nav" aria-label="Chọn câu">
             {show.map((item) => (
               <Button
                 key={item.position}
@@ -419,6 +419,6 @@ export function ExamRunner({
           )}
         </Panel>
       )}
-    </>
+    </div>
   );
 }

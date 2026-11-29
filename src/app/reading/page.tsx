@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react';
 import { requirePage } from '@/features/auth/server';
 import {
   LearnerPage,
@@ -131,9 +132,12 @@ export default async function Page({
         ) : (
           <>
             {entries.data.length ? (
-              <ul className="learner-list">
+              <ul className="catalog-grid catalog-reading">
                 {entries.data.slice(0, pageSize).map((entry) => (
                   <li key={entry.version_id}>
+                    <div className="catalog-cover" aria-hidden="true">
+                      <BookOpen size={39} strokeWidth={1.5} />
+                    </div>
                     <h3>
                       <StudyLink href={`/reading/${entry.version_id}`}>
                         {entry.title}

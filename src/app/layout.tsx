@@ -1,8 +1,18 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { MobileNavigation, Navigation, SearchLink } from '@/shared/navigation';
+import { AppFrame } from '@/shared/navigation';
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-500.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/latin-700.css';
+import '@fontsource/be-vietnam-pro/latin-800.css';
+import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+import '@fontsource/be-vietnam-pro/vietnamese-800.css';
 import './globals.css';
+import './visual.css';
 
 export const metadata: Metadata = {
   title: { default: 'TOEIC Flow', template: '%s | TOEIC Flow' },
@@ -16,36 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Đến nội dung chính
         </a>
-        <div className="shell">
-          <aside className="sidebar">
-            <Link
-              className="brand"
-              href="/"
-              aria-label="TOEIC Flow · Về trang chủ"
-            >
-              TOEIC FLOW
-            </Link>
-            <Navigation label="Không gian học" />
-          </aside>
-          <div>
-            <header className="topbar">
-              <div className="topbar-links">
-                <Link
-                  className="brand"
-                  href="/"
-                  aria-label="TOEIC Flow · Về trang chủ"
-                >
-                  TOEIC FLOW
-                </Link>
-                <SearchLink />
-              </div>
-              <MobileNavigation />
-            </header>
-            <main className="content" id="main" tabIndex={-1}>
-              {children}
-            </main>
-          </div>
-        </div>
+        <AppFrame>{children}</AppFrame>
       </body>
     </html>
   );

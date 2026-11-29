@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
 
-export async function verifySearchBrowser(origin, cookie, story) {
+export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
   const { chromium } = await import(process.env.TOEIC_BROWSER_MODULE);
   const browser = await chromium.launch({
     executablePath: process.env.TOEIC_CHROMIUM ?? '/usr/bin/chromium',
@@ -139,6 +140,63 @@ export async function verifySearchBrowser(origin, cookie, story) {
       await page.evaluate(() => document.documentElement.scrollWidth),
       1280,
     );
+    const routes = [
+      '/',
+      '/login',
+      '/register',
+      '/dashboard',
+      '/vocabulary',
+      '/vocabulary/notebook',
+      '/vocabulary/review',
+      '/courses',
+      '/reading',
+      '/practice',
+      '/exams',
+      '/study-plan',
+      '/results',
+      '/notifications',
+      '/profile',
+    ];
+    const output = process.env.TOEIC_VISUAL_OUTPUT;
+    if (output) await mkdir(output, { recursive: true });
+    async function verifyLayout(route, width) {
+      await page.goto(origin + route);
+      await page.locator('main h1').first().waitFor();
+      const metrics = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return {
+          font: getComputedStyle(document.body).fontFamily,
+          fontLoaded: document.fonts.check(
+            '400 14px "Be Vietnam Pro"',
+            'Tiếng Việt',
+          ),
+          width: document.documentElement.scrollWidth,
+        };
+      });
+      assert.match(metrics.font, /Be Vietnam Pro/, route);
+      assert.equal(metrics.fontLoaded, true, route);
+      assert.equal(metrics.width, width, `${route} at ${width}px`);
+      if (
+        output &&
+        ['/', '/login', '/dashboard', '/courses', '/admin'].includes(route)
+      ) {
+        await page.screenshot({
+          path: `${output}/${route.slice(1) || 'home'}-${width}.png`,
+        });
+      }
+    }
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 850 });
+      for (const route of routes) await verifyLayout(route, width);
+    }
+    const [adminName, ...adminParts] = adminCookie.split('=');
+    await context.addCookies([
+      { name: adminName, value: adminParts.join('='), url: origin },
+    ]);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 850 });
+      await verifyLayout('/admin', width);
+    }
   } finally {
     await browser.close();
   }

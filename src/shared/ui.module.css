@@ -6,6 +6,7 @@
   padding: var(--space-sm) var(--space-md);
   cursor: pointer;
   font-weight: 700;
+  min-height: 42px;
 }
 .button:disabled {
   opacity: 0.55;
@@ -14,14 +15,17 @@
 .field {
   display: grid;
   gap: var(--space-xs);
+  font-weight: 600;
 }
 .control {
-  border: 1px solid var(--muted);
+  border: 1px solid #b5b9cf;
   border-radius: 11px;
   padding: var(--space-sm);
   width: 100%;
   background: var(--paper);
   color: var(--ink);
+  font-weight: 400;
+  min-height: 43px;
 }
 .badge {
   border-radius: 999px;
@@ -31,7 +35,7 @@
 }
 .card,
 .modal {
-  padding: var(--space-lg);
+  padding: clamp(16px, 2.5vw, 25px);
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
@@ -81,4 +85,11 @@
 }
 .skeleton span:nth-child(3) {
   width: min(55%, 20rem);
+}
+
+.button:hover:not(:disabled) {
+  background: #3f309d;
+}
+.control:hover {
+  border-color: var(--purple);
 }

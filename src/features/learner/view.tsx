@@ -31,14 +31,19 @@ export function LearnerPage({
 export function Panel({
   title,
   children,
+  icon,
 }: {
   title: string;
   children: ReactNode;
+  icon?: ReactNode;
 }) {
   return (
     <section>
       <Card>
-        <h2>{title}</h2>
+        <h2 className="panel-title">
+          {icon && <span>{icon}</span>}
+          {title}
+        </h2>
         {children}
       </Card>
     </section>

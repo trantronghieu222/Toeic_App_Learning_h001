@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react';
 import { requirePage } from '@/features/auth/server';
 import { courseCatalog, courseEditorial } from '@/features/courses/data';
 import {
@@ -84,9 +85,12 @@ export default async function Page({
         ) : (
           <>
             {courses.data.length ? (
-              <ul className="learner-list">
+              <ul className="catalog-grid catalog-course">
                 {courses.data.slice(0, pageSize).map((course) => (
                   <li key={course.id}>
+                    <div className="catalog-cover" aria-hidden="true">
+                      <GraduationCap size={39} strokeWidth={1.5} />
+                    </div>
                     <h3>
                       <StudyLink href={'/courses/' + course.id}>
                         {course.title}
