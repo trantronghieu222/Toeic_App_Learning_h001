@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Card } from '@/shared/ui';
 
+export const metadata = { title: 'Học TOEIC trực tuyến' };
+
 export default function Home() {
   return (
     <Card>

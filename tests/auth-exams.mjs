@@ -57,6 +57,7 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
       topic: 'office',
       stem: 'Choose one.',
       explanation: 'Only visible after completion.',
+      transcript: 'Transcript fixture for feedback.',
       choices: ['A', 'B', 'C', 'D'],
       correct: 1,
       publisher: 'Fixture',
@@ -148,6 +149,27 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
     await transition(mixed, 'publish');
 
     await as(learner);
+    assert.equal(
+      (await q('select id from public.search_exam_card($1)', [mini]))[0].id,
+      mini,
+    );
+    assert.deepEqual(
+      await q('select id from public.search_exam_card($1)', [invalidMock]),
+      [],
+    );
+    assert.equal(
+      (await q("select id from public.global_search('mini reading','test')"))[0]
+        .id,
+      mini,
+    );
+    const topics = await q(
+      "select * from public.global_search('office','question')",
+    );
+    assert.equal(topics.length, 2);
+    assert.doesNotMatch(
+      JSON.stringify(topics),
+      /Choose one|Only visible|Transcript fixture/,
+    );
     const start = (id, index) => rpc('start_exam', [id, key(index)]);
     const read = (id) => rpc('exam_snapshot', [id]);
     const save = (id, position, choice, sequence) =>
@@ -209,6 +231,10 @@ test('thi: phiên bản, section, autosave đảo thứ tự, timeout, nộp l�
     assert.equal(final.result.correct, 1);
     assert.equal(final.result.listening, null);
     assert.equal(final.items[0].feedback.correctChoice, right.id);
+    assert.equal(
+      final.items[0].feedback.transcript,
+      'Transcript fixture for feedback.',
+    );
     assert.equal(final.result.breakdown.length, 2);
     await as(reviewer);
     await rpc('hide_exam_attempt', [id, 'Fixture hidden']);

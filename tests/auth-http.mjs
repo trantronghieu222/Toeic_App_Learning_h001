@@ -578,6 +578,35 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
           return;
       }
     }
+    if (url.pathname === '/rest/v1/rpc/global_search') {
+      let body = '';
+      req.on('data', (chunk) => {
+        body += chunk;
+      });
+      req.on('end', () => {
+        const { term, kind_filter, page_offset } = JSON.parse(body);
+        if (term === 'error') return res.writeHead(500).end('{}');
+        const kind = kind_filter || 'story';
+        const count = term === 'office' ? (page_offset === 0 ? 13 : 1) : 0;
+        res.end(
+          JSON.stringify(
+            Array.from({ length: count }, (_, index) => ({
+              id:
+                index === 0
+                  ? id
+                  : id.slice(0, -2) + String(index).padStart(2, '0'),
+              version_id: id,
+              kind,
+              title: `Kết quả ${kind} ${page_offset + index + 1}`,
+              description: 'Office fixture',
+              demo: true,
+              part: null,
+            })),
+          ),
+        );
+      });
+      return;
+    }
     if (url.pathname === '/rest/v1/rpc/reading_library') {
       res.end(
         JSON.stringify(
@@ -835,6 +864,39 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       await pause(100);
     }
     assert.ok(ready, 'Chạy npm run build trước khi kiểm thử HTTP');
+    assert.equal((await call('/api/search?q=office')).status, 401);
+    const guestSearch = await call('/search?q=office');
+    if (guestSearch.headers.has('location'))
+      assert.equal(guestSearch.headers.get('location'), '/login');
+    else
+      assert.match(await guestSearch.text(), /NEXT_REDIRECT;replace;\/login;/);
+    const searchResponse = await call(
+      '/api/search?q=office&kind=story',
+      'learner',
+    );
+    assert.equal(
+      searchResponse.headers.get('cache-control'),
+      'private, no-store',
+    );
+    const search = await searchResponse.json();
+    assert.equal(search.hits.length, 12);
+    assert.equal(search.more, true);
+    assert.equal(
+      (await (await call('/api/search?q=office&page=2', 'learner')).json())
+        .more,
+      false,
+    );
+    assert.equal((await call('/api/search?q=error', 'learner')).status, 503);
+    const searchPage = await call('/search?q=office', 'learner');
+    assert.match(await searchPage.text(), /Kết quả story 1/);
+    if (process.env.TOEIC_BROWSER_MODULE) {
+      const { verifySearchBrowser } = await import('./search-browser.mjs');
+      await verifySearchBrowser(
+        'http://127.0.0.1:' + port,
+        cookies.learner,
+        id,
+      );
+    }
     const exportPath = '/api/admin/reports?days=7&bucket=week&kind=course';
     assert.equal((await call(exportPath)).status, 401);
     for (const role of ['learner', 'editor', 'reviewer'])

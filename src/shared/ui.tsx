@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import styles from './ui.module.css';
 
@@ -96,7 +97,14 @@ export function EmptyState({
 export function LoadingState({ message = 'Đang tải…' }: { message?: string }) {
   return (
     <div role="status" aria-busy="true">
-      <Card>{message}</Card>
+      <Card>
+        {message}
+        <div className={styles.skeleton} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </Card>
     </div>
   );
 }
@@ -107,6 +115,9 @@ export function ErrorState({ retry }: { retry: () => void }) {
       <h2 role="alert">Không thể tải nội dung</h2>
       <p>Vui lòng thử lại.</p>
       <Button onClick={retry}>Thử lại</Button>
+      <p>
+        <Link href="/">Về trang chủ</Link>
+      </p>
     </Card>
   );
 }

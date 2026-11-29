@@ -176,6 +176,12 @@ test('khóa học: duyệt, media, ghi danh, tiến độ, resume và lưu trữ
     await as(reviewer);
     await transition(id, 'approve_publish');
 
+    await db.exec('reset role');
+    const captions = 'WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nOffice notice.';
+    await q(
+      "insert into toeic.media_accessibility values($1,'en','Office notice.',$2)",
+      [asset, captions],
+    );
     await as(learner);
     assert.equal(
       (await q("select id from public.course_catalog('b1',650)"))[0].id,
@@ -183,6 +189,22 @@ test('khóa học: duyệt, media, ghi danh, tiến độ, resume và lưu trữ
     );
     assert.equal(await lesson(id, first.id), null);
     await assert.rejects(record(id, first.id), { code: '42501' });
+    assert.deepEqual(
+      await q("select id from public.global_search('first','lesson')"),
+      [],
+    );
+    await as(editor);
+    const previewMedia = (await lesson(id, first.id, true)).activities[1];
+    await as(learner);
+    assert.equal(
+      (
+        await q('select public.course_media_captions($1,$2) caption', [
+          id,
+          previewMedia.id,
+        ])
+      )[0].caption,
+      null,
+    );
     await enroll(id);
     await enroll(id);
     assert.equal(
@@ -192,6 +214,21 @@ test('khóa học: duyệt, media, ghi danh, tiến độ, resume và lưu trữ
     );
     assert.equal((await outline(id)).resume, first.id);
     const [text, media, quiz, vocab] = (await lesson(id, first.id)).activities;
+    assert.equal(
+      (await q("select id from public.global_search('first','lesson')"))[0].id,
+      first.id,
+    );
+    assert.equal(media.transcript, 'Office notice.');
+    assert.equal(media.captionLanguage, 'en');
+    assert.equal(
+      (
+        await q('select public.course_media_captions($1,$2) caption', [
+          id,
+          media.id,
+        ])
+      )[0].caption,
+      captions,
+    );
     assert.equal(Object.hasOwn(quiz.choices[0], 'is_correct'), false);
     assert.equal((await record(id, first.id, text.id)).percent, 33);
     assert.equal((await record(id, first.id, text.id)).percent, 33);

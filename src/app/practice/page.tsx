@@ -18,6 +18,7 @@ export default async function Page({
   searchParams: Promise<Search>;
 }) {
   const search = await searchParams;
+  const topic = value(search, 'topic', 100);
   const requested = Number(value(search, 'part', 1));
   const desired = Number(value(search, 'difficulty', 1));
   const difficulty =
@@ -48,7 +49,7 @@ export default async function Page({
         )}
       </nav>
       <Panel title="Tạo phiên luyện">
-        <StartPractice part={part} difficulty={difficulty} />
+        <StartPractice part={part} difficulty={difficulty} topic={topic} />
       </Panel>
       <Panel title="Tiếp tục phiên gần đây">
         {history.error ? (
