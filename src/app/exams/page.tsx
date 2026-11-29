@@ -1,3 +1,4 @@
+import { ClipboardList } from 'lucide-react';
 import { uuid } from '@/features/learner/data';
 import { requirePage } from '@/features/auth/server';
 import { displayDate } from '@/features/learner/dates';
@@ -59,9 +60,12 @@ export default async function Page({
         {forms.error ? (
           <LoadFailure />
         ) : catalog.length ? (
-          <ul className="learner-list">
+          <ul className="catalog-grid catalog-exam">
             {catalog.map((form) => (
               <li key={form.id}>
+                <div className="catalog-cover" aria-hidden="true">
+                  <ClipboardList size={39} strokeWidth={1.5} />
+                </div>
                 <h3>{form.title}</h3>
                 <p>
                   {form.mode === 'mock' ? 'Mock test' : 'Mini test'} ·{' '}

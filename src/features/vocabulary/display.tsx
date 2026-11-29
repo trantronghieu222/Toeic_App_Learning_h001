@@ -28,13 +28,13 @@ export function WordList({
 }) {
   if (!words.length) return <p>Không tìm thấy từ phù hợp.</p>;
   return (
-    <ul className="learner-list">
+    <ul className="word-grid">
       {words.map((word) => (
         <li key={word.version_id}>
           <Link href={wordHref(word.version_id, source)}>
             <strong lang="en">{word.lemma}</strong>
           </Link>
-          {word.ipa && <> · {word.ipa}</>}
+          {word.ipa && <span className="word-ipa">{word.ipa}</span>}
           <p>
             {word.meaning_vi} · {word.part_of_speech}
           </p>

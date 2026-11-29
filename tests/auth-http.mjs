@@ -959,6 +959,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
         'http://127.0.0.1:' + port,
         cookies.learner,
         id,
+        cookies.admin,
       );
     }
     const exportPath = '/api/admin/reports?days=7&bucket=week&kind=course';
