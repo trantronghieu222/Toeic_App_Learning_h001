@@ -2,6 +2,12 @@
 
 Ứng dụng web luyện TOEIC Listening & Reading, ưu tiên từ vựng, đọc tiếng Anh và luyện theo Part. Next.js App Router phục vụ giao diện và API. Supabase cung cấp Auth, PostgreSQL với RLS và Storage riêng tư. Điểm số là kết quả luyện tập. [Kiến trúc](docs/ARCHITECTURE.md) · [Đặc tả](docs/TOEIC_FUNCTIONAL_SPEC.md) · [Prototype](prototype/index.html)
 
+## Học từ vựng
+
+Học viên có thể học toàn bộ kho, hoặc chọn bộ từ theo chủ đề trong `/vocabulary`. Phiên học có ba chế độ gồm lật thẻ hai chiều, học với câu ví dụ đã xuất bản và chọn nghĩa tiếng Việt. Kết quả chọn đáp án hiển thị trong phiên. Lưu từ vào sổ cá nhân để đưa vào lịch ôn có ghi nhận tiến độ.
+
+Danh mục khóa học, thư viện đọc và kho đề cũ chuyển về kho từ vựng. Dữ liệu cũ vẫn được lưu trong cơ sở dữ liệu để phục vụ lịch sử và quản trị.
+
 ## Chạy local
 
 Cần Node.js 24 LTS, npm, Docker và Supabase CLI. Lấy URL và keys local từ `supabase status` rồi điền vào `.env.local`. Không commit file này.
@@ -18,7 +24,7 @@ Mở http://localhost:3000. Dùng link xác minh trong hộp thư local mà `sup
 
 | Vai trò | Dùng thử local |
 | --- | --- |
-| Learner | Đăng ký xác minh, học từ, đọc bài, luyện và thi |
+| Learner | Đăng ký xác minh, học từ, lưu sổ từ và ôn theo lịch |
 | Editor | Soạn và gửi duyệt nội dung trong phạm vi được cấp |
 | Reviewer | Duyệt nội dung trong phạm vi được cấp bằng tài khoản khác editor |
 | Admin | Quản lý tài khoản, nội dung, nguồn, media và báo cáo tổng hợp |

@@ -5,9 +5,8 @@ import { loadSearch } from '@/features/search/server';
 import { SearchForm } from '@/features/search/form';
 
 export const metadata = {
-  title: 'Tìm kiếm nội dung',
-  description:
-    'Tìm từ vựng, bài học, bài đọc và nội dung luyện thi trên TOEIC Flow.',
+  title: 'Tìm từ vựng',
+  description: 'Tìm từ tiếng Anh và nghĩa tiếng Việt trong kho TOEIC Flow.',
 };
 
 export default async function Page({
@@ -22,8 +21,8 @@ export default async function Page({
   const initial = await loadSearch(client, search);
   return (
     <LearnerPage
-      title="Tìm kiếm nội dung"
-      description="Tìm từ vựng, khóa học, bài đọc và bài luyện TOEIC."
+      title="Tìm từ vựng"
+      description="Tìm theo từ tiếng Anh hoặc nghĩa tiếng Việt."
       refresh={false}
     >
       <div>

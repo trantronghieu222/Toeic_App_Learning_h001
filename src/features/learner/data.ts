@@ -25,6 +25,7 @@ export async function studyTasks(
       'id,title,reason,due_on,minutes,status,revision,lane,content_version_id,lesson_id,practice_part,practice_difficulty',
     )
     .eq('plan_id', plan.data.id)
+    .eq('lane', 'vocabulary')
     .order('due_on', { ascending: mode === 'pending' })
     .order('id')
     .limit(limit);

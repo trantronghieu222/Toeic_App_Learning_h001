@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { StudyLink } from '@/features/learner/view';
+import { topicLabel } from './decks';
 import type { Source, Word } from './types';
 
 export function VocabularyNavigation() {
@@ -40,7 +41,7 @@ export function WordList({
           </p>
           <p>
             {[
-              word.topic,
+              topicLabel(word.topic),
               word.level,
               word.toeic_part && `Part ${word.toeic_part}`,
             ]

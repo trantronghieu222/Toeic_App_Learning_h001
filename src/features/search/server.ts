@@ -11,7 +11,7 @@ export async function loadSearch(
   const { data, error } = await observeDatabase('search', () =>
     client.rpc('global_search', {
       term: search.q,
-      kind_filter: search.kind,
+      kind_filter: 'word',
       page_offset: (search.page - 1) * pageSize,
     }),
   );

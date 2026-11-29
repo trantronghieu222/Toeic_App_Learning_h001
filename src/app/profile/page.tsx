@@ -26,6 +26,11 @@ export default async function Page({
         <p>
           <Link href="/dashboard">Về không gian học</Link>
         </p>
+        {account.roles.includes('admin') && (
+          <p>
+            <Link href="/admin">Mở khu vực quản trị</Link>
+          </p>
+        )}
         <form action={logout}>
           <Button type="submit">Đăng xuất</Button>{' '}
           <Button type="submit" name="scope" value="global">

@@ -2,14 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Button, Input, LoadingState, Select } from '@/shared/ui';
-import {
-  categories,
-  hitHref,
-  searchQuery,
-  type Results,
-  type Search,
-} from './data';
+import { Badge, Button, Input, LoadingState } from '@/shared/ui';
+import { hitHref, searchQuery, type Results, type Search } from './data';
 import styles from './search.module.css';
 
 export function SearchForm({
@@ -20,7 +14,6 @@ export function SearchForm({
   initialResults: Results | null;
 }) {
   const [input, setInput] = useState(initialSearch.q);
-  const [kind, setKind] = useState(initialSearch.kind);
   const [request, setRequest] = useState<{
     search: Search;
     delay: number;
@@ -72,8 +65,8 @@ export function SearchForm({
     };
   }, [request]);
 
-  function run(q: string, kind: Search['kind'], delay = 0, page = 1) {
-    setRequest({ search: { q: q.trim(), kind, page }, delay });
+  function run(q: string, delay = 0, page = 1) {
+    setRequest({ search: { q: q.trim(), page }, delay });
   }
 
   return (
@@ -86,7 +79,7 @@ export function SearchForm({
         className={styles.filters}
         onSubmit={(event) => {
           event.preventDefault();
-          run(input, kind);
+          run(input);
         }}
       >
         <Input
@@ -100,27 +93,9 @@ export function SearchForm({
           aria-describedby="search-help"
           onChange={(event) => {
             setInput(event.target.value);
-            run(event.target.value, kind, 350);
+            run(event.target.value, 350);
           }}
         />
-        <Select
-          id="search-kind"
-          name="kind"
-          label="Loại nội dung"
-          value={kind}
-          onChange={(event) => {
-            const next = event.target.value as Search['kind'];
-            setKind(next);
-            run(input, next);
-          }}
-        >
-          <option value="">Tất cả nội dung</option>
-          {Object.entries(categories).map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </Select>
         <Button type="submit">Tìm kiếm</Button>
       </form>
       <p className={styles.muted} id="search-help">
@@ -146,7 +121,7 @@ export function SearchForm({
             ) : (
               <Button
                 onClick={() => {
-                  run(search.q, search.kind, 0, search.page);
+                  run(search.q, 0, search.page);
                   heading.current?.focus();
                 }}
               >
@@ -165,15 +140,12 @@ export function SearchForm({
             {!!result.hits.length && (
               <ul className={styles.results}>
                 {result.hits.map((hit) => (
-                  <li key={hit.kind + ':' + hit.id}>
+                  <li key={hit.id}>
                     <h3>
                       <Link href={hitHref(hit)}>{hit.title}</Link>
                     </h3>
-                    <Badge>{categories[hit.kind]}</Badge>
                     {hit.demo && <Badge>Minh họa</Badge>}
-                    {hit.description && hit.kind !== 'question' && (
-                      <p>{hit.description}</p>
-                    )}
+                    {hit.description && <p>{hit.description}</p>}
                   </li>
                 ))}
               </ul>
@@ -201,7 +173,7 @@ export function SearchForm({
                   href={'/search' + searchQuery({ ...search, page: item.page })}
                   onNavigate={(event) => {
                     event.preventDefault();
-                    run(search.q, search.kind, 0, item.page);
+                    run(search.q, 0, item.page);
                     heading.current?.focus();
                   }}
                 >

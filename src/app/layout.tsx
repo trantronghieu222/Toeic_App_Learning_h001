@@ -16,7 +16,8 @@ import './visual.css';
 
 export const metadata: Metadata = {
   title: { default: 'TOEIC Flow', template: '%s | TOEIC Flow' },
-  description: 'Không gian tự học TOEIC Listening & Reading.',
+  description:
+    'Học từ vựng TOEIC theo chủ đề với flashcard, câu ví dụ và trắc nghiệm.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
