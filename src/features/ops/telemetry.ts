@@ -15,7 +15,12 @@ type Operation =
 
 type MediaSource = 'practice' | 'exam' | 'preview';
 type MediaCode =
-  'network' | 'media' | 'play_blocked' | 'download_failed' | 'unavailable';
+  | 'started'
+  | 'network'
+  | 'media'
+  | 'play_blocked'
+  | 'download_failed'
+  | 'unavailable';
 
 function metric(event: object, failure = false) {
   const record = JSON.stringify({
