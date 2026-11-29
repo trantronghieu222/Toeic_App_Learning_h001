@@ -19,7 +19,7 @@ for ((attempt=0; attempt<40; attempt++)); do
     code="$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/api/health/ready")"
     test "$code" = 503
     curl -fsS "http://127.0.0.1:$port/" -o "$workspace/home.html"
-    grep -q 'Học TOEIC theo nhịp của bạn' "$workspace/home.html"
+    grep -q 'Học từ mới theo nhịp của bạn' "$workspace/home.html"
     echo 'Release archive served home, live returned 200, ready returned 503 without DB configuration'
     exit 0
   fi
