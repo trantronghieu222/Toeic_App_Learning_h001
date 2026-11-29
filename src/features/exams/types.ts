@@ -17,7 +17,11 @@ export type ExamItem = {
   imageAlt: string | null;
   audio: ExamTrack | null;
   options: { id: string; position: number; body: string | null }[] | null;
-  feedback: { explanation: string; correctChoice: string } | null;
+  feedback: {
+    explanation: string;
+    correctChoice: string;
+    transcript?: string | null;
+  } | null;
 };
 export type Breakdown = {
   section: Section['name'];

@@ -96,6 +96,17 @@ const workflows: Record<string, string> = {
   score_table: editors[3][0],
 };
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ section: string }>;
+}) {
+  const { section } = await params;
+  return {
+    title: navigation.find(([key]) => key === section)?.[1] ?? 'Quản trị',
+  };
+}
+
 export default async function Page({
   params,
   searchParams,

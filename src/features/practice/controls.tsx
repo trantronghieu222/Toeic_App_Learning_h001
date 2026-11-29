@@ -24,7 +24,8 @@ async function post(url: string, body: object) {
 export function StartPractice({
   part = 5,
   difficulty,
-}: { part?: number; difficulty?: number } = {}) {
+  topic = '',
+}: { part?: number; difficulty?: number; topic?: string } = {}) {
   const router = useRouter();
   const last = useRef<{ key: string; requestId: string } | null>(null);
   const [message, setMessage] = useState('');
@@ -80,6 +81,7 @@ export function StartPractice({
         id="practice-topic"
         name="topic"
         label="Chủ đề (tùy chọn)"
+        defaultValue={topic}
         maxLength={100}
       />
       <Select

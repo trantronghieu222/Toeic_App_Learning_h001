@@ -147,6 +147,7 @@ export function ListeningPlayer({
         <audio
           key={url}
           ref={player}
+          aria-label="Âm thanh Listening"
           src={url}
           preload="auto"
           onLoadedMetadata={(event) => {

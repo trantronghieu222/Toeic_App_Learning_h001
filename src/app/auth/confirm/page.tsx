@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { Button, Card } from '@/shared/ui';
 import { confirm } from '@/features/auth/actions';
-export const metadata = { referrer: 'no-referrer' as const };
+export const metadata = {
+  title: 'Xác nhận yêu cầu',
+  referrer: 'no-referrer' as const,
+};
 export default async function Page({
   searchParams,
 }: {

@@ -71,21 +71,37 @@ export function ReadingArticle({
           <Link href={`#section-${entry.last_section}`}>Đến đoạn đã lưu</Link>
         )}
       </Panel>
-      <article aria-label="Nội dung tiếng Anh" className="reading-article">
-        {payload.sections.map(({ position, body }, index) => (
-          <section key={position} id={`section-${position}`} tabIndex={-1}>
-            <h2>Đoạn {index + 1}</h2>
-            <Paragraph
-              text={body}
-              marks={payload.marks.filter((mark) => mark.position === position)}
-            />
-            <ReadingControl id={id} section={position} />
-            {index === payload.sections.length - 1 && !entry.completed_at && (
-              <ReadingControl id={id} section={position} finish />
-            )}
-          </section>
-        ))}
-      </article>
+      <div className="reader-view">
+        <fieldset className="reader-tools">
+          <legend>Cỡ chữ bài đọc</legend>
+          <label>
+            <input type="radio" name="reader-size" defaultChecked /> Chuẩn
+          </label>
+          <label>
+            <input id="reader-large" type="radio" name="reader-size" /> Lớn
+          </label>
+          <label>
+            <input id="reader-extra" type="radio" name="reader-size" /> Rất lớn
+          </label>
+        </fieldset>
+        <article aria-label="Nội dung tiếng Anh" className="reading-article">
+          {payload.sections.map(({ position, body }, index) => (
+            <section key={position} id={`section-${position}`} tabIndex={-1}>
+              <h2>Đoạn {index + 1}</h2>
+              <Paragraph
+                text={body}
+                marks={payload.marks.filter(
+                  (mark) => mark.position === position,
+                )}
+              />
+              <ReadingControl id={id} section={position} />
+              {index === payload.sections.length - 1 && !entry.completed_at && (
+                <ReadingControl id={id} section={position} finish />
+              )}
+            </section>
+          ))}
+        </article>
+      </div>
       {!!payload.marks.length && (
         <Panel title="Từ trong ngữ cảnh">
           <ul className="learner-list">

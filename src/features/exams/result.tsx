@@ -97,6 +97,14 @@ export function ExamResultView({ exam }: { exam: Snapshot }) {
                         {correct ? String.fromCharCode(64 + correct) : '—'}
                       </p>
                       <p>{item.feedback?.explanation}</p>
+                      {item.feedback?.transcript && (
+                        <details>
+                          <summary>Bản chép lời</summary>
+                          <p lang="en" className="lesson-body">
+                            {item.feedback.transcript}
+                          </p>
+                        </details>
+                      )}
                     </details>
                   </li>
                 );

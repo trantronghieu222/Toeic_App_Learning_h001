@@ -1,3 +1,4 @@
+import { uuid } from '@/features/learner/data';
 import { requirePage } from '@/features/auth/server';
 import { displayDate } from '@/features/learner/dates';
 import {
@@ -11,10 +12,20 @@ import type { Catalog, Editorial, History } from '@/features/exams/types';
 
 export const metadata = { title: 'Thi TOEIC' };
 
-export default async function Page() {
-  const { client, account } = await requirePage();
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ form?: string | string[] }>;
+}) {
+  const [{ client, account }, { form }] = await Promise.all([
+    requirePage(),
+    searchParams,
+  ]);
+  const targeted = typeof form === 'string' && uuid.test(form);
   const [forms, recent, editorial] = await Promise.all([
-    client.rpc('exam_catalog'),
+    targeted
+      ? client.rpc('search_exam_card', { target: form })
+      : client.rpc('exam_catalog'),
     client.rpc('exam_history'),
     account.roles.some((role) => ['admin', 'editor', 'reviewer'].includes(role))
       ? client.rpc('exam_editorial')
@@ -37,6 +48,11 @@ export default async function Page() {
           <StudyLink href="/exams/editorial">
             Quản lý đề và bảng quy đổi
           </StudyLink>
+        </div>
+      )}
+      {targeted && (
+        <div>
+          <StudyLink href="/exams">Xem tất cả đề thi</StudyLink>
         </div>
       )}
       <Panel title="Đề thi đã xuất bản">

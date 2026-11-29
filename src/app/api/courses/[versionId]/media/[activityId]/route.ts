@@ -15,12 +15,30 @@ export async function GET(
   const session = await access();
   if (session.status !== 200)
     return new Response(null, { status: session.status, headers });
+  const query = new URL(request.url).searchParams;
+  const args = {
+    target: versionId,
+    activity: activityId,
+    preview: query.get('preview') === '1',
+  };
+  if (query.get('captions') === '1') {
+    const { data, error } = await session.client.rpc(
+      'course_media_captions',
+      args,
+    );
+    if (error) return new Response(null, { status: 502, headers });
+    if (typeof data !== 'string')
+      return new Response(null, { status: 404, headers });
+    return new Response(data, {
+      headers: {
+        ...headers,
+        'Content-Type': 'text/vtt; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  }
   const asset = await session.client
-    .rpc('course_media_asset', {
-      target: versionId,
-      activity: activityId,
-      preview: new URL(request.url).searchParams.get('preview') === '1',
-    })
+    .rpc('course_media_asset', args)
     .maybeSingle<{ bucket: string; object_key: string }>();
   if (asset.error) return new Response(null, { status: 502, headers });
   if (!asset.data) return new Response(null, { status: 404, headers });

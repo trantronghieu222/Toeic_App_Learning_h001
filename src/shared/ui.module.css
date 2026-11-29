@@ -64,3 +64,21 @@
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
+
+.skeleton {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+.skeleton span {
+  background: var(--purple-pale);
+  height: 0.8rem;
+  border-radius: 0.5rem;
+  width: min(90%, 32rem);
+}
+.skeleton span:nth-child(2) {
+  width: min(75%, 26rem);
+}
+.skeleton span:nth-child(3) {
+  width: min(55%, 20rem);
+}

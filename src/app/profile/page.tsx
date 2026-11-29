@@ -4,6 +4,8 @@ import { requirePage } from '@/features/auth/server';
 import { logout } from '@/features/auth/actions';
 import { LearnerPage, Panel } from '@/features/learner/view';
 import { ProfileForm } from '@/features/auth/forms';
+export const metadata = { title: 'Hồ sơ học viên' };
+
 export default async function Page({
   searchParams,
 }: {

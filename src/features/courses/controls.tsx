@@ -60,12 +60,6 @@ export function LessonMedia({
   const [ended, setEnded] = useState(false);
   const [failed, setFailed] = useState(false);
   const src = `/api/courses/${version}/media/${activity.id}${preview ? '?preview=1' : ''}`;
-  if (failed)
-    return (
-      <p role="alert">
-        Tệp hiện không phát được. Hãy tải lại bài hoặc báo quản trị viên.
-      </p>
-    );
   const props = {
     src,
     controls: true,
@@ -75,10 +69,37 @@ export function LessonMedia({
   };
   return (
     <>
-      {activity.mime?.startsWith('video/') ? (
-        <video {...props} aria-label="Video bài học" />
+      {failed ? (
+        <div className="media-retry">
+          <p role="alert">Không thể phát tệp.</p>
+          <Button onClick={() => setFailed(false)}>Thử phát lại</Button>
+        </div>
+      ) : activity.mime?.startsWith('video/') ? (
+        <video {...props} aria-label="Video bài học">
+          {activity.captionLanguage && (
+            <track
+              kind="captions"
+              src={src + (preview ? '&' : '?') + 'captions=1'}
+              srcLang={activity.captionLanguage}
+              label={
+                activity.captionLanguage === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh'
+              }
+            />
+          )}
+        </video>
       ) : (
         <audio {...props} aria-label="Âm thanh bài học" />
+      )}
+      {activity.transcript && (
+        <details>
+          <summary>Bản chép lời</summary>
+          <p
+            lang={activity.transcriptLanguage ?? undefined}
+            className="lesson-body"
+          >
+            {activity.transcript}
+          </p>
+        </details>
       )}
       {!preview && !activity.completed && (
         <CourseAction

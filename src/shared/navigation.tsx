@@ -35,6 +35,22 @@ export function Navigation({ label }: { label: string }) {
           <li key={href}>
             <Link
               href={href}
+              onClick={(event) => {
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return;
+                const menu = event.currentTarget.closest('details');
+                if (menu) {
+                  menu.open = false;
+                  document
+                    .getElementById('main')
+                    ?.focus({ preventScroll: true });
+                }
+              }}
               aria-current={
                 pathname === href || pathname.startsWith(href + '/')
                   ? 'page'
@@ -47,5 +63,36 @@ export function Navigation({ label }: { label: string }) {
         ))}
       </ul>
     </nav>
+  );
+}
+
+export function MobileNavigation() {
+  return (
+    <details
+      className="mobile-nav"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && event.currentTarget.open) {
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector('summary')?.focus();
+        }
+      }}
+    >
+      <summary>Menu học tập</summary>
+      <Navigation label="Điều hướng di động" />
+    </details>
+  );
+}
+
+export function SearchLink() {
+  const pathname = usePathname();
+  return (
+    <Link
+      className="search-link"
+      href="/search"
+      aria-current={pathname === '/search' ? 'page' : undefined}
+    >
+      Tìm kiếm
+    </Link>
   );
 }

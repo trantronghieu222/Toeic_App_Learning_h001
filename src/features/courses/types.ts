@@ -27,6 +27,9 @@ export type Activity = {
   target_kind: 'word' | 'question' | 'news' | 'story' | null;
   title: string | null;
   mime: string | null;
+  transcript?: string | null;
+  transcriptLanguage?: string | null;
+  captionLanguage?: string | null;
   completed: boolean;
   available: boolean;
   stem: string | null;
