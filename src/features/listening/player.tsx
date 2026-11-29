@@ -12,7 +12,12 @@ import type { AudioPolicy } from './types';
 const unrestricted: AudioPolicy = { replay: true, seek: true, pause: true };
 type Source = 'practice' | 'exam' | 'preview';
 type Code =
-  'network' | 'media' | 'play_blocked' | 'download_failed' | 'unavailable';
+  | 'started'
+  | 'network'
+  | 'media'
+  | 'play_blocked'
+  | 'download_failed'
+  | 'unavailable';
 
 export function ListeningPlayer({
   src,
@@ -169,6 +174,7 @@ export function ListeningPlayer({
             else {
               finished.current = false;
               dispatch('playing');
+              report('started');
             }
           }}
           onPause={() => {

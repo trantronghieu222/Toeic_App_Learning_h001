@@ -16,6 +16,7 @@ export function studyEmailAdapter(
 ): EmailAdapter | null {
   if (
     env.NODE_ENV !== 'production' ||
+    (env.APP_ENV !== undefined && env.APP_ENV !== 'production') ||
     env.STUDY_EMAIL_ENV !== 'production' ||
     env.STUDY_EMAIL_PROVIDER !== 'resend' ||
     !env.REMINDER_RESEND_API_KEY ||

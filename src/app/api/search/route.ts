@@ -1,8 +1,9 @@
+import { observeApi } from '@/features/ops/telemetry';
 import { access } from '@/features/auth/server';
 import { parseSearch } from '@/features/search/data';
 import { loadSearch } from '@/features/search/server';
 
-export async function GET(request: Request) {
+async function get(request: Request) {
   const auth = await access();
   const headers = { 'Cache-Control': 'private, no-store' };
   if (auth.status !== 200)
@@ -16,3 +17,5 @@ export async function GET(request: Request) {
     ? Response.json(result, { headers })
     : new Response(null, { status: 503, headers });
 }
+
+export const GET = observeApi('search', get);
