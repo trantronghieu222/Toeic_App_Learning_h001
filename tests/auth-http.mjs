@@ -32,6 +32,10 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
   let signingCount = 0;
   let expiredToken = 0;
   let storedAnswer = null;
+  let managedAnswer = null;
+  let managedStatus = 'in_progress';
+  let rejectSave = true;
+  const managed = '11111111-1111-4111-8111-111111111119';
   let uploadMetadata = null;
   const wav = silentWav();
   const users = new Map(),
@@ -207,6 +211,110 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       const granted = role === 'learner' && !audioReplay && !audioClaimed;
       if (granted) audioClaimed = true;
       res.end(JSON.stringify(granted));
+      return;
+    }
+    if (
+      url.pathname === '/rest/v1/rpc/exam_catalog' ||
+      url.pathname === '/rest/v1/rpc/exam_history'
+    ) {
+      res.end('[]');
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/start_exam') {
+      res.end(JSON.stringify(managed));
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/exam_snapshot') {
+      let raw = '';
+      req.on('data', (chunk) => {
+        raw += chunk;
+      });
+      req.on('end', () => {
+        if (JSON.parse(raw).target === id) {
+          res.end(JSON.stringify({ managed: false, status: 'in_progress' }));
+          return;
+        }
+        if (role !== 'learner') {
+          res.writeHead(404).end(JSON.stringify({ code: 'P0002' }));
+          return;
+        }
+        const now = Date.now(),
+          complete = managedStatus !== 'in_progress';
+        res.end(
+          JSON.stringify({
+            id: managed,
+            managed: true,
+            title: 'Mini fixture',
+            mode: 'mini',
+            status: managedStatus,
+            started: new Date(now - 1000).toISOString(),
+            deadline: new Date(now + 60000).toISOString(),
+            serverTime: new Date(now).toISOString(),
+            resumeGrace: null,
+            sections: [
+              {
+                name: 'reading',
+                active: !complete,
+                closes: new Date(now + 60000).toISOString(),
+              },
+            ],
+            items: [
+              {
+                position: 1,
+                section: 'reading',
+                part: 5,
+                choice: managedAnswer,
+                revision: managedAnswer ? 2 : 0,
+                stem: 'Managed question fixture',
+                options: [{ id, position: 1, body: 'Choice A' }],
+                feedback: complete
+                  ? {
+                      explanation: 'Final-only exam explanation',
+                      correctChoice: id,
+                    }
+                  : null,
+              },
+            ],
+            result: complete
+              ? {
+                  correct: 1,
+                  incorrect: 0,
+                  omitted: 0,
+                  listening: null,
+                  reading: null,
+                  breakdown: [],
+                }
+              : null,
+          }),
+        );
+      });
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/save_exam_choice') {
+      if (rejectSave) {
+        rejectSave = false;
+        res.writeHead(503).end(JSON.stringify({ code: 'upstream' }));
+        return;
+      }
+      let raw = '';
+      req.on('data', (chunk) => {
+        raw += chunk;
+      });
+      req.on('end', () => {
+        managedAnswer = JSON.parse(raw).choice;
+        res.end(
+          JSON.stringify({
+            accepted: true,
+            choice: managedAnswer,
+            revision: 2,
+          }),
+        );
+      });
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/finish_exam') {
+      managedStatus = 'submitted';
+      res.end(JSON.stringify(managedStatus));
       return;
     }
     if (url.pathname === '/rest/v1/rpc/listening_attempts') {
@@ -933,6 +1041,48 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
         })
       ).status,
       400,
+    );
+
+    const managedPath = '/api/exams/' + managed;
+    assert.equal(
+      (await call('/api/exams', 'learner', 'POST', { form: id, requestId: id }))
+        .status,
+      201,
+    );
+    assert.equal((await call(managedPath, 'reviewer')).status, 404);
+    const initialExam = await (
+      await call('/exams/' + managed, 'learner')
+    ).text();
+    assert.doesNotMatch(initialExam, /Final-only exam explanation/);
+    const queued = { position: 1, choice: id, sequence: 2 };
+    assert.equal(
+      (await call(managedPath + '/answer', 'learner', 'POST', queued)).status,
+      502,
+    );
+    assert.equal(
+      (await (await call(managedPath, 'learner')).json()).items[0].choice,
+      null,
+    );
+    assert.equal(
+      (await call(managedPath + '/answer', 'learner', 'POST', queued)).status,
+      200,
+    );
+    assert.equal(
+      (
+        await (
+          await call(managedPath, 'learner', 'POST', { operation: 'resume' })
+        ).json()
+      ).items[0].choice,
+      id,
+    );
+    const submitted = await (
+      await call(managedPath, 'learner', 'POST', { operation: 'submit' })
+    ).json();
+    assert.equal(submitted.status, 'submitted');
+    assert.equal(submitted.result.correct, 1);
+    assert.match(
+      await (await call('/exams/' + managed, 'learner')).text(),
+      /Final-only exam explanation/,
     );
 
     learnerData = 'empty';
