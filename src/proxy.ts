@@ -43,6 +43,6 @@ export const config = {
     '/reset',
     // The upload handler verifies admin and bounds the stream itself. Proxy
     // would otherwise truncate multipart requests at its default 10 MiB.
-    '/api/((?!admin/listening$).*)',
+    '/api/((?!admin/listening$|health/).*)',
   ],
 };

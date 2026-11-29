@@ -1,3 +1,4 @@
+import { observeApi } from '@/features/ops/telemetry';
 import { timingSafeEqual } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { settings } from '@/features/auth/config';
@@ -6,7 +7,7 @@ import { studyEmailAdapter, type EmailJob } from '@/features/study/provider';
 
 export const runtime = 'nodejs';
 
-export async function POST(request: Request) {
+async function post(request: Request) {
   const secret = process.env.STUDY_SCHEDULER_SECRET;
   const serviceRole = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!secret || secret.length < 32 || !serviceRole)
@@ -67,3 +68,5 @@ export async function POST(request: Request) {
     retryOrFailed,
   });
 }
+
+export const POST = observeApi('study_jobs', post);

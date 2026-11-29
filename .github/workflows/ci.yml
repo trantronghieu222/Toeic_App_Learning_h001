@@ -1,0 +1,53 @@
+name: MVP checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mvp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APP_ENV: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: node --conditions react-server --test tests/security-request.mjs tests/ops-telemetry.mjs
+      - name: Build production
+        run: npm run build
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/toeic-browser" --no-save playwright-core@1.65.1
+          PW="$RUNNER_TEMP/toeic-browser/node_modules/playwright-core"
+          node "$PW/cli.js" install --with-deps chromium
+          echo "TOEIC_BROWSER_MODULE=$PW/index.mjs" >> "$GITHUB_ENV"
+          echo "TOEIC_CHROMIUM=$(node -e 'console.log(require(process.argv[1]).chromium.executablePath())' "$PW")" >> "$GITHUB_ENV"
+      - name: Integration and browser tests
+        run: npm run test:auth
+      - name: PostgreSQL 17 migrations and concurrent writes
+        run: node tests/exams-concurrency.mjs
+      - name: Package verified build
+        run: bash scripts/package-release.sh "$RUNNER_TEMP/toeic-mvp.tar.gz"
+      - name: Start extracted release archive
+        run: bash scripts/smoke-release.sh "$RUNNER_TEMP/toeic-mvp.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toeic-next-production
+          path: ${{ runner.temp }}/toeic-mvp.tar.gz
+          if-no-files-found: error
+          retention-days: 14

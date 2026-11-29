@@ -27,6 +27,7 @@ function silentWav(samples = 8000) {
 test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async () => {
   const schedulerSecret = 'fixture-scheduler-secret-at-least-32-characters';
   let scheduledJobs = 0;
+  let databaseReady = true;
   let learnerData = 'filled';
   let audioReplay = true;
   let audioClaimed = false;
@@ -72,6 +73,14 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     const token = req.headers.authorization?.slice(7),
       role = users.get(token);
     res.setHeader('content-type', 'application/json');
+    if (req.url === '/rest/v1/rpc/mvp_readiness') {
+      return databaseReady
+        ? res.end(JSON.stringify('mvp-17'))
+        : res
+            .writeHead(503)
+            .end(JSON.stringify({ message: 'private fixture detail' }));
+    }
+
     if (
       req.url === '/auth/v1/token?grant_type=password' &&
       req.method === 'POST'
@@ -908,6 +917,18 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     }
     assert.ok(ready, 'Chạy npm run build trước khi kiểm thử HTTP');
     assert.equal((await call('/api/search?q=office')).status, 401);
+    const liveness = await call('/api/health/live');
+    assert.equal(liveness.status, 200);
+    assert.deepEqual(await liveness.json(), { status: 'ok' });
+    const readyProbe = await call('/api/health/ready');
+    assert.equal(readyProbe.status, 200);
+    assert.equal(readyProbe.headers.get('cache-control'), 'no-store');
+    databaseReady = false;
+    const unavailableProbe = await call('/api/health/ready');
+    assert.equal(unavailableProbe.status, 503);
+    assert.deepEqual(await unavailableProbe.json(), { status: 'unavailable' });
+    assert.equal((await call('/api/health/live')).status, 200);
+    databaseReady = true;
     const guestSearch = await call('/search?q=office');
     if (guestSearch.headers.has('location'))
       assert.equal(guestSearch.headers.get('location'), '/login');
