@@ -14,6 +14,8 @@ import {
 } from '@/features/vocabulary/params';
 import { levels, parts, pageSize } from '@/features/vocabulary/types';
 
+import { DeckModes, TopicDecks } from '@/features/vocabulary/deck-links';
+import { topicLabel } from '@/features/vocabulary/decks';
 import { catalog } from '@/features/vocabulary/data';
 
 export const metadata = { title: 'Từ vựng' };
@@ -45,10 +47,12 @@ export default async function Page({
   });
   return (
     <LearnerPage
-      title="Từ vựng TOEIC"
-      description="Khám phá từ mới, lưu vào sổ cá nhân và ôn với flashcard."
+      title={topic ? topicLabel(topic) : 'Kho từ vựng TOEIC'}
+      description="Học toàn bộ kho từ hoặc chọn một bộ từ theo chủ đề."
     >
       <VocabularyNavigation />
+      {!source && <DeckModes topic={topic} />}
+      {!source && !topic && <TopicDecks />}
       <Panel title={source ? 'Từ vựng theo nội dung' : 'Danh mục từ vựng'}>
         <form
           action="/vocabulary"

@@ -45,8 +45,8 @@ export default async function Page() {
   ];
   return (
     <LearnerPage
-      title="Kế hoạch học"
-      description="Chọn mục tiêu và ngày học. Hệ thống ưu tiên từ vựng trong mỗi buổi."
+      title="Lịch học từ vựng"
+      description="Chọn ngày học và giờ nhắc cho các buổi học từ vựng."
     >
       <div>
         <StudyLink href="/notifications">Tùy chọn nhắc học</StudyLink>

@@ -1,0 +1,144 @@
+.session {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.sessionHeader {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sessionHeader h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.card {
+  min-height: clamp(12rem, 35vw, 19rem);
+  text-align: center;
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+  background: #f2eeff;
+  color: #231946;
+  border: 1px solid #ded4fa;
+  border-radius: 1.4rem;
+  box-shadow: 0 10px 28px #392d6012;
+}
+
+.prompt {
+  font-size: clamp(1.8rem, 5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sentence {
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  margin: 0 0 0.8rem;
+}
+
+.ipa {
+  color: #504565;
+}
+
+.answer {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.7rem;
+  font-size: 1.08rem;
+}
+
+.answer p {
+  margin: 0;
+}
+
+.controls,
+.wordActions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.direction {
+  justify-self: end;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.options button {
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: white;
+  color: #281c4c;
+  border: 1px solid #cebfec;
+}
+
+.options button:hover,
+.options button:focus-visible {
+  background: #f1ebff;
+}
+
+.options button span {
+  color: #584780;
+  margin-right: 0.3rem;
+}
+
+.options button[data-result='correct'] {
+  background: #e4f7eb;
+  border-color: #28794b;
+}
+
+.options button[data-result='incorrect'] {
+  background: #ffeaec;
+  border-color: #9a2836;
+}
+
+.finish {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.35rem;
+}
+
+@media (max-width: 38rem) {
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.topicList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topicList a {
+  display: block;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  color: var(--purple-dark);
+  background: var(--paper);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.topicList a:hover,
+.topicList a:focus-visible {
+  background: var(--purple-pale);
+  text-decoration: underline;
+}

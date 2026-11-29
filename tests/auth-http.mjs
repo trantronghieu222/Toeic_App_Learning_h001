@@ -750,26 +750,44 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
       return;
     }
     if (url.pathname === '/rest/v1/rpc/vocabulary_catalog') {
-      res.end(
-        JSON.stringify(
-          learnerData === 'filled'
-            ? [
-                {
-                  version_id: id,
-                  lemma: 'meeting fixture',
-                  meaning_vi: 'cuộc họp',
-                  part_of_speech: 'noun',
-                  ipa: 'miːtɪŋ',
-                  topic: 'office',
-                  level: 'B1',
-                  toeic_part: 5,
-                  revision: 1,
-                  has_audio: false,
-                },
-              ]
-            : [],
-        ),
-      );
+      let body = '';
+      req.on('data', (chunk) => {
+        body += chunk;
+      });
+      req.on('end', () => {
+        const filters = JSON.parse(body);
+        const word = {
+          version_id: id,
+          lemma: 'meeting fixture',
+          meaning_vi: 'cuộc họp',
+          part_of_speech: 'noun',
+          ipa: 'miːtɪŋ',
+          topic: 'office',
+          level: 'B1',
+          toeic_part: 5,
+          revision: 1,
+          has_audio: false,
+        };
+        const second = {
+          ...word,
+          version_id: '55555555-5555-4555-8555-555555555555',
+          lemma: 'schedule fixture',
+          meaning_vi: 'lịch trình',
+        };
+        res.end(
+          JSON.stringify(
+            learnerData !== 'filled'
+              ? []
+              : filters.word_id || filters.term || filters.topic_filter
+                ? [word]
+                : [word, second],
+          ),
+        );
+      });
+      return;
+    }
+    if (url.pathname === '/rest/v1/rpc/save_vocabulary') {
+      res.end(JSON.stringify(id));
       return;
     }
     if (url.pathname === '/rest/v1/rpc/vocabulary_notebook') {
@@ -796,6 +814,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     const rows = {
       vocabulary_examples: [
         {
+          version_id: id,
           position: 1,
           sentence_en: 'English fixture',
           translation_vi: 'Bản dịch',
@@ -944,6 +963,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     );
     const search = await searchResponse.json();
     assert.equal(search.hits.length, 12);
+    assert.ok(search.hits.every((hit) => hit.kind === 'word'));
     assert.equal(search.more, true);
     assert.equal(
       (await (await call('/api/search?q=office&page=2', 'learner')).json())
@@ -952,7 +972,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     );
     assert.equal((await call('/api/search?q=error', 'learner')).status, 503);
     const searchPage = await call('/search?q=office', 'learner');
-    assert.match(await searchPage.text(), /Kết quả story 1/);
+    assert.match(await searchPage.text(), /Kết quả word 1/);
     if (process.env.TOEIC_BROWSER_MODULE) {
       const { verifySearchBrowser } = await import('./search-browser.mjs');
       await verifySearchBrowser(
@@ -986,25 +1006,19 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.match(adminHtml, /Tải CSV tổng hợp/);
     assert.match(adminHtml, /Dữ liệu được ẩn/);
     for (const [route, content] of [
-      ['/dashboard', 'Truyện kiểm thử'],
+      ['/dashboard', 'Học theo câu'],
       ['/profile', 'Học viên kiểm thử'],
       ['/notifications', 'Chưa đọc'],
       ['/study-plan', 'Học từ kiểm thử'],
-      ['/courses', 'Khóa kiểm thử'],
-      ['/courses/' + id, 'Chủ đề kiểm thử'],
-      ['/courses/' + id + '/lessons/' + id, 'Nội dung bài kiểm thử'],
-      ['/results', 'Reading 100'],
-      ['/practice', 'Bắt đầu luyện'],
       ['/practice/' + id, 'Choose the fixture option.'],
       ['/practice/review', 'Chưa có câu sai được lưu.'],
       ['/vocabulary?q=meeting&topic=office&level=B1&part=5', 'meeting fixture'],
       ['/vocabulary/' + id, 'English fixture'],
       ['/vocabulary/notebook', 'meeting fixture'],
       ['/vocabulary/review', 'Anh → Việt'],
-      [
-        '/reading?kind=story&level=A2&topic=office&minutes=3',
-        'Truyện kiểm thử',
-      ],
+      ['/vocabulary/study?mode=cards&topic=office', 'meeting fixture'],
+      ['/vocabulary/study?mode=sentences', 'English fixture'],
+      ['/vocabulary/study?mode=choices', 'Chọn đáp án'],
       ['/reading/' + id, 'What is the main idea?'],
     ]) {
       const guest = await call(route);
@@ -1027,14 +1041,22 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     }
     const dashboard = await (await call('/dashboard', 'learner')).text();
     assert.match(dashboard, /<dt>Từ đến hạn ôn<\/dt><dd>2<\/dd>/);
-    const lesson = await (
-      await call('/courses/' + id + '/lessons/' + id, 'learner')
-    ).text();
-    assert.match(lesson, /aria-current="page" href="\/courses"/);
-    assert.match(lesson, /Nội dung hoặc tệp của hoạt động chưa khả dụng/);
-    assert.match(
-      await (await call('/courses/' + id, 'learner')).text(),
-      /Tiếp tục học/,
+    for (const route of [
+      '/courses',
+      '/courses/' + id,
+      '/courses/' + id + '/lessons/' + id,
+      '/reading',
+      '/practice',
+      '/exams',
+      '/results',
+    ]) {
+      const retired = await call(route, 'learner');
+      assert.equal(retired.status, 307, route);
+      assert.equal(retired.headers.get('location'), '/vocabulary', route);
+    }
+    assert.doesNotMatch(
+      dashboard,
+      /href="\/(courses|reading|practice|exams|results)([/"?])/,
     );
     const preview = await (
       await call('/courses/editorial/' + id + '/preview/' + id, 'editor')
@@ -1338,13 +1360,9 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
 
     learnerData = 'empty';
     assert.match(
-      await (await call('/courses', 'learner')).text(),
-      /Chưa có khóa học đã xuất bản/,
+      await (await call('/vocabulary/study?mode=cards', 'learner')).text(),
+      /Chưa có thẻ trong nhóm này/,
     );
-    const missing = await call('/courses/' + id, 'learner');
-    if (missing.status !== 404) {
-      assert.match(await missing.text(), /NEXT_HTTP_ERROR_FALLBACK;404/);
-    }
     learnerData = 'error';
     const failedDashboard = await (await call('/dashboard', 'learner')).text();
     assert.match(failedDashboard, /Không thể tải dữ liệu/);

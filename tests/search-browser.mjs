@@ -23,7 +23,7 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
     await login.getByLabel('Mật khẩu').fill('Fixture password');
     await login.getByRole('button', { name: 'Đăng nhập' }).click();
     await login.waitForURL(origin + '/dashboard');
-    await login.getByRole('heading', { name: /Chào/ }).waitFor();
+    await login.getByRole('heading', { name: 'Học từ vựng TOEIC' }).waitFor();
     await login.close();
     const context = await browser.newContext({
       viewport: { width: 320, height: 720 },
@@ -32,7 +32,7 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
     await context.addCookies([{ name, value: parts.join('='), url: origin }]);
     const page = await context.newPage();
     await page.goto(origin + '/search');
-    await page.getByRole('heading', { name: 'Tìm kiếm nội dung' }).waitFor();
+    await page.getByRole('heading', { name: 'Tìm từ vựng' }).waitFor();
     await page.keyboard.press('Tab');
     assert.equal(
       await page.evaluate(() => document.activeElement?.textContent?.trim()),
@@ -62,20 +62,13 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
     await field.focus();
     await page.keyboard.type('office', { delay: 30 });
     await page
-      .getByRole('link', { name: 'Kết quả story 1', exact: true })
+      .getByRole('link', { name: 'Kết quả word 1', exact: true })
       .waitFor();
     assert.equal(requests, 1);
     assert.equal(
       await field.evaluate((el) => el === document.activeElement),
       true,
     );
-    const filter = page.getByLabel('Loại nội dung');
-    await filter.focus();
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
-    await page
-      .getByRole('link', { name: 'Kết quả word 1', exact: true })
-      .waitFor();
     const next = page.getByRole('link', { name: 'Trang tiếp' });
     await next.focus();
     await page.keyboard.press('Enter');
@@ -106,6 +99,34 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
     await page
       .getByRole('status')
       .filter({ hasText: 'Không tìm thấy kết quả' })
+      .waitFor();
+
+    await page.goto(origin + '/vocabulary/study?mode=cards&topic=office');
+    await page.getByRole('button', { name: 'Lật thẻ' }).press('Enter');
+    await page.getByText('cuộc họp', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Lưu vào sổ từ' }).press('Enter');
+    await page.getByText('Đã lưu vào sổ từ.', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Xem kết quả nhóm' }).press('Enter');
+    await page
+      .getByRole('heading', { name: 'Đã hoàn thành nhóm từ' })
+      .waitFor();
+
+    await page.goto(origin + '/vocabulary/study?mode=sentences');
+    await page.getByText('English fixture', { exact: true }).waitFor();
+    await page
+      .getByRole('button', { name: 'Xem nghĩa và bản dịch' })
+      .press('Enter');
+    await page.getByText('Bản dịch', { exact: true }).waitFor();
+
+    await page.goto(origin + '/vocabulary/study?mode=choices');
+    await page.getByRole('button', { name: /lịch trình/ }).press('Enter');
+    await page.getByText('Chưa đúng. Đáp án là', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Thẻ tiếp theo' }).press('Enter');
+    await page.getByRole('button', { name: /lịch trình/ }).press('Enter');
+    await page.getByText('Chính xác!', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Xem kết quả nhóm' }).press('Enter');
+    await page
+      .getByText('Bạn trả lời đúng 1 / 2 câu.', { exact: true })
       .waitFor();
 
     await page.goto(origin + '/reading/' + story);
@@ -148,12 +169,10 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
       '/vocabulary',
       '/vocabulary/notebook',
       '/vocabulary/review',
-      '/courses',
-      '/reading',
-      '/practice',
-      '/exams',
+      '/vocabulary/study?mode=cards',
+      '/vocabulary/study?mode=sentences',
+      '/vocabulary/study?mode=choices',
       '/study-plan',
-      '/results',
       '/notifications',
       '/profile',
     ];

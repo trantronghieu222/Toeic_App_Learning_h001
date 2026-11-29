@@ -5,40 +5,30 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import {
   ArrowUpRight,
+  BookMarked,
+  RotateCcw,
   Bell,
-  BookOpen,
-  CalendarDays,
-  ChartNoAxesColumn,
   ChevronRight,
-  ClipboardList,
-  GraduationCap,
-  Headphones,
   LayoutGrid,
   LibraryBig,
   Menu,
   Search,
-  ShieldCheck,
   UserRound,
 } from 'lucide-react';
 import { Brand } from './brand';
 
 const groups = [
   {
-    title: 'Học tập',
+    title: 'Học từ vựng',
     links: [
-      { href: '/dashboard', title: 'Tổng quan', icon: LayoutGrid },
-      { href: '/vocabulary', title: 'Từ vựng', icon: LibraryBig },
-      { href: '/reading', title: 'Thư viện đọc', icon: BookOpen },
-      { href: '/courses', title: 'Khóa học', icon: GraduationCap },
-      { href: '/study-plan', title: 'Kế hoạch học', icon: CalendarDays },
-    ],
-  },
-  {
-    title: 'Luyện thi',
-    links: [
-      { href: '/practice', title: 'Luyện theo Part', icon: Headphones },
-      { href: '/exams', title: 'Thi thử TOEIC', icon: ClipboardList },
-      { href: '/results', title: 'Kết quả', icon: ChartNoAxesColumn },
+      { href: '/dashboard', title: 'Trang học', icon: LayoutGrid },
+      { href: '/vocabulary', title: 'Kho từ vựng', icon: LibraryBig },
+      {
+        href: '/vocabulary/notebook',
+        title: 'Sổ từ của tôi',
+        icon: BookMarked,
+      },
+      { href: '/vocabulary/review', title: 'Ôn đến hạn', icon: RotateCcw },
     ],
   },
   {
@@ -46,7 +36,6 @@ const groups = [
     links: [
       { href: '/profile', title: 'Hồ sơ', icon: UserRound },
       { href: '/notifications', title: 'Thông báo', icon: Bell },
-      { href: '/admin', title: 'Quản trị', icon: ShieldCheck },
     ],
   },
 ];
@@ -62,7 +51,11 @@ const publicRoutes = [
   '/auth/confirm',
 ];
 const isCurrent = (pathname: string, href: string) =>
-  pathname === href || pathname.startsWith(href + '/');
+  href === '/vocabulary'
+    ? pathname === href ||
+      (pathname.startsWith(href + '/') &&
+        !['/vocabulary/notebook', '/vocabulary/review'].includes(pathname))
+    : pathname === href || pathname.startsWith(href + '/');
 
 export function Navigation({ label }: { label: string }) {
   const pathname = usePathname();

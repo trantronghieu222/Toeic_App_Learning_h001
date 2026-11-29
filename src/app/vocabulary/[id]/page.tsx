@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { requirePage } from '@/features/auth/server';
 import { uuid } from '@/features/learner/data';
 import { LearnerPage, LoadFailure, Panel } from '@/features/learner/view';
+import { topicLabel } from '@/features/vocabulary/decks';
 import { VocabularyNavigation } from '@/features/vocabulary/display';
 import { Pronunciation, SaveWord } from '@/features/vocabulary/forms';
 import { wordSource, type Search } from '@/features/vocabulary/params';
@@ -52,7 +53,7 @@ export default async function Page({
             <p>{word.meaning_vi}</p>
             <p>
               {[
-                word.topic,
+                topicLabel(word.topic),
                 word.level,
                 word.toeic_part && `Part ${word.toeic_part}`,
               ]
