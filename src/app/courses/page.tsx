@@ -88,28 +88,30 @@ export default async function Page({
               <ul className="catalog-grid catalog-course">
                 {courses.data.slice(0, pageSize).map((course) => (
                   <li className="course-entry" key={course.id}>
-                    <div className="catalog-cover" aria-hidden="true">
-                      <GraduationCap size={39} strokeWidth={1.5} />
-                    </div>
-                    <h3>
-                      <StudyLink href={'/courses/' + course.id}>
-                        {course.title}
-                      </StudyLink>
-                    </h3>
-                    <p>
-                      {course.is_demo && 'Demo · '}
-                      {course.level}
-                      {course.goal_score && ` · Mục tiêu ${course.goal_score}`}
-                      {course.duration_minutes &&
-                        ` · ${course.duration_minutes} phút`}
-                      {course.archived && ' · Đã lưu trữ'}
-                    </p>
-                    <p>{course.summary}</p>
-                    <strong aria-hidden="true">
-                      {course.enrolled
-                        ? 'Mở khóa đã ghi danh →'
-                        : 'Xem khóa và ghi danh →'}
-                    </strong>
+                    <a
+                      className="course-card-link"
+                      href={'/courses/' + course.id}
+                    >
+                      <div className="catalog-cover" aria-hidden="true">
+                        <GraduationCap size={39} strokeWidth={1.5} />
+                      </div>
+                      <h3>{course.title}</h3>
+                      <p>
+                        {course.is_demo && 'Demo · '}
+                        {course.level}
+                        {course.goal_score &&
+                          ` · Mục tiêu ${course.goal_score}`}
+                        {course.duration_minutes &&
+                          ` · ${course.duration_minutes} phút`}
+                        {course.archived && ' · Đã lưu trữ'}
+                      </p>
+                      <p>{course.summary}</p>
+                      <strong aria-hidden="true">
+                        {course.enrolled
+                          ? 'Mở khóa đã ghi danh →'
+                          : 'Xem khóa và ghi danh →'}
+                      </strong>
+                    </a>
                   </li>
                 ))}
               </ul>
