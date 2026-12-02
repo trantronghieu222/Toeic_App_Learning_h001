@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/shared/ui';
 import { courseActivity } from './actions';
 import type { Activity } from './types';
@@ -11,13 +12,16 @@ export function CourseAction({
   activity,
   label,
   disabled = false,
+  openLesson,
 }: {
   version: string;
   lesson?: string;
   activity?: string;
   label: string;
   disabled?: boolean;
+  openLesson?: string;
 }) {
+  const router = useRouter();
   const [pending, start] = useTransition();
   const [message, setMessage] = useState('');
   return (
@@ -33,6 +37,8 @@ export function CourseAction({
                 activity,
               });
               setMessage(result.error ?? 'Đã lưu.');
+              if (!result.error && openLesson)
+                router.push(`/courses/${version}/lessons/${openLesson}`);
             } catch {
               setMessage('Không thể xác nhận đã lưu. Vui lòng thử lại.');
             }
