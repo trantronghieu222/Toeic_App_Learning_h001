@@ -929,3 +929,19 @@ a {
     display: none;
   }
 }
+
+.course-entry {
+  position: relative;
+}
+.course-entry h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+}
+.course-entry h3 a:focus-visible::after {
+  outline: 3px solid var(--purple-dark);
+}
+.course-entry > strong {
+  color: var(--purple-dark);
+}

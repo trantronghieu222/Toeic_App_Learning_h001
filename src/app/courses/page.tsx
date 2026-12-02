@@ -87,7 +87,7 @@ export default async function Page({
             {courses.data.length ? (
               <ul className="catalog-grid catalog-course">
                 {courses.data.slice(0, pageSize).map((course) => (
-                  <li key={course.id}>
+                  <li className="course-entry" key={course.id}>
                     <div className="catalog-cover" aria-hidden="true">
                       <GraduationCap size={39} strokeWidth={1.5} />
                     </div>
@@ -105,6 +105,11 @@ export default async function Page({
                       {course.archived && ' · Đã lưu trữ'}
                     </p>
                     <p>{course.summary}</p>
+                    <strong aria-hidden="true">
+                      {course.enrolled
+                        ? 'Mở khóa đã ghi danh →'
+                        : 'Xem khóa và ghi danh →'}
+                    </strong>
                   </li>
                 ))}
               </ul>

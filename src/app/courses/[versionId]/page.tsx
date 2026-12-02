@@ -54,7 +54,13 @@ export default async function Page({
                 <p>Đã hoàn thành tất cả bài học.</p>
               )
             ) : (
-              <CourseAction version={versionId} label="Ghi danh khóa học" />
+              <CourseAction
+                version={versionId}
+                openLesson={
+                  course.modules.flatMap((module) => module.lessons)[0]?.id
+                }
+                label="Ghi danh và vào học"
+              />
             )}
           </Panel>
           <Panel title="Nội dung khóa học">
