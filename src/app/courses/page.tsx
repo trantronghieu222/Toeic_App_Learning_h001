@@ -42,8 +42,8 @@ export default async function Page({
   ]);
   return (
     <LearnerPage
-      title="Khóa học TOEIC"
-      description="Chọn lộ trình theo trình độ và điểm mục tiêu."
+      title="Khóa từ vựng TOEIC"
+      description="Chọn khóa và ghi danh để học từ vựng theo từng bài."
     >
       <nav className="learner-actions" aria-label="Danh mục khóa học">
         <StudyLink href="/courses">Tất cả khóa học</StudyLink>

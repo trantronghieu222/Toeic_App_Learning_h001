@@ -22,7 +22,7 @@ const groups = [
     title: 'Học từ vựng',
     links: [
       { href: '/dashboard', title: 'Trang học', icon: LayoutGrid },
-      { href: '/vocabulary', title: 'Kho từ vựng', icon: LibraryBig },
+      { href: '/courses', title: 'Khóa từ vựng', icon: LibraryBig },
       {
         href: '/vocabulary/notebook',
         title: 'Sổ từ của tôi',

@@ -1,31 +1,29 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ListChecks, Layers3 } from 'lucide-react';
-import { studyHref } from '@/features/vocabulary/decks';
 import { LearningArt } from '@/shared/learning-art';
 
 export const metadata = { title: 'Học từ vựng TOEIC' };
 
 const shortcuts = [
   {
-    href: studyHref('cards'),
-    title: 'Học từng từ',
-    description: 'Lưu từ mới và ôn bằng flashcard.',
+    href: '/courses',
+    title: 'Khóa từ vựng',
+    description: 'Chọn khóa và ghi danh.',
     icon: Layers3,
   },
   {
-    href: studyHref('sentences'),
-    title: 'Học theo câu',
-    description: 'Đoán nghĩa của từ trong câu ví dụ.',
+    href: '/courses?mine=1',
+    title: 'Tiếp tục học',
+    description: 'Mở các bài trong khóa đã đăng ký.',
     icon: BookOpen,
   },
   {
-    href: studyHref('choices'),
-    title: 'Chọn đáp án',
-    description: 'Kiểm tra xem bạn đã nhớ nghĩa chưa.',
+    href: '/vocabulary/review',
+    title: 'Ôn đến hạn',
+    description: 'Ôn lại từ trong sổ cá nhân.',
     icon: ListChecks,
   },
 ];
-
 export default function Home() {
   return (
     <div className="welcome-page">
