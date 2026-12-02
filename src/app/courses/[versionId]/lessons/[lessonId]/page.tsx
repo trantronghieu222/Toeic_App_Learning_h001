@@ -11,7 +11,7 @@ import { courseLesson, courseOutline } from '@/features/courses/data';
 import { CourseLesson } from '@/features/courses/lesson';
 
 import { catalog } from '@/features/vocabulary/data';
-import { WordList } from '@/features/vocabulary/display';
+import { CoursePractice } from '@/features/vocabulary/course-practice';
 
 export const metadata = { title: 'Bài học' };
 
@@ -29,6 +29,16 @@ export default async function Page({
     lesson.data && !lesson.data.archived
       ? await catalog(client, { source: { type: 'lesson', id: lessonId } })
       : null;
+  const examples = words?.data.length
+    ? await client
+        .from('vocabulary_examples')
+        .select('version_id,sentence_en,translation_vi')
+        .in(
+          'version_id',
+          words.data.map((word) => word.version_id),
+        )
+        .order('position')
+    : null;
   if (!lesson.error && !course?.error && !lesson.data && !course?.data)
     notFound();
   if (!lesson.error && !lesson.data && course?.data?.enrolled) notFound();
@@ -54,14 +64,17 @@ export default async function Page({
           )}
           {!!words?.data.length && (
             <Panel title="Từ vựng trong bài">
-              <WordList
-                words={words.data.slice(0, 6)}
-                source={{ type: 'lesson', id: lessonId }}
-              />
-              {words.data.length > 6 && (
-                <StudyLink href={`/vocabulary?source=lesson&from=${lessonId}`}>
-                  Xem tất cả từ trong bài
-                </StudyLink>
+              {examples?.error ? (
+                <LoadFailure />
+              ) : (
+                <CoursePractice
+                  words={words.data.map((word) => ({
+                    ...word,
+                    example: examples?.data?.find(
+                      (row) => row.version_id === word.version_id,
+                    ),
+                  }))}
+                />
               )}
             </Panel>
           )}

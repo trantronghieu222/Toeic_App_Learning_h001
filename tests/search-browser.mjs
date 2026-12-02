@@ -101,34 +101,25 @@ export async function verifySearchBrowser(origin, cookie, story, adminCookie) {
       .filter({ hasText: 'Không tìm thấy kết quả' })
       .waitFor();
 
-    await page.goto(origin + '/vocabulary/study?mode=cards&topic=office');
-    await page.getByRole('button', { name: 'Lật thẻ' }).press('Enter');
-    await page.getByText('cuộc họp', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Lưu vào sổ từ' }).press('Enter');
-    await page.getByText('Đã lưu vào sổ từ.', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Xem kết quả nhóm' }).press('Enter');
+    await page.goto(origin + '/courses/' + story + '/lessons/' + story);
     await page
-      .getByRole('heading', { name: 'Đã hoàn thành nhóm từ' })
-      .waitFor();
-
-    await page.goto(origin + '/vocabulary/study?mode=sentences');
-    await page.getByText('English fixture', { exact: true }).waitFor();
-    await page
-      .getByRole('button', { name: 'Xem nghĩa và bản dịch' })
+      .getByRole('button', { name: 'Ghép nghĩa', exact: true })
       .press('Enter');
-    await page.getByText('Bản dịch', { exact: true }).waitFor();
-
-    await page.goto(origin + '/vocabulary/study?mode=choices');
-    await page.getByRole('button', { name: /lịch trình/ }).press('Enter');
-    await page.getByText('Chưa đúng. Đáp án là', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Thẻ tiếp theo' }).press('Enter');
-    await page.getByRole('button', { name: /lịch trình/ }).press('Enter');
-    await page.getByText('Chính xác!', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Xem kết quả nhóm' }).press('Enter');
     await page
-      .getByText('Bạn trả lời đúng 1 / 2 câu.', { exact: true })
-      .waitFor();
-
+      .getByRole('button', { name: 'meeting fixture', exact: true })
+      .press('Enter');
+    await page
+      .getByRole('button', { name: 'cuộc họp', exact: true })
+      .press('Enter');
+    await page.getByText('Chính xác!', { exact: true }).waitFor();
+    await page
+      .getByRole('button', { name: 'Điền từ còn thiếu', exact: true })
+      .press('Enter');
+    await page.getByLabel('Điền từ tiếng Anh').fill('meeting fixture');
+    await page
+      .getByRole('button', { name: 'Kiểm tra', exact: true })
+      .press('Enter');
+    await page.getByText('Chính xác!', { exact: true }).waitFor();
     await page.goto(origin + '/reading/' + story);
     const paragraph = page
       .getByRole('article')

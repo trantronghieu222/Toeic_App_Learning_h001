@@ -1006,19 +1006,17 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     assert.match(adminHtml, /Tải CSV tổng hợp/);
     assert.match(adminHtml, /Dữ liệu được ẩn/);
     for (const [route, content] of [
-      ['/dashboard', 'Học theo câu'],
+      ['/dashboard', 'Khám phá khóa từ vựng'],
       ['/profile', 'Học viên kiểm thử'],
       ['/notifications', 'Chưa đọc'],
       ['/study-plan', 'Học từ kiểm thử'],
       ['/practice/' + id, 'Choose the fixture option.'],
       ['/practice/review', 'Chưa có câu sai được lưu.'],
-      ['/vocabulary?q=meeting&topic=office&level=B1&part=5', 'meeting fixture'],
+      ['/courses', 'Khóa từ vựng TOEIC'],
       ['/vocabulary/' + id, 'English fixture'],
       ['/vocabulary/notebook', 'meeting fixture'],
       ['/vocabulary/review', 'Anh → Việt'],
-      ['/vocabulary/study?mode=cards&topic=office', 'meeting fixture'],
-      ['/vocabulary/study?mode=sentences', 'English fixture'],
-      ['/vocabulary/study?mode=choices', 'Chọn đáp án'],
+      ['/courses/' + id + '/lessons/' + id, 'Ghép nghĩa'],
       ['/reading/' + id, 'What is the main idea?'],
     ]) {
       const guest = await call(route);
@@ -1042,9 +1040,7 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     const dashboard = await (await call('/dashboard', 'learner')).text();
     assert.match(dashboard, /<dt>Từ đến hạn ôn<\/dt><dd>2<\/dd>/);
     for (const route of [
-      '/courses',
-      '/courses/' + id,
-      '/courses/' + id + '/lessons/' + id,
+      '/vocabulary',
       '/reading',
       '/practice',
       '/exams',
@@ -1052,11 +1048,11 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
     ]) {
       const retired = await call(route, 'learner');
       assert.equal(retired.status, 307, route);
-      assert.equal(retired.headers.get('location'), '/vocabulary', route);
+      assert.equal(retired.headers.get('location'), '/courses', route);
     }
     assert.doesNotMatch(
       dashboard,
-      /href="\/(courses|reading|practice|exams|results)([/"?])/,
+      /href="\/(reading|practice|exams|results)([/"?])/,
     );
     const preview = await (
       await call('/courses/editorial/' + id + '/preview/' + id, 'editor')
@@ -1360,8 +1356,8 @@ test('HTTP: phiên, bốn role, chính chủ và quyền quản trị', async ()
 
     learnerData = 'empty';
     assert.match(
-      await (await call('/vocabulary/study?mode=cards', 'learner')).text(),
-      /Chưa có thẻ trong nhóm này/,
+      await (await call('/courses', 'learner')).text(),
+      /Chưa có khóa học đã xuất bản/,
     );
     learnerData = 'error';
     const failedDashboard = await (await call('/dashboard', 'learner')).text();

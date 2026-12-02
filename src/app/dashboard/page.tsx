@@ -6,20 +6,25 @@ import {
   Panel,
   StudyLink,
 } from '@/features/learner/view';
-import { vocabularyStats } from '@/features/vocabulary/data';
-import { DeckModes, TopicDecks } from '@/features/vocabulary/deck-links';
+import { notebook, vocabularyStats } from '@/features/vocabulary/data';
 
 export const metadata = { title: 'Trang học từ vựng' };
 
 export default async function Page() {
   const { client } = await requirePage();
-  const stats = await vocabularyStats(client);
+  const [stats, forgotten] = await Promise.all([
+    vocabularyStats(client),
+    notebook(client, 'forgotten'),
+  ]);
   return (
     <LearnerPage
       title="Học từ vựng TOEIC"
-      description="Một kho từ chung, nhiều bộ theo chủ đề và ba cách luyện."
+      description="Đăng ký khóa từ vựng để mở bài học và luyện tập."
     >
-      <DeckModes />
+      <div className="learner-actions">
+        <StudyLink href="/courses">Khám phá khóa từ vựng</StudyLink>
+        <StudyLink href="/courses?mine=1">Khóa đã ghi danh</StudyLink>
+      </div>
       <Panel title="Sổ từ và lịch ôn">
         {stats.error ? (
           <LoadFailure />
@@ -41,15 +46,24 @@ export default async function Page() {
             </dl>
           )
         )}
+        {forgotten.error ? (
+          <LoadFailure />
+        ) : (
+          <p>
+            <StudyLink href="/vocabulary/notebook?mode=forgotten">
+              Từ đã đánh giá quên hoặc khó nhớ ·{' '}
+              {forgotten.data.length >= 25 ? '25+' : forgotten.data.length}
+            </StudyLink>
+          </p>
+        )}
         <div className="learner-actions">
           <Link href="/vocabulary/review" className="primary-link">
             Ôn từ đến hạn
           </Link>
           <StudyLink href="/vocabulary/notebook">Xem sổ từ</StudyLink>
-          <StudyLink href="/vocabulary">Mở toàn bộ kho</StudyLink>
+          <StudyLink href="/notifications">Nhắc học</StudyLink>
         </div>
       </Panel>
-      <TopicDecks />
     </LearnerPage>
   );
 }
